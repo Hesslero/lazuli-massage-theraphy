@@ -167,7 +167,7 @@ export function Header() {
           />
         </nav>
 
-        <a className="btn btn-gold btn-sm header-cta" href={BOOKING_HREF} data-anim="nav">
+        <a className="btn btn-primary btn-sm header-cta" href={BOOKING_HREF} data-anim="nav" data-magnetic>
           Book a massage
           <span aria-hidden className="header-cta-arrow">
             →
@@ -218,7 +218,7 @@ export function Header() {
         </ol>
 
         <div className="drawer-foot">
-          <a className="btn btn-gold" href={BOOKING_HREF} onClick={close}>
+          <a className="btn btn-primary" href={BOOKING_HREF} onClick={close}>
             Book a massage
           </a>
           <p>{brand.closingLine}</p>

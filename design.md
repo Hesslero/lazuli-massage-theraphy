@@ -16,7 +16,7 @@ This document defines the visual direction, page structure, content guidance, re
 - **Conversion-focused:** make booking or contacting the business the clearest next step.
 - **Consistent:** use the Lapis Lazuli palette throughout all sections and interactive states.
 
-Avoid excessive gradients, heavy shadows, decorative borders, crowded layouts, and generic spa clichés.
+Avoid heavy dark surfaces, hard edges, heavy shadows, crowded layouts, and generic spa clichés. Gradients should be soft and blend sections into each other.
 
 ## 3. Color Palette
 
@@ -31,6 +31,18 @@ Use these colors as the only core brand palette. Tints may be created from these
 | White | `#FFFFFF` | Main background, cards, text on dark sections |
 | Midnight Navy | `#172B42` | Body text, dark backgrounds, footer |
 
+### Soft tints (feminine, fluid direction)
+
+The page now lives mostly on light, soft surfaces derived from the palette above. Deep blue is reserved for buttons, headings, the booking card and the footer.
+
+| Token | Hex | Intended use |
+|---|---|---|
+| Pearl | `#FBF8F4` | Main page background |
+| Mist | `#E9ECF7` | Periwinkle tint of lapis; "Your visit" background, icon chips |
+| Periwinkle | `#8193CC` | Soft colour clouds, the visit thread |
+| Blush | `#F3E3DE` | Warm tint toward the gold; ribbon, section gradients |
+| Rose | `#C99A92` | Italic emphasis words in headings, small accents |
+
 ### Color usage rules
 
 - Use Lapis Blue for primary CTAs and key brand elements.
@@ -44,7 +56,7 @@ Use these colors as the only core brand palette. Tints may be created from these
 
 Use a refined, readable pairing:
 
-- **Headings:** `Cormorant Garamond` or `DM Serif Display` for an elegant, calm editorial feel.
+- **Headings:** `Cormorant Garamond` (light weights, italic for emphasis words) for an elegant, feminine editorial feel.
 - **Body and UI:** `Inter` or `DM Sans` for clean, modern readability.
 
 Typography guidance:
@@ -200,18 +212,21 @@ Image guidance:
 - Give sections generous vertical padding.
 - Keep paragraph line lengths comfortable for reading.
 - Use a consistent button height, radius, and typography.
-- Use modest corner radii; avoid making every element pill-shaped.
+- Use soft, organic shapes: arches for photos and service cards, pill buttons, generously rounded panels.
 - Use a responsive grid for service and benefit cards.
 - Maintain consistent alignment and spacing across sections.
 
 ## 9. Motion and Interaction
 
-Keep motion subtle and purposeful:
-- Gentle hover transitions on buttons and cards.
-- Optional low-key fade/slide-in effects for section content.
-- Smooth scrolling for in-page navigation.
-- Respect `prefers-reduced-motion`.
-- Avoid parallax-heavy effects, distracting animations, or motion that delays access to content.
+The page should feel alive, fluid and gentle, never static. Motion is slow and soft (long eases, no hard snaps):
+- Hero: words rise one by one, the arch photo unveils, gold/rose/periwinkle lines draw themselves, a lapis stone floats, a circular "Book your moment" badge turns slowly, and one colour cloud follows the pointer.
+- Morphing, drifting colour clouds ("aura") behind the hero, the visit section and the booking card.
+- An endless ribbon of calm words under the hero.
+- Section titles rise word by word; cards, steps and images reveal as they scroll into view.
+- Gentle scroll-linked parallax on photos and floating details; the thread linking the visit steps grows with scroll.
+- Buttons have a light sweep on hover; primary buttons lean toward the pointer.
+- Shapes: arches for photos and cards, pill buttons, rounded panels.
+- Respect `prefers-reduced-motion`: all of the above stops and content shows immediately.
 
 ## 10. Responsive Behavior
 
