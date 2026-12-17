@@ -126,7 +126,12 @@ const reveals: Record<Group, (els: HTMLElement[]) => void> = {
 };
 
 function heroIntro() {
-  const tl = createTimeline({ defaults: { ease: "out(4)" } });
+  // Once the intro has played, the hero no longer depends on it: if its
+  // elements are ever re-rendered (e.g. a dev hot reload), they stay visible.
+  const tl = createTimeline({
+    defaults: { ease: "out(4)" },
+    onComplete: () => document.documentElement.classList.add("hero-shown"),
+  });
 
   // Headline words rise from behind a mask.
   const h1 = document.querySelector<HTMLElement>(".hero h1");
@@ -156,7 +161,7 @@ function heroWaves() {
   if (!svg || !paths.length) return () => {};
 
   const start = performance.now();
-  const drawIn = { p: [0, 0, 0] };
+  const drawIn = { p: paths.map(() => 0) };
   paths.forEach((path, i) => {
     path.setAttribute("d", wavePath(waves[i], 0));
     path.style.strokeDasharray = "0 99999";
@@ -164,7 +169,7 @@ function heroWaves() {
     animate(state, {
       v: 1,
       duration: 3200,
-      delay: 400 + i * 250,
+      delay: 400 + i * 180,
       ease: "inOut(3)",
       onUpdate: () => (drawIn.p[i] = state.v),
     });

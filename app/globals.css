@@ -378,28 +378,32 @@ h3 em {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: calc(92px + clamp(56px, 9vw, 120px)) 0 56px;
+  padding: calc(92px + clamp(28px, 4vw, 56px)) 0 56px;
   background: var(--pearl);
 }
 .hero-flow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  /* its own band between the buttons and the service pills */
+  display: block;
   width: 100%;
-  height: 100%;
+  height: clamp(130px, 14vw, 200px);
+  margin-top: clamp(8px, 1.5vw, 20px);
   fill: none;
   stroke-width: 1.4;
   stroke-linecap: round;
   pointer-events: none;
 }
+/* gold fading into rose and lapis, like light on water */
 .hero-flow path {
-  stroke: rgba(213, 181, 106, 0.6);
+  stroke: rgba(213, 181, 106, 0.65);
 }
 .hero-flow path:nth-child(2) {
-  stroke: rgba(201, 154, 146, 0.5);
+  stroke: rgba(201, 154, 146, 0.55);
 }
 .hero-flow path:nth-child(3) {
-  stroke: rgba(129, 147, 204, 0.45);
+  stroke: rgba(129, 147, 204, 0.5);
+}
+.hero-flow path:nth-child(4) {
+  stroke: rgba(18, 59, 104, 0.22);
 }
 .hero-inner,
 .hero-copy {
@@ -409,9 +413,9 @@ h3 em {
   text-align: center;
 }
 .hero h1 {
-  max-width: 940px;
-  margin: 22px 0 0;
-  font-size: clamp(3rem, 7vw, 6.4rem);
+  max-width: 1120px;
+  margin: 18px 0 0;
+  font-size: clamp(2.8rem, 5.6vw, 5.2rem);
   font-weight: 300;
   line-height: 0.98;
   color: var(--lapis);
@@ -433,7 +437,7 @@ h3 em {
 }
 .hero-lead {
   max-width: 560px;
-  margin: 26px 0 0;
+  margin: 22px 0 0;
   font-size: 1.12rem;
   color: var(--muted);
 }
@@ -442,14 +446,14 @@ h3 em {
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  margin-top: 38px;
+  margin-top: 30px;
 }
 
 .service-bar {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
-  margin-top: clamp(56px, 7vw, 88px);
+  margin-top: 4px;
 }
 .service-bar a {
   display: flex;
@@ -1233,8 +1237,11 @@ details[open] .faq-toggle::after {
 }
 
 /* ───────── Motion (anime.js, see components/Motion.tsx) ───────── */
-/* Hidden only while JS animations are enabled; revealed by anime.js. */
-.anim [data-anim] {
+/* Hidden only while JS animations are enabled; revealed by anime.js.
+   Hero items stop being hidden once its intro has played (.hero-shown). */
+.anim [data-anim]:not([data-anim="hero"], [data-anim="bar"]),
+.anim:not(.hero-shown) [data-anim="hero"],
+.anim:not(.hero-shown) [data-anim="bar"] {
   opacity: 0;
 }
 /* Clip the image inside, not the observed container: a fully clipped

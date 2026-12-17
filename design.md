@@ -218,7 +218,7 @@ Image guidance:
 ## 9. Motion and Interaction
 
 The page should feel alive, fluid and gentle, never static. Motion is slow and soft (long eases, no hard snaps):
-- Hero: text only, centred, with no photos. Words rise one by one, and gold, rose and periwinkle lines draw themselves in and then keep rolling like waves.
+- Hero: text only, centred, with no photos. Words rise one by one, and below the buttons four thin parallel lines (gold, rose, periwinkle, lapis) draw themselves in, then roll slowly like calm water: one long wave, about 12 s per cycle, the lines never cross.
 - An endless ribbon of calm words under the hero.
 - Section titles rise word by word; cards, steps and images reveal as they scroll into view.
 - Gentle scroll-linked parallax on photos and floating details; the thread linking the visit steps grows with scroll.

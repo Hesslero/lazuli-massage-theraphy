@@ -9,11 +9,6 @@ import { waves, wavePath } from "./waves";
 export function Hero() {
   return (
     <section className="hero">
-      <svg className="hero-flow" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden>
-        {waves.map((w, i) => (
-          <path key={i} d={wavePath(w, 0)} />
-        ))}
-      </svg>
 
       <div className="container hero-inner">
         <div className="hero-copy">
@@ -40,6 +35,12 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      <svg className="hero-flow" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden>
+        {waves.map((w, i) => (
+          <path key={i} d={wavePath(w, 0)} />
+        ))}
+      </svg>
 
       <div className="container">
         <nav className="service-bar" aria-label="Our massages">
