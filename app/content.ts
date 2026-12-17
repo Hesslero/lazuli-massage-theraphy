@@ -6,24 +6,47 @@
 
 export const brand = {
   name: "Lazuli Massage Therapy",
-  shortName: "Lazuli", // large part of the text logo
-  tagline: "Massage Therapy", // small line under it
+  shortName: "Lazuli",
+  tagline: "Massage Therapy",
   closingLine: "A space to pause and unwind.",
 };
 
 /**
  * PLACEHOLDER: the real booking destination (booking URL or WhatsApp link)
- * is not known yet. Every "Book an appointment" button points here, so
- * changing this one value updates all CTAs. Until then it scrolls to the form.
+ * is not known yet. Every booking button points here, so changing this one
+ * value updates all CTAs. Until then it scrolls to the booking form.
  */
-export const BOOKING_HREF = "#contact";
+export const BOOKING_HREF = "#book";
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
+  { label: "The visit", href: "#visit" },
   { label: "Services", href: "#services" },
-  { label: "Benefits", href: "#benefits" },
-  { label: "Contact", href: "#contact" },
+  { label: "Our stone", href: "#stone" },
+  { label: "Book", href: "#book" },
 ];
+
+export const steps = [
+  {
+    icon: "calendar",
+    title: "Book your visit",
+    text: "Reach out and choose a day and time that works for you.",
+  },
+  {
+    icon: "leaf",
+    title: "Arrive and settle in",
+    text: "Take a moment to unwind in a calm, welcoming space.",
+  },
+  {
+    icon: "hand",
+    title: "Share your preferences",
+    text: "Tell us what you would like, so the session feels like your own.",
+  },
+  {
+    icon: "moon",
+    title: "Take your time",
+    text: "Enjoy a moment set aside just for you, without rushing.",
+  },
+] as const;
 
 export type Service = {
   name: string;
@@ -51,24 +74,6 @@ export const services: Service[] = [
   },
 ];
 
-export const benefits = [
-  {
-    icon: "moon",
-    title: "A moment for yourself",
-    text: "Time set aside just for you, away from the everyday routine.",
-  },
-  {
-    icon: "leaf",
-    title: "A calm environment",
-    text: "A serene, welcoming space designed to help you feel at ease.",
-  },
-  {
-    icon: "hand",
-    title: "Tailored to you",
-    text: "Each session is adapted to your preferences.",
-  },
-] as const;
-
 /**
  * PLACEHOLDER: contact channels. Leave a value as null to hide it;
  * only publish channels the business actually uses.
@@ -76,6 +81,7 @@ export const benefits = [
 export const contact = {
   whatsapp: null as string | null, // digits only, with country code
   phone: null as string | null,
+  email: null as string | null,
   address: null as string | null,
   hours: null as string | null,
   instagram: null as string | null,

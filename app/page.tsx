@@ -1,33 +1,34 @@
-import { BookingSection } from "./components/BookingSection";
 import { Header } from "./components/Header";
+import { Motion } from "./components/Motion";
 import {
-  BenefitsSection,
-  FeaturedCTA,
+  Booking,
+  FinalCTA,
   Footer,
-  HeroSection,
-  IntroSection,
-  ServicesSection,
+  Hero,
+  Manifesto,
+  Services,
+  Stone,
+  Visit,
 } from "./components/Sections";
 
 export default function Home() {
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only z-50 rounded-md bg-lapis px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-      >
+      <a className="skip" href="#main">
         Skip to content
       </a>
       <Header />
-      <main id="main" className="flex-1">
-        <HeroSection />
-        <IntroSection />
-        <ServicesSection />
-        <BenefitsSection />
-        <FeaturedCTA />
-        <BookingSection />
+      <main id="main">
+        <Hero />
+        <Manifesto />
+        <Visit />
+        <Services />
+        <Stone />
+        <Booking />
+        <FinalCTA />
       </main>
       <Footer />
+      <Motion />
     </>
   );
 }
