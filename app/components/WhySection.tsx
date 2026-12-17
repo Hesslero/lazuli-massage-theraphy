@@ -1,124 +1,271 @@
 "use client";
 
-import { animate, createScope, onScroll, stagger, utils } from "animejs";
-import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { animate, createAnimatable, stagger, utils, type JSAnimation } from "animejs";
+import Image, { type StaticImageData } from "next/image";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import massageRoom from "../../public/images/massage-room.jpg";
 import stoneCutout from "../../public/images/lapis-lazuli-stone-cutout.webp";
+import valueCalm from "../../public/images/value-calm.jpg";
+import valueCare from "../../public/images/value-care.jpg";
+import valueDetails from "../../public/images/value-details.jpg";
 
 /**
- * "Why Lazuli" section: the values behind the business, inspired by the
- * stone it is named after. A large photo of a massage room on one side
- * (revealed with a mask, slight parallax, small floating lapis stone) and
- * the values on the other. Animated with anime.js; with reduced motion
- * everything is shown still.
+ * "Why Lazuli": the business values, as an interactive showcase.
+ * Choosing a value (hover, click, tap or keyboard) swaps the big photo with a
+ * circular wipe that starts from where you interacted. The values also play
+ * on their own, with a gold progress bar, and pause while you interact.
+ * The photo tilts toward the pointer and the little lapis stone follows it.
+ * Motion is anime.js; with reduced motion values switch instantly.
  */
 
-const values = [
+type Value = {
+  title: string;
+  text: string;
+  image: StaticImageData;
+  alt: string;
+  focus: string; // object-position for the photo
+};
+
+const values: Value[] = [
   {
     title: "Calm",
     text: "A quiet, unhurried space where you can switch off from the moment you arrive.",
+    image: valueCalm,
+    alt: "A small vase with dried leaves on a wooden shelf above soft white linen",
+    focus: "50% 40%",
   },
   {
     title: "Care",
     text: "Every massage is adapted to you: the pressure you like and the areas you want us to focus on.",
+    image: valueCare,
+    alt: "Drops of massage oil falling from an amber bottle into an open hand",
+    focus: "70% 50%",
   },
   {
     title: "Respect",
     text: "Your comfort and privacy come first, and you can ask for a change at any time.",
+    image: massageRoom,
+    alt: "A tidy massage room with a massage table, folded towel and a warm lamp",
+    focus: "88% 90%",
   },
   {
     title: "A touch of gold",
     text: "Small details that make you feel welcome, like the warm flecks of gold in the stone.",
+    image: valueDetails,
+    alt: "A rolled towel, a candle and pink tulips beside a bottle of massage lotion",
+    focus: "45% 60%",
   },
-] as const;
+];
+
+const AUTOPLAY_MS = 6000;
+const reduceMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Why() {
+  const [[active, prev], setState] = useState<[number, number]>([0, -1]);
   const root = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const origin = useRef({ x: 50, y: 50 });
+  const progress = useRef<JSAnimation | null>(null);
+  const autoplay = useRef(true); // turned off once the visitor picks a value
+  const paused = useRef(true); // paused while pointing, or off screen
+  const hoverTimer = useRef<number | undefined>(undefined);
 
+  const select = useCallback((i: number, from?: { x: number; y: number }) => {
+    origin.current = from ?? { x: 50, y: 50 };
+    setState(([a]) => (i === a ? [a, -1] : [i, a]));
+  }, []);
+
+  // Wipe origin for a tab: the stage's right edge, level with the tab.
+  const originFromTab = (el: HTMLElement) => {
+    const s = stage.current?.getBoundingClientRect();
+    const t = el.getBoundingClientRect();
+    if (!s) return { x: 100, y: 50 };
+    const y = ((t.top + t.height / 2 - s.top) / s.height) * 100;
+    return { x: 100, y: Math.min(100, Math.max(0, y)) };
+  };
+
+  /* ── Swap the photo with a circular wipe (before paint, so no flash) ── */
+  useLayoutEffect(() => {
+    const el = stage.current;
+    if (!el || prev < 0 || reduceMotion()) return;
+    const layer = el.querySelectorAll<HTMLElement>(".why-layer")[active];
+    if (!layer) return;
+    const { x, y } = origin.current;
+    utils.set(layer, { "--ox": `${x}%`, "--oy": `${y}%`, "--r": "0%" });
+    const wipe = animate(layer, { "--r": "150%", duration: 1100, ease: "inOut(3)" });
+    const zoom = animate(layer.querySelector("img")!, { scale: [1.18, 1], duration: 1600, ease: "out(3)" });
+    const caption = animate(el.querySelectorAll(".why-caption > *"), {
+      opacity: [0, 1],
+      y: [16, 0],
+      duration: 700,
+      delay: stagger(80, { start: 250 }),
+      ease: "out(3)",
+    });
+    return () => {
+      wipe.complete();
+      zoom.complete();
+      caption.complete();
+    };
+  }, [active, prev]);
+
+  /* ── Autoplay with a gold progress bar ── */
+  useEffect(() => {
+    if (!autoplay.current || reduceMotion()) return;
+    const bar = root.current?.querySelectorAll<HTMLElement>(".why-progress")[active];
+    if (!bar) return;
+    const anim = animate(bar, {
+      scaleX: [0, 1],
+      duration: AUTOPLAY_MS,
+      ease: "linear",
+      autoplay: !paused.current,
+      onComplete: () => {
+        if (autoplay.current) select((active + 1) % values.length);
+      },
+    });
+    progress.current = anim;
+    return () => {
+      anim.revert();
+      if (progress.current === anim) progress.current = null;
+    };
+  }, [active, select]);
+
+  /* ── Reveal, pause/resume, tilt and magnetic stone ── */
   useEffect(() => {
     const section = root.current;
-    if (!section) return;
+    const el = stage.current;
+    if (!section || !el || reduceMotion()) return;
 
-    const scope = createScope({
-      root: section,
-      mediaQueries: { reduceMotion: "(prefers-reduced-motion: reduce)" },
-    }).add((self) => {
-      if (self?.matches.reduceMotion) return;
+    const setPaused = (p: boolean) => {
+      paused.current = p;
+      if (p) progress.current?.pause();
+      else progress.current?.play();
+    };
 
-      // Hidden start state, set from JS so the section is complete without it.
-      utils.set(".why-photo", { "--reveal": "100%" });
-      utils.set(".why-photo img", { scale: 1.5 });
-      utils.set(".why-stone", { opacity: 0, scale: 0.4, rotate: -40 });
-      utils.set(".why-copy > *", { opacity: 0, y: 28 });
-      utils.set(".why-value", { opacity: 0, y: 30 });
-      utils.set(".why-value-line", { scaleX: 0 });
+    // Reveal on first view; pause autoplay while off screen.
+    const copy = section.querySelectorAll(".why-copy > *");
+    const tabs = section.querySelectorAll(".why-tab-item");
+    const stoneBox = section.querySelector<HTMLElement>(".why-stone")!;
+    utils.set([...copy, ...tabs], { opacity: 0, y: 28 });
+    utils.set(stoneBox, { opacity: 0 });
+    utils.set(el, { "--reveal": "100%" });
+    let revealed = false;
+    let pointing = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !revealed) {
+          revealed = true;
+          animate(el, { "--reveal": "0%", duration: 1400, ease: "inOut(3)" });
+          animate(copy, { opacity: 1, y: 0, duration: 900, delay: stagger(110, { start: 200 }), ease: "out(3)" });
+          animate(tabs, { opacity: 1, y: 0, duration: 800, delay: stagger(110, { start: 500 }), ease: "out(3)" });
+          animate(stoneBox, {
+            opacity: [0, 1], scale: [0.4, 1], rotate: [-40, 0], duration: 1300, delay: 900, ease: "outBack(1.6)",
+          });
+        }
+        setPaused(!entry.isIntersecting || pointing);
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(section);
 
-      const reveal = () => {
-        animate(".why-photo", { "--reveal": "0%", duration: 1400, ease: "inOut(3)" });
-        animate(".why-photo img", { scale: 1.3, duration: 2200, ease: "out(3)" });
-        animate(".why-stone", { opacity: 1, scale: 1, rotate: 0, duration: 1300, delay: 900, ease: "outBack(1.6)" });
-        animate(".why-copy > *", { opacity: 1, y: 0, duration: 900, delay: stagger(110, { start: 200 }), ease: "out(3)" });
-        animate(".why-value", { opacity: 1, y: 0, duration: 800, delay: stagger(130, { start: 600 }), ease: "out(3)" });
-        animate(".why-value-line", { scaleX: 1, duration: 900, delay: stagger(130, { start: 800 }), ease: "inOut(3)" });
-      };
+    // Tilt the photo and pull the stone toward the pointer.
+    const photos = el.querySelector<HTMLElement>(".why-photos")!;
+    const stone = section.querySelector<HTMLElement>(".why-stone-pull")!;
+    const tilt = createAnimatable(photos, { rotateX: 600, rotateY: 600, ease: "out(3)" });
+    const pull = createAnimatable(stone, { x: 900, y: 900, ease: "out(3)" });
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      tilt.rotateY(px * 8);
+      tilt.rotateX(-py * 8);
+      pull.x(px * 60);
+      pull.y(py * 60);
+    };
+    const onLeaveStage = () => {
+      tilt.rotateX(0);
+      tilt.rotateY(0);
+      pull.x(0);
+      pull.y(0);
+    };
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeaveStage);
 
-      let revealed = false;
-      const io = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting && !revealed) {
-            revealed = true;
-            reveal();
-          }
-        },
-        { threshold: 0.2 },
-      );
-      io.observe(section);
+    // Pause the autoplay while the visitor is pointing at the section.
+    const onEnter = () => {
+      pointing = true;
+      setPaused(true);
+    };
+    const onLeave = () => {
+      pointing = false;
+      setPaused(false);
+    };
+    section.addEventListener("pointerenter", onEnter);
+    section.addEventListener("pointerleave", onLeave);
 
-      // Gentle parallax on the photo while scrolling past.
-      animate(".why-photo img", {
-        translateY: ["-3%", "3%"],
-        ease: "linear",
-        autoplay: onScroll({ target: section, sync: true }),
-      });
-
-      // The little stone floats.
-      animate(".why-stone-float", {
-        y: [-8, 8],
-        rotate: [-4, 4],
-        duration: 3400,
-        alternate: true,
-        loop: true,
-        ease: "inOut(2)",
-      });
-
-      return () => io.disconnect();
+    // The stone floats gently.
+    const float = animate(section.querySelector(".why-stone-float")!, {
+      y: [-8, 8], rotate: [-4, 4], duration: 3400, alternate: true, loop: true, ease: "inOut(2)",
     });
 
-    return () => scope.revert();
+    return () => {
+      io.disconnect();
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeaveStage);
+      section.removeEventListener("pointerenter", onEnter);
+      section.removeEventListener("pointerleave", onLeave);
+      tilt.revert();
+      pull.revert();
+      float.revert();
+      utils.set([...copy, ...tabs, stoneBox], { opacity: 1, y: 0 });
+      utils.set(el, { "--reveal": "0%" });
+    };
   }, []);
+
+  const pick = (i: number, el: HTMLElement) => {
+    autoplay.current = false;
+    progress.current?.revert();
+    select(i, originFromTab(el));
+  };
 
   return (
     <section ref={root} className="section why" id="why">
       <div className="container why-grid">
-        <div className="why-media">
-          <div className="why-photo">
-            <Image
-              src={massageRoom}
-              alt="A calm massage room with a massage table, folded towel and a warm lamp"
-              fill
-              placeholder="blur"
-              sizes="(min-width: 960px) 45vw, 100vw"
-            />
+        <div ref={stage} className="why-stage">
+          <div className="why-photos">
+            {values.map((v, i) => (
+              <div
+                key={v.title}
+                className={`why-layer${i === active ? " is-active" : ""}${i === prev ? " is-prev" : ""}`}
+                aria-hidden={i !== active}
+              >
+                <Image
+                  src={v.image}
+                  alt={i === active ? v.alt : ""}
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 960px) 45vw, 100vw"
+                  style={{ objectPosition: v.focus }}
+                />
+              </div>
+            ))}
+            <div className="why-caption" aria-hidden>
+              <span className="why-count">
+                0{active + 1} <small>/ 0{values.length}</small>
+              </span>
+              <span className="why-caption-title">{values[active].title}</span>
+            </div>
+            <p className="why-tag">
+              <span aria-hidden>✦</span> Named after lapis lazuli
+            </p>
           </div>
-          <div className="why-stone">
-            <div className="why-stone-float">
-              <Image src={stoneCutout} alt="" sizes="150px" />
+          <div className="why-stone" aria-hidden>
+            <div className="why-stone-pull">
+              <div className="why-stone-float">
+                <Image src={stoneCutout} alt="" sizes="150px" />
+              </div>
             </div>
           </div>
-          <p className="why-tag">
-            <span aria-hidden>✦</span> Named after lapis lazuli
-          </p>
         </div>
 
         <div>
@@ -133,15 +280,40 @@ export function Why() {
             </p>
           </div>
 
-          <ol className="why-values">
-            {values.map((v, i) => (
-              <li key={v.title} className="why-value">
-                <span className="why-num">0{i + 1}</span>
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
-                <span className="why-value-line" aria-hidden />
-              </li>
-            ))}
+          <ol className="why-tabs">
+            {values.map((v, i) => {
+              const on = i === active;
+              return (
+                <li key={v.title} className={`why-tab-item${on ? " is-active" : ""}`}>
+                  <button
+                    type="button"
+                    className="why-tab"
+                    aria-expanded={on}
+                    aria-controls={`why-panel-${i}`}
+                    onClick={(e) => pick(i, e.currentTarget)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType !== "mouse") return;
+                      const target = e.currentTarget;
+                      window.clearTimeout(hoverTimer.current);
+                      hoverTimer.current = window.setTimeout(() => pick(i, target), 140);
+                    }}
+                    onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
+                  >
+                    <span className="why-num">0{i + 1}</span>
+                    <span className="why-tab-title">{v.title}</span>
+                    <span className="why-tab-icon" aria-hidden />
+                  </button>
+                  <div id={`why-panel-${i}`} className="why-panel" role="region" aria-label={v.title}>
+                    <div>
+                      <p>{v.text}</p>
+                    </div>
+                  </div>
+                  <span className="why-progress-track" aria-hidden>
+                    <span className="why-progress" />
+                  </span>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>
