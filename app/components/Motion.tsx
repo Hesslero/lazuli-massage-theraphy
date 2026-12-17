@@ -3,7 +3,6 @@
 import {
   animate,
   createAnimatable,
-  createDrawable,
   createScope,
   createTimeline,
   onScroll,
@@ -11,6 +10,7 @@ import {
   stagger,
 } from "animejs";
 import { useEffect } from "react";
+import { waves, wavePath } from "./waves";
 
 /**
  * Page animations powered by anime.js.
@@ -133,7 +133,7 @@ function heroIntro() {
   const words = h1 ? splitText(h1, { words: { wrap: "clip" } }).words : [];
 
   tl.add(".hero [data-anim='hero']", { opacity: [0, 1], duration: 10 }, 0)
-    .add(".hero .eyebrow", { x: [-30, 0], opacity: [0, 1], duration: 900 }, 0)
+    .add(".hero .eyebrow", { y: [-16, 0], opacity: [0, 1], duration: 900 }, 0)
     .add(words, { y: ["110%", "0%"], duration: 1100, delay: stagger(60) }, 150)
     .add(".hero-lead", { y: [24, 0], opacity: [0, 1], duration: 1000 }, "-=700")
     .add(".hero-actions", { y: [24, 0], opacity: [0, 1], duration: 1000 }, "-=800")
@@ -143,41 +143,61 @@ function heroIntro() {
       { scale: [0, 1], rotate: [-90, 0], duration: 900, delay: stagger(100), ease: "outBack(2)" },
       "-=800",
     );
+}
 
-  // The arch photo unveils from the bottom, then the orb, stone and badge pop in.
-  animate(".hero-arch", {
-    clipPath: [
-      "inset(100% 0% 0% 0% round 999px 999px 32px 32px)",
-      "inset(0% 0% 0% 0% round 999px 999px 32px 32px)",
-    ],
-    duration: 1600,
-    delay: 200,
-    ease: "inOut(3)",
-  });
-  animate(".hero-photo", { scale: [1.3, 1], duration: 2600, delay: 200, ease: "out(3)" });
-  animate(".hero-orb, .hero-badge", {
-    opacity: [0, 1],
-    scale: [0.5, 1],
-    duration: 1300,
-    delay: stagger(200, { start: 900 }),
-    ease: "outBack(1.5)",
-  });
-  animate(".hero-stone", {
-    opacity: [0, 1],
-    scale: [0.3, 1],
-    rotate: [-50, 0],
-    duration: 1500,
-    delay: 1300,
-    ease: "outBack(1.4)",
+/**
+ * Hero lines as moving waves. Each line is a sum of two travelling sine
+ * waves, rebuilt every frame; the lines first draw themselves in from the
+ * left, then keep rolling. Paused while the hero is off screen.
+ */
+function heroWaves() {
+  const svg = document.querySelector<SVGSVGElement>(".hero-flow");
+  const paths = svg ? [...svg.querySelectorAll<SVGPathElement>("path")] : [];
+  if (!svg || !paths.length) return () => {};
+
+  const start = performance.now();
+  const drawIn = { p: [0, 0, 0] };
+  paths.forEach((path, i) => {
+    path.setAttribute("d", wavePath(waves[i], 0));
+    path.style.strokeDasharray = "0 99999";
+    const state = { v: 0 };
+    animate(state, {
+      v: 1,
+      duration: 3200,
+      delay: 400 + i * 250,
+      ease: "inOut(3)",
+      onUpdate: () => (drawIn.p[i] = state.v),
+    });
   });
 
-  // The flowing gold lines draw themselves across the hero.
-  animate(createDrawable(".hero-flow [data-draw]"), {
-    draw: ["0 0", "0 1"],
-    duration: 3200,
-    delay: stagger(250, { start: 400 }),
-    ease: "inOut(3)",
+  let frame = 0;
+  let visible = true;
+  const tick = (now: number) => {
+    const t = (now - start) / 1000;
+    paths.forEach((path, i) => {
+      path.setAttribute("d", wavePath(waves[i], t));
+      const p = drawIn.p[i];
+      if (p < 1) {
+        const len = path.getTotalLength();
+        path.style.strokeDasharray = `${len * p} ${len}`;
+      } else if (path.style.strokeDasharray) {
+        path.style.strokeDasharray = "";
+      }
+    });
+    frame = visible ? requestAnimationFrame(tick) : 0;
+  };
+  frame = requestAnimationFrame(tick);
+
+  const io = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !frame) frame = requestAnimationFrame(tick);
   });
+  io.observe(svg);
+
+  return () => {
+    cancelAnimationFrame(frame);
+    io.disconnect();
+  };
 }
 
 /** Elements with data-parallax="n" drift at their own pace while scrolling. */
@@ -228,24 +248,6 @@ function magnetic() {
   return () => offs.forEach((off) => off());
 }
 
-/** One colour cloud in the hero drifts after the pointer. */
-function followPointer() {
-  const blob = document.querySelector<HTMLElement>("[data-follow]");
-  const hero = document.querySelector<HTMLElement>(".hero");
-  if (!blob || !hero || !matchMedia("(hover: hover)").matches) return () => {};
-  const follow = createAnimatable(blob, { x: 2200, y: 2200, ease: "out(2)" });
-  const move = (e: PointerEvent) => {
-    const r = hero.getBoundingClientRect();
-    follow.x((e.clientX - r.left - r.width / 2) * 0.5);
-    follow.y((e.clientY - r.top - r.height / 2) * 0.5);
-  };
-  hero.addEventListener("pointermove", move);
-  return () => {
-    hero.removeEventListener("pointermove", move);
-    follow.revert();
-  };
-}
-
 function countUp(el: HTMLElement) {
   const target = Number(el.dataset.count);
   const suffix = el.dataset.suffix ?? "";
@@ -287,10 +289,10 @@ export function Motion() {
       root.classList.add("anim", "anim-ready");
 
       heroIntro();
+      const removeWaves = heroWaves();
       const removeFaq = faqToggles();
       const scrollAnims = [...parallax(), visitThread()];
       const removeMagnetic = magnetic();
-      const removeFollow = followPointer();
 
       // Reveal groups as they scroll into view; elements entering together
       // are staggered as one batch.
@@ -321,8 +323,8 @@ export function Motion() {
         observer.disconnect();
         removeFaq();
         removeMagnetic();
-        removeFollow();
         scrollAnims.forEach((a) => a?.revert());
+        removeWaves();
       };
     });
 

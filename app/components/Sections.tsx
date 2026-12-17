@@ -1,35 +1,21 @@
 import Image from "next/image";
-import backMassage from "../../public/images/back-massage.jpg";
-import stoneCutout from "../../public/images/lapis-lazuli-stone-cutout.webp";
 import spaTowel from "../../public/images/spa-towel-candles.jpg";
-import valueCare from "../../public/images/value-care.jpg";
 import { BOOKING_HREF, contact, faqs, services, visitSteps } from "../content";
 import { ContactForm } from "./ContactForm";
 import { Icon } from "./Icons";
+import { waves, wavePath } from "./waves";
 
-/** Soft, slowly morphing colour clouds behind a section. */
-function Aura({ variant }: { variant: "hero" | "visit" | "booking" }) {
-  return (
-    <div className={`aura aura-${variant}`} aria-hidden>
-      <span className="blob blob-a" />
-      <span className="blob blob-b" />
-      <span className="blob blob-c" data-follow={variant === "hero" ? "" : undefined} />
-    </div>
-  );
-}
-
-/* ───────── Hero (light, arch photo, flowing lines) ───────── */
+/* ───────── Hero (text only, over rolling wave lines) ───────── */
 export function Hero() {
   return (
     <section className="hero">
-      <Aura variant="hero" />
       <svg className="hero-flow" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden>
-        <path data-draw d="M-40 520 C 220 380, 420 660, 720 520 S 1180 300, 1480 430" />
-        <path data-draw d="M-40 575 C 250 450, 470 700, 770 570 S 1210 360, 1480 480" />
-        <path data-draw d="M-40 630 C 280 520, 520 740, 820 620 S 1240 420, 1480 530" />
+        {waves.map((w, i) => (
+          <path key={i} d={wavePath(w, 0)} />
+        ))}
       </svg>
 
-      <div className="container hero-grid">
+      <div className="container hero-inner">
         <div className="hero-copy">
           <span className="eyebrow" data-anim="hero">
             Lazuli Massage Therapy
@@ -52,39 +38,6 @@ export function Hero() {
               View our massages
             </a>
           </div>
-        </div>
-
-        <div className="hero-art" data-anim="hero">
-          <div className="hero-arch" data-parallax="-5">
-            <Image
-              src={backMassage}
-              alt="A therapist's hands massaging a client's back in a calm, softly lit room"
-              fill
-              priority
-              placeholder="blur"
-              sizes="(min-width: 960px) 34vw, 80vw"
-              className="hero-photo"
-            />
-          </div>
-          <div className="hero-orb" data-parallax="9">
-            <Image src={valueCare} alt="" fill sizes="180px" placeholder="blur" />
-          </div>
-          <div className="hero-stone" data-parallax="16">
-            <div className="float">
-              <Image src={stoneCutout} alt="" sizes="140px" />
-            </div>
-          </div>
-          <a className="hero-badge" href={BOOKING_HREF} aria-label="Book your moment">
-            <svg viewBox="0 0 120 120" aria-hidden>
-              <defs>
-                <path id="badge-ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
-              </defs>
-              <text>
-                <textPath href="#badge-ring" textLength="274" lengthAdjust="spacing">Book your moment ✦ Lazuli ✦ Unwind ✦ </textPath>
-              </text>
-            </svg>
-            <span aria-hidden>✦</span>
-          </a>
         </div>
       </div>
 
@@ -208,7 +161,6 @@ export function Services() {
 export function Visit() {
   return (
     <section className="section visit" id="visit">
-      <Aura variant="visit" />
       <div className="container visit-grid">
         <div className="visit-media-wrap">
           <div className="visit-media" data-anim="clip">
@@ -299,7 +251,6 @@ export function Booking() {
     <section className="section booking" id="book">
       <div className="container">
         <div className="booking-shell">
-          <Aura variant="booking" />
           <div className="booking-grid">
             <div className="booking-intro" data-anim="up">
               <span className="eyebrow eyebrow-light">Book</span>

@@ -16,7 +16,7 @@ This document defines the visual direction, page structure, content guidance, re
 - **Conversion-focused:** make booking or contacting the business the clearest next step.
 - **Consistent:** use the Lapis Lazuli palette throughout all sections and interactive states.
 
-Avoid heavy dark surfaces, hard edges, heavy shadows, crowded layouts, and generic spa clichés. Gradients should be soft and blend sections into each other.
+Use solid colour backgrounds only: no gradients, blurred colour clouds or frosted-glass effects. Avoid heavy dark surfaces, hard edges, heavy shadows, crowded layouts, and generic spa clichés.
 
 ## 3. Color Palette
 
@@ -39,8 +39,7 @@ The page now lives mostly on light, soft surfaces derived from the palette above
 |---|---|---|
 | Pearl | `#FBF8F4` | Main page background |
 | Mist | `#E9ECF7` | Periwinkle tint of lapis; "Your visit" background, icon chips |
-| Periwinkle | `#8193CC` | Soft colour clouds, the visit thread |
-| Blush | `#F3E3DE` | Warm tint toward the gold; ribbon, section gradients |
+| Blush | `#F3E3DE` | Warm tint toward the gold; ribbon, open FAQ items |
 | Rose | `#C99A92` | Italic emphasis words in headings, small accents |
 
 ### Color usage rules
@@ -219,12 +218,11 @@ Image guidance:
 ## 9. Motion and Interaction
 
 The page should feel alive, fluid and gentle, never static. Motion is slow and soft (long eases, no hard snaps):
-- Hero: words rise one by one, the arch photo unveils, gold/rose/periwinkle lines draw themselves, a lapis stone floats, a circular "Book your moment" badge turns slowly, and one colour cloud follows the pointer.
-- Morphing, drifting colour clouds ("aura") behind the hero, the visit section and the booking card.
+- Hero: text only, centred, with no photos. Words rise one by one, and gold, rose and periwinkle lines draw themselves in and then keep rolling like waves.
 - An endless ribbon of calm words under the hero.
 - Section titles rise word by word; cards, steps and images reveal as they scroll into view.
 - Gentle scroll-linked parallax on photos and floating details; the thread linking the visit steps grows with scroll.
-- Buttons have a light sweep on hover; primary buttons lean toward the pointer.
+- Primary buttons lean toward the pointer and change colour on hover.
 - Shapes: arches for photos and cards, pill buttons, rounded panels.
 - Respect `prefers-reduced-motion`: all of the above stops and content shows immediately.
 

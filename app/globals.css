@@ -108,7 +108,7 @@ h3 em {
   content: "";
   width: 34px;
   height: 1px;
-  background: linear-gradient(90deg, var(--gold), var(--rose));
+  background: var(--gold);
 }
 .eyebrow-light {
   color: var(--gold-soft);
@@ -153,19 +153,6 @@ h3 em {
   cursor: pointer;
   transition: background 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s;
 }
-.btn::after {
-  /* light sweep on hover */
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
-  transform: translateX(-110%);
-  transition: transform 0.9s var(--soft);
-}
-.btn:hover::after {
-  transform: translateX(110%);
-}
 .btn-arrow {
   transition: transform 0.4s var(--soft);
 }
@@ -173,17 +160,16 @@ h3 em {
   transform: translateX(5px);
 }
 .btn-primary {
-  background: linear-gradient(120deg, var(--lapis), var(--royal) 60%, #3d68a8);
-  background-size: 200% 100%;
+  background: var(--lapis);
   color: #fff;
   box-shadow: 0 14px 30px -14px rgba(18, 59, 104, 0.65);
 }
 .btn-primary:hover {
-  background-position: 100% 0;
+  background: var(--royal);
   box-shadow: 0 18px 36px -14px rgba(18, 59, 104, 0.7);
 }
 .btn-gold {
-  background: linear-gradient(120deg, var(--gold), var(--gold-soft));
+  background: var(--gold);
   color: var(--deep);
 }
 .btn-outline-light {
@@ -196,8 +182,7 @@ h3 em {
 }
 .btn-ghost {
   border-color: rgba(18, 59, 104, 0.22);
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(6px);
+  background: transparent;
   color: var(--lapis);
 }
 .btn-ghost:hover {
@@ -230,7 +215,7 @@ h3 em {
   right: 0;
   bottom: 0;
   height: 1px;
-  background: linear-gradient(90deg, var(--gold), var(--rose));
+  background: var(--gold);
   transform: scaleX(0.35);
   transform-origin: left;
   transition: transform 0.5s var(--soft);
@@ -245,100 +230,6 @@ h3 em {
   transform: translateX(5px);
 }
 
-/* ───────── Aura: drifting, morphing colour clouds ───────── */
-.aura {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.blob {
-  position: absolute;
-  display: block;
-  width: 46vw;
-  max-width: 640px;
-  aspect-ratio: 1;
-  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
-  filter: blur(60px);
-  opacity: 0.75;
-  animation: morph 18s ease-in-out infinite alternate, drift 26s ease-in-out infinite alternate;
-}
-.blob-a {
-  top: -14%;
-  right: -8%;
-  background: radial-gradient(circle at 30% 30%, #cfd8f3, var(--periwinkle) 75%);
-  opacity: 0.55;
-}
-.blob-b {
-  bottom: -20%;
-  left: -12%;
-  background: radial-gradient(circle at 60% 40%, #fbe9e2, var(--blush) 60%, #e7c3ba);
-  animation-delay: -6s, -10s;
-  animation-duration: 22s, 30s;
-}
-.blob-c {
-  top: 30%;
-  left: 38%;
-  width: 26vw;
-  background: radial-gradient(circle, rgba(236, 220, 180, 0.95), rgba(213, 181, 106, 0.35));
-  opacity: 0.6;
-  animation-delay: -12s, -4s;
-}
-.aura-visit .blob-a {
-  top: 10%;
-  right: auto;
-  left: -14%;
-}
-.aura-visit .blob-b {
-  left: auto;
-  right: -10%;
-  bottom: -30%;
-}
-.aura-visit .blob-c {
-  top: 60%;
-  left: 50%;
-}
-.aura-booking .blob {
-  filter: blur(70px);
-}
-.aura-booking .blob-a {
-  background: radial-gradient(circle, #5e78c2, #2c4f8d 70%);
-  opacity: 0.8;
-}
-.aura-booking .blob-b {
-  background: radial-gradient(circle, rgba(232, 178, 166, 0.85), rgba(201, 154, 146, 0.3));
-  opacity: 0.55;
-}
-.aura-booking .blob-c {
-  background: radial-gradient(circle, rgba(236, 220, 180, 0.7), transparent 70%);
-  opacity: 0.45;
-}
-@keyframes morph {
-  0% {
-    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
-  }
-  50% {
-    border-radius: 61% 39% 46% 54% / 55% 62% 38% 45%;
-  }
-  100% {
-    border-radius: 38% 62% 41% 59% / 62% 35% 65% 38%;
-  }
-}
-@keyframes drift {
-  0% {
-    translate: 0 0;
-    rotate: 0deg;
-  }
-  50% {
-    translate: 6vw -4vw;
-    rotate: 40deg;
-  }
-  100% {
-    translate: -4vw 5vw;
-    rotate: -20deg;
-  }
-}
 @keyframes spin {
   to {
     rotate: 360deg;
@@ -386,9 +277,8 @@ h3 em {
 .is-scrolled .header-inner {
   height: 68px;
   padding: 0 10px 0 14px;
-  border-color: rgba(255, 255, 255, 0.7);
-  background: rgba(251, 248, 244, 0.72);
-  backdrop-filter: blur(18px) saturate(150%);
+  border-color: var(--line);
+  background: #fff;
   box-shadow: 0 20px 44px -24px rgba(18, 59, 104, 0.35);
 }
 .header-inner > [data-anim="nav"]:first-child {
@@ -409,7 +299,7 @@ h3 em {
   height: 44px;
   padding: 2px;
   border-radius: 50%;
-  background: conic-gradient(from 210deg, var(--gold), var(--rose), var(--gold-soft), var(--gold));
+  background: var(--gold);
   box-shadow: 0 8px 20px -8px rgba(201, 154, 146, 0.7);
   animation: spin 14s linear infinite;
 }
@@ -464,7 +354,7 @@ h3 em {
   bottom: 0;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--gold), var(--rose));
+  background: var(--gold);
   pointer-events: none;
   transition: transform 0.5s var(--soft), width 0.5s var(--soft), opacity 0.3s;
 }
@@ -488,8 +378,8 @@ h3 em {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: calc(92px + clamp(40px, 6vw, 80px)) 0 56px;
-  background: linear-gradient(180deg, var(--pearl), #f8f1ee 70%, var(--pearl));
+  padding: calc(92px + clamp(56px, 9vw, 120px)) 0 56px;
+  background: var(--pearl);
 }
 .hero-flow {
   position: absolute;
@@ -498,7 +388,8 @@ h3 em {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke-width: 1.2;
+  stroke-width: 1.4;
+  stroke-linecap: round;
   pointer-events: none;
 }
 .hero-flow path {
@@ -510,16 +401,17 @@ h3 em {
 .hero-flow path:nth-child(3) {
   stroke: rgba(129, 147, 204, 0.45);
 }
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(32px, 5vw, 72px);
+.hero-inner,
+.hero-copy {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
 }
 .hero h1 {
-  max-width: 640px;
+  max-width: 940px;
   margin: 22px 0 0;
-  font-size: clamp(3rem, 6.4vw, 5.6rem);
+  font-size: clamp(3rem, 7vw, 6.4rem);
   font-weight: 300;
   line-height: 0.98;
   color: var(--lapis);
@@ -540,7 +432,7 @@ h3 em {
   }
 }
 .hero-lead {
-  max-width: 520px;
+  max-width: 560px;
   margin: 26px 0 0;
   font-size: 1.12rem;
   color: var(--muted);
@@ -548,99 +440,9 @@ h3 em {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
   margin-top: 38px;
-}
-
-/* Arch photo with an orb, a floating stone and a rotating badge */
-.hero-art {
-  position: relative;
-  justify-self: center;
-  width: min(100%, 460px);
-  aspect-ratio: 4 / 5.4;
-}
-.hero-arch {
-  position: absolute;
-  inset: 0 8% 0 4%;
-  overflow: hidden;
-  border-radius: var(--arch);
-  box-shadow: 0 40px 80px -40px rgba(18, 59, 104, 0.55);
-}
-.hero-arch::after {
-  /* thin gold inner outline that follows the arch */
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: var(--arch);
-  pointer-events: none;
-}
-.hero-photo {
-  object-fit: cover;
-  object-position: 65% 40%;
-}
-.hero-orb {
-  position: absolute;
-  left: -8%;
-  bottom: 9%;
-  width: clamp(110px, 12vw, 170px);
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 50%;
-  border: 6px solid var(--pearl);
-  box-shadow: 0 24px 50px -24px rgba(18, 59, 104, 0.5);
-}
-.hero-orb img {
-  object-fit: cover;
-}
-.hero-stone {
-  position: absolute;
-  right: -6%;
-  bottom: -4%;
-  width: clamp(90px, 10vw, 140px);
-  filter: drop-shadow(0 20px 22px rgba(18, 59, 104, 0.35));
-  pointer-events: none;
-}
-.hero-stone img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.hero-badge {
-  position: absolute;
-  top: 6%;
-  right: -4%;
-  display: grid;
-  place-items: center;
-  width: clamp(104px, 10vw, 128px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: rgba(251, 248, 244, 0.85);
-  backdrop-filter: blur(8px);
-  color: var(--lapis);
-  text-decoration: none;
-  box-shadow: 0 16px 36px -18px rgba(18, 59, 104, 0.45);
-  transition: transform 0.5s var(--soft);
-}
-.hero-badge:hover {
-  transform: scale(1.08);
-}
-.hero-badge svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  animation: spin 22s linear infinite;
-}
-.hero-badge text {
-  font: 500 9.5px var(--sans);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  fill: var(--lapis);
-}
-.hero-badge > span {
-  font-size: 1.3rem;
-  color: var(--rose);
 }
 
 .service-bar {
@@ -655,9 +457,8 @@ h3 em {
   gap: 14px;
   padding: 12px 20px 12px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  background: #fff;
   text-decoration: none;
   color: var(--lapis);
   box-shadow: 0 10px 30px -20px rgba(18, 59, 104, 0.4);
@@ -675,7 +476,7 @@ h3 em {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--blush), var(--mist));
+  background: var(--blush);
   color: var(--royal);
   transition: rotate 0.6s var(--soft);
 }
@@ -696,8 +497,7 @@ h3 em {
 .ribbon {
   overflow: hidden;
   padding: 26px 0;
-  background: linear-gradient(90deg, var(--blush), var(--mist), var(--blush));
-  border-block: 1px solid rgba(255, 255, 255, 0.8);
+  background: var(--blush);
 }
 .ribbon-track {
   display: flex;
@@ -785,8 +585,7 @@ h3 em {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(251, 248, 244, 0.9);
-  backdrop-filter: blur(6px);
+  background: var(--pearl);
   color: var(--royal);
   transition: rotate 0.7s var(--soft);
 }
@@ -841,7 +640,7 @@ h3 em {
 /* ───────── Your visit (soft mist) ───────── */
 .visit {
   overflow: hidden;
-  background: linear-gradient(180deg, var(--pearl), var(--mist) 16%, #f1eef6 55%, var(--blush) 86%, var(--pearl));
+  background: var(--mist);
 }
 .visit-grid {
   display: grid;
@@ -871,8 +670,7 @@ h3 em {
   margin: 0;
   padding: 18px 22px;
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
+  background: #fff;
   font-size: 0.88rem;
   line-height: 1.5;
   color: var(--muted);
@@ -906,7 +704,7 @@ h3 em {
   display: block;
   width: 2px;
   left: 22.5px;
-  background: linear-gradient(180deg, var(--gold), var(--rose), var(--periwinkle));
+  background: var(--gold);
   transform-origin: top;
 }
 .visit-steps li {
@@ -942,7 +740,7 @@ h3 em {
 
 /* ───────── Why Lazuli (light, interactive values) ───────── */
 .why {
-  background: linear-gradient(180deg, var(--pearl), var(--ivory) 35%, var(--blush) 80%, var(--pearl));
+  background: var(--ivory);
 }
 .why-grid {
   display: grid;
@@ -985,15 +783,6 @@ h3 em {
 .why-layer img {
   object-fit: cover;
 }
-.why-photos::after {
-  /* gradient so the caption reads on any photo */
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: linear-gradient(180deg, rgba(14, 30, 49, 0) 50%, rgba(14, 30, 49, 0.7) 100%);
-  pointer-events: none;
-}
 .why-caption {
   position: absolute;
   left: 32px;
@@ -1001,6 +790,9 @@ h3 em {
   z-index: 4;
   display: flex;
   flex-direction: column;
+  padding: 14px 22px 16px;
+  border-radius: 20px;
+  background: var(--lapis);
   color: #fff;
   pointer-events: none;
 }
@@ -1030,8 +822,7 @@ h3 em {
   margin: 0;
   padding: 9px 16px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(6px);
+  background: #fff;
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--lapis);
@@ -1161,7 +952,7 @@ h3 em {
 .why-progress {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--gold), var(--rose));
+  background: var(--gold);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -1196,7 +987,7 @@ h3 em {
   transition: background 0.5s, box-shadow 0.5s;
 }
 .faq-list details[open] {
-  background: linear-gradient(135deg, #fff, #fbf3f0);
+  background: var(--blush);
   box-shadow: 0 24px 50px -32px rgba(18, 59, 104, 0.5);
 }
 .faq-list summary {
@@ -1265,7 +1056,7 @@ details[open] .faq-toggle::after {
   overflow: hidden;
   padding: clamp(36px, 6vw, 80px);
   border-radius: clamp(28px, 4vw, 56px);
-  background: linear-gradient(135deg, #17406f, #24508e 50%, #3a5b9a);
+  background: var(--lapis);
   color: #fff;
   box-shadow: 0 50px 100px -50px rgba(18, 59, 104, 0.7);
 }
@@ -1301,7 +1092,7 @@ details[open] .faq-toggle::after {
   flex: none;
   padding: 3px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold-soft), var(--rose));
+  background: var(--gold-soft);
   color: var(--deep);
 }
 .booking-details {
@@ -1326,7 +1117,7 @@ details[open] .faq-toggle::after {
   gap: 18px;
   padding: clamp(28px, 4vw, 44px);
   border-radius: 32px;
-  background: rgba(255, 255, 255, 0.96);
+  background: #fff;
   color: var(--midnight);
   box-shadow: 0 30px 70px -20px rgba(8, 20, 40, 0.45);
 }
@@ -1438,7 +1229,7 @@ details[open] .faq-toggle::after {
   padding: 8px 16px;
 }
 .form-done-icon {
-  background: linear-gradient(135deg, var(--royal), var(--rose));
+  background: var(--lapis);
 }
 
 /* ───────── Motion (anime.js, see components/Motion.tsx) ───────── */
@@ -1453,15 +1244,6 @@ details[open] .faq-toggle::after {
 }
 .anim [data-anim="clip"] > img:first-child {
   clip-path: inset(var(--reveal) 0% 0% 0%);
-}
-.anim .hero-orb,
-.anim .hero-badge,
-.anim .hero-stone {
-  opacity: 0;
-}
-.anim-ready .hero-flow path {
-  /* hidden until createDrawable takes over */
-  stroke-dasharray: 0 99999;
 }
 
 /* ───────── Responsive (sections) ───────── */
@@ -1515,8 +1297,7 @@ details[open] .faq-toggle::after {
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(18, 59, 104, 0.25);
-    backdrop-filter: blur(6px);
+    background: rgba(18, 59, 104, 0.35);
   }
   .drawer {
     position: fixed;
@@ -1530,16 +1311,13 @@ details[open] .faq-toggle::after {
     overflow-y: auto;
     isolation: isolate;
     border-radius: 32px;
-    background: linear-gradient(170deg, var(--pearl), var(--blush));
+    background: var(--pearl);
     color: var(--lapis);
     box-shadow: 0 30px 80px -30px rgba(18, 59, 104, 0.6);
     animation: drawer-in 0.6s var(--soft);
   }
   .drawer-texture {
-    z-index: -1;
-    object-fit: cover;
-    opacity: 0.12;
-    mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 60%);
+    display: none;
   }
   .drawer-open .drawer {
     display: flex;
@@ -1605,13 +1383,6 @@ details[open] .faq-toggle::after {
     font: italic 400 1.15rem var(--serif);
     color: var(--muted);
   }
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-  .hero-art {
-    width: min(78%, 420px);
-    margin-top: 16px;
-  }
   .service-bar {
     grid-template-columns: 1fr 1fr;
   }
@@ -1650,9 +1421,6 @@ details[open] .faq-toggle::after {
   .hero-actions .btn {
     flex: 1 1 100%;
   }
-  .hero-art {
-    width: 86%;
-  }
   .service-bar {
     grid-template-columns: 1fr;
   }
@@ -1686,7 +1454,7 @@ details[open] .faq-toggle::after {
   overflow: hidden;
   padding: 80px 0 0;
   border-radius: clamp(32px, 5vw, 64px) clamp(32px, 5vw, 64px) 0 0;
-  background: linear-gradient(160deg, #143a66, var(--deep));
+  background: var(--deep);
   color: rgba(245, 243, 238, 0.75);
   font-size: 0.9rem;
 }
@@ -1727,12 +1495,7 @@ details[open] .faq-toggle::after {
   margin: 40px 0 -0.22em;
   font: italic 300 clamp(5rem, 22vw, 20rem) / 1 var(--serif);
   text-align: center;
-  background: linear-gradient(100deg, rgba(255, 255, 255, 0.04), rgba(236, 220, 180, 0.22), rgba(201, 154, 146, 0.18), rgba(255, 255, 255, 0.04));
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: sheen 10s ease-in-out infinite;
+  color: rgba(236, 220, 180, 0.12);
   user-select: none;
   white-space: nowrap;
 }
