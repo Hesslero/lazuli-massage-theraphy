@@ -29,7 +29,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dmSerif.variable} ${dmSans.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${dmSerif.variable} ${dmSans.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Hide animated elements before first paint; Motion.tsx reveals them.
+            Falls back to visible if animations never start. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var r=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.classList.add('anim');setTimeout(function(){if(!r.classList.contains('anim-ready'))r.classList.remove('anim')},2500)})();`,
+          }}
+        />
+      </head>
       <body id="top">{children}</body>
     </html>
   );

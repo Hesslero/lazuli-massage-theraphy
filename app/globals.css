@@ -761,28 +761,29 @@ details[open] .faq-toggle::after {
   color: var(--muted);
 }
 
-/* ───────── Motion ───────── */
-.motion [data-reveal] {
+/* ───────── Motion (anime.js, see components/Motion.tsx) ───────── */
+/* Hidden only while JS animations are enabled; revealed by anime.js. */
+.anim [data-anim] {
   opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
-  transition-delay: var(--d, 0ms);
 }
-.motion [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
+/* Clip the image inside, not the observed container: a fully clipped
+   target never counts as intersecting for IntersectionObserver. */
+.anim [data-anim="clip"] {
+  --reveal: 100%;
 }
-.fade-in {
-  animation: fade-in 0.9s ease both;
-  animation-delay: var(--d, 0ms);
+.anim [data-anim="clip"] > img:first-child {
+  clip-path: inset(var(--reveal) 0% 0% 0% round 14px);
 }
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
+.service-photo,
+.visit-media,
+.stone-media {
+  overflow: hidden;
+}
+.stone-media {
+  overflow: visible;
+}
+.stone-media > img:first-child {
+  will-change: transform;
 }
 
 /* ───────── Responsive (sections) ───────── */

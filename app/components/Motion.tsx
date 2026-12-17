@@ -1,28 +1,213 @@
 "use client";
 
+import { animate, createScope, createTimeline, splitText, stagger } from "animejs";
 import { useEffect } from "react";
 
-/** Gentle scroll reveals. Content stays visible without JS or with reduced motion. */
+/**
+ * Page animations powered by anime.js.
+ *
+ * Elements marked with data-anim="…" start hidden (see the `.anim` rules in
+ * globals.css, enabled by an inline script in layout.tsx) and are revealed
+ * here. With reduced motion, or if this script never runs, everything stays
+ * visible.
+ */
+
+type Group = "up" | "card" | "step" | "clip" | "check";
+
+const reveals: Record<Group, (els: HTMLElement[]) => void> = {
+  // Generic fade-up for headings, copy blocks and the form.
+  up: (els) =>
+    animate(els, {
+      opacity: [0, 1],
+      y: [36, 0],
+      duration: 900,
+      delay: stagger(120),
+      ease: "out(3)",
+    }),
+
+  // Service cards rise in, then their photo settles and the icon pops.
+  card: (els) => {
+    animate(els, {
+      opacity: [0, 1],
+      y: [48, 0],
+      duration: 1000,
+      delay: stagger(140),
+      ease: "out(4)",
+    });
+    els.forEach((card, i) => {
+      const img = card.querySelector(".service-photo img");
+      const icon = card.querySelector("[data-anim='icon']");
+      if (img) animate(img, { scale: [1.18, 1], duration: 1600, delay: i * 140, ease: "out(3)" });
+      if (icon)
+        animate(icon, {
+          opacity: [0, 1],
+          scale: [0.4, 1],
+          rotate: [-30, 0],
+          duration: 900,
+          delay: 350 + i * 140,
+          ease: "outBack(1.8)",
+        });
+    });
+  },
+
+  // Visit steps slide in from the right; their numbers pop with a bounce.
+  step: (els) => {
+    animate(els, {
+      opacity: [0, 1],
+      x: [40, 0],
+      duration: 800,
+      delay: stagger(150),
+      ease: "out(3)",
+    });
+    animate(
+      els.map((el) => el.querySelector("[data-anim='num']")).filter(Boolean) as Element[],
+      {
+        opacity: [0, 1],
+        scale: [0, 1],
+        duration: 900,
+        delay: stagger(150, { start: 200 }),
+        ease: "outElastic(1, .6)",
+      },
+    );
+  },
+
+  // Images unveil from bottom to top.
+  clip: (els) =>
+    els.forEach((el) => {
+      // --reveal drives the image clip-path set in globals.css
+      animate(el, {
+        opacity: [0, 1],
+        "--reveal": ["100%", "0%"],
+        duration: 1300,
+        ease: "inOut(3)",
+      });
+      const img = el.querySelector("img");
+      if (img) animate(img, { scale: [1.25, 1], duration: 1800, ease: "out(3)" });
+      const badge = el.querySelector("[data-anim='badge']");
+      if (badge)
+        animate(badge, {
+          opacity: [0, 1],
+          scale: [0, 1],
+          rotate: [-120, 0],
+          duration: 1200,
+          delay: 700,
+          ease: "outBack(1.4)",
+        });
+    }),
+
+  // Booking checklist ticks in one by one.
+  check: (els) =>
+    animate(els, {
+      opacity: [0, 1],
+      x: [-24, 0],
+      duration: 700,
+      delay: stagger(180, { start: 300 }),
+      ease: "outBack(1.4)",
+    }),
+};
+
+function heroIntro() {
+  const tl = createTimeline({ defaults: { ease: "out(4)" } });
+
+  // Headline words rise from behind a mask.
+  const h1 = document.querySelector<HTMLElement>(".hero h1");
+  const words = h1 ? splitText(h1, { words: { wrap: "clip" } }).words : [];
+
+  tl.add(".hero [data-anim='hero']", { opacity: [0, 1], duration: 10 }, 0)
+    .add(".hero .eyebrow", { x: [-30, 0], opacity: [0, 1], duration: 800 }, 0)
+    .add(words, { y: ["110%", "0%"], duration: 900, delay: stagger(55) }, 150)
+    .add(".hero-lead", { y: [24, 0], opacity: [0, 1], duration: 900 }, "-=600")
+    .add(".hero-actions", { y: [24, 0], opacity: [0, 1], duration: 900 }, "-=700")
+    .add(
+      "[data-anim='bar']",
+      { y: [40, 0], opacity: [0, 1], duration: 800, delay: stagger(100) },
+      "-=600",
+    )
+    .add(
+      ".service-bar-icon",
+      { scale: [0, 1], rotate: [-90, 0], duration: 800, delay: stagger(100), ease: "outBack(2)" },
+      "-=700",
+    );
+
+  // Slow cinematic zoom on the hero photo.
+  animate(".hero-bg", { scale: [1.15, 1], duration: 6000, ease: "out(2)" });
+}
+
+function countUp(el: HTMLElement) {
+  const target = Number(el.dataset.count);
+  const suffix = el.dataset.suffix ?? "";
+  const counter = { value: 0 };
+  animate(counter, {
+    value: target,
+    duration: 2200,
+    ease: "out(4)",
+    onUpdate: () => {
+      el.textContent = Math.round(counter.value).toLocaleString("en-US") + suffix;
+    },
+  });
+}
+
+/** Animate FAQ answers when a question is opened. */
+function faqToggles() {
+  const items = document.querySelectorAll<HTMLDetailsElement>(".faq-list details");
+  const onToggle = (e: Event) => {
+    const d = e.currentTarget as HTMLDetailsElement;
+    if (!d.open) return;
+    const answer = d.querySelector("p");
+    if (answer) animate(answer, { opacity: [0, 1], y: [-10, 0], duration: 500, ease: "out(3)" });
+  };
+  items.forEach((d) => d.addEventListener("toggle", onToggle));
+  return () => items.forEach((d) => d.removeEventListener("toggle", onToggle));
+}
+
 export function Motion() {
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const root = document.documentElement;
-    root.classList.add("motion");
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-in");
-            observer.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.12 },
-    );
-    document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
-    return () => {
-      observer.disconnect();
-      root.classList.remove("motion");
-    };
+
+    const scope = createScope({
+      mediaQueries: { reduceMotion: "(prefers-reduced-motion: reduce)" },
+    }).add((self) => {
+      if (self?.matches.reduceMotion) {
+        root.classList.remove("anim");
+        return;
+      }
+      root.classList.add("anim", "anim-ready");
+
+      heroIntro();
+      const removeFaq = faqToggles();
+
+      // Reveal groups as they scroll into view; elements entering together
+      // are staggered as one batch.
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const batches = new Map<Group, HTMLElement[]>();
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target as HTMLElement;
+            observer.unobserve(el);
+            if (el.dataset.count) {
+              countUp(el);
+              return;
+            }
+            const group = el.dataset.anim as Group;
+            batches.set(group, [...(batches.get(group) ?? []), el]);
+          });
+          batches.forEach((els, group) => reveals[group]?.(els));
+        },
+        { threshold: 0.18, rootMargin: "0px 0px -40px 0px" },
+      );
+      (Object.keys(reveals) as Group[]).forEach((group) =>
+        document.querySelectorAll(`[data-anim='${group}']`).forEach((el) => observer.observe(el)),
+      );
+      document.querySelectorAll("[data-count]").forEach((el) => observer.observe(el));
+
+      return () => {
+        observer.disconnect();
+        removeFaq();
+      };
+    });
+
+    return () => scope.revert();
   }, []);
 
   return null;

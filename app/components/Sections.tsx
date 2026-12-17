@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import backMassage from "../../public/images/back-massage.jpg";
 import lapisStone from "../../public/images/lapis-lazuli-stone.jpg";
 import lapisTexture from "../../public/images/lapis-lazuli-texture.jpg";
@@ -7,8 +6,6 @@ import spaTowel from "../../public/images/spa-towel-candles.jpg";
 import { BOOKING_HREF, contact, faqs, services, visitSteps } from "../content";
 import { ContactForm } from "./ContactForm";
 import { Icon } from "./Icons";
-
-const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /* ───────── Hero (dark, full-bleed photo) ───────── */
 export function Hero() {
@@ -24,15 +21,15 @@ export function Hero() {
         className="hero-bg"
       />
       <div className="container hero-inner">
-        <span className="eyebrow eyebrow-light fade-in">Lazuli Massage Therapy</span>
-        <h1 className="fade-in" style={delay(100)}>
+        <span className="eyebrow eyebrow-light" data-anim="hero">Lazuli Massage Therapy</span>
+        <h1 data-anim="hero">
           Massage therapy to help you <em>pause</em>, unwind and feel at ease.
         </h1>
-        <p className="hero-lead fade-in" style={delay(200)}>
+        <p className="hero-lead" data-anim="hero">
           Relaxing Swedish, deep tissue, hot stone and aromatherapy massages,
           each one adapted to the pressure and pace you prefer.
         </p>
-        <div className="hero-actions fade-in" style={delay(300)}>
+        <div className="hero-actions" data-anim="hero">
           <a className="btn btn-gold" href={BOOKING_HREF}>
             Book an appointment
           </a>
@@ -43,9 +40,9 @@ export function Hero() {
       </div>
 
       <div className="container">
-        <nav className="service-bar fade-in" style={delay(420)} aria-label="Our massages">
+        <nav className="service-bar" aria-label="Our massages">
           {services.map((s) => (
-            <a key={s.id} href={`#${s.id}`}>
+            <a key={s.id} href={`#${s.id}`} data-anim="bar">
               <span className="service-bar-icon">
                 <Icon name={s.icon} />
               </span>
@@ -66,7 +63,7 @@ export function Services() {
   return (
     <section className="section services" id="services">
       <div className="container">
-        <div className="section-head" data-reveal>
+        <div className="section-head" data-anim="up">
           <span className="eyebrow">Our massages</span>
           <h2 className="title">Four ways to make time for yourself</h2>
           <p className="lead">
@@ -76,13 +73,13 @@ export function Services() {
         </div>
 
         <div className="service-list">
-          {services.map((s, i) => (
-            <article key={s.id} id={s.id} className="service-card" data-reveal style={delay((i % 2) * 120)}>
+          {services.map((s) => (
+            <article key={s.id} id={s.id} className="service-card" data-anim="card">
               <div className="service-photo">
                 <Image src={s.image} alt={s.alt} fill placeholder="blur" sizes="(min-width: 900px) 24vw, 100vw" />
               </div>
               <div className="service-info">
-                <span className="service-icon">
+                <span className="service-icon" data-anim="icon">
                   <Icon name={s.icon} />
                 </span>
                 <h3>{s.name}</h3>
@@ -126,7 +123,7 @@ export function Visit() {
   return (
     <section className="section visit" id="visit">
       <div className="container visit-grid">
-        <div className="visit-media" data-reveal>
+        <div className="visit-media" data-anim="clip">
           <Image
             src={spaTowel}
             alt="A rolled white towel, a reed diffuser and lit candles in soft light"
@@ -136,7 +133,7 @@ export function Visit() {
           />
         </div>
         <div>
-          <div data-reveal>
+          <div data-anim="up">
             <span className="eyebrow eyebrow-light">Your visit</span>
             <h2 className="title">What to expect, step by step</h2>
             <p className="lead">
@@ -146,8 +143,8 @@ export function Visit() {
           </div>
           <ol className="visit-steps">
             {visitSteps.map((step, i) => (
-              <li key={step.title} data-reveal style={delay(i * 100)}>
-                <span className="visit-num">{i + 1}</span>
+              <li key={step.title} data-anim="step">
+                <span className="visit-num" data-anim="num">{i + 1}</span>
                 <div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
@@ -166,7 +163,7 @@ export function Stone() {
   return (
     <section className="section stone" id="stone">
       <div className="container stone-grid">
-        <div data-reveal>
+        <div data-anim="up">
           <span className="eyebrow">The stone behind our name</span>
           <h2 className="title">Deep blue, touched with gold</h2>
           <p className="lead">
@@ -182,7 +179,7 @@ export function Stone() {
           </p>
           <div className="facts">
             <div>
-              <strong>6,000+</strong>
+              <strong data-count="6000" data-suffix="+">6,000+</strong>
               <span>years of history</span>
             </div>
             <div>
@@ -195,7 +192,7 @@ export function Stone() {
             </div>
           </div>
         </div>
-        <div className="stone-media" data-reveal style={delay(120)}>
+        <div className="stone-media" data-anim="clip">
           <Image
             src={lapisStone}
             alt="A raw piece of lapis lazuli, deep blue with golden veins of pyrite"
@@ -203,7 +200,7 @@ export function Stone() {
             placeholder="blur"
             sizes="(min-width: 900px) 45vw, 100vw"
           />
-          <Image src={lapisTexture} alt="" sizes="140px" className="stone-badge" />
+          <Image src={lapisTexture} alt="" sizes="140px" className="stone-badge" data-anim="badge" />
         </div>
       </div>
     </section>
@@ -215,7 +212,7 @@ export function FAQ() {
   return (
     <section className="section faq" id="faq">
       <div className="container faq-grid">
-        <div className="faq-intro" data-reveal>
+        <div className="faq-intro" data-anim="up">
           <span className="eyebrow">Questions</span>
           <h2 className="title">Good to know before your massage</h2>
           <p className="lead">
@@ -226,7 +223,7 @@ export function FAQ() {
             Ask a question
           </a>
         </div>
-        <div className="faq-list" data-reveal style={delay(120)}>
+        <div className="faq-list" data-anim="up">
           {faqs.map((f, i) => (
             <details key={f.q} open={i === 0}>
               <summary>
@@ -254,7 +251,7 @@ export function Booking() {
     <section className="section booking" id="book">
       <Image src={lapisTexture} alt="" fill sizes="100vw" className="booking-bg" />
       <div className="container booking-grid">
-        <div className="booking-intro" data-reveal>
+        <div className="booking-intro" data-anim="up">
           <span className="eyebrow eyebrow-light">Book</span>
           <h2 className="title">Request your appointment</h2>
           <p className="lead">
@@ -262,13 +259,13 @@ export function Booking() {
             back to you to confirm.
           </p>
           <ul className="next-steps">
-            <li>
+            <li data-anim="check">
               <Icon name="check" size={20} /> Send your request in under a minute
             </li>
-            <li>
+            <li data-anim="check">
               <Icon name="check" size={20} /> We contact you to confirm day and time
             </li>
-            <li>
+            <li data-anim="check">
               <Icon name="check" size={20} /> Your appointment is booked once confirmed
             </li>
           </ul>

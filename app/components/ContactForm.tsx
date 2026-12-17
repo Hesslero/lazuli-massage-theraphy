@@ -60,7 +60,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="booking-form" onSubmit={handleSubmit} data-reveal>
+    <form className="booking-form" onSubmit={handleSubmit} data-anim="up">
       <h3 className="form-title">Appointment request</h3>
       <p className="draft-note">Draft: this form does not send anything yet.</p>
 
