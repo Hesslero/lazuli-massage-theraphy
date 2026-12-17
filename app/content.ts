@@ -22,7 +22,7 @@ export const BOOKING_HREF = "#book";
 export const navLinks = [
   { label: "Services", href: "#services" },
   { label: "Your visit", href: "#visit" },
-  { label: "Our stone", href: "#stone" },
+  { label: "Why Lazuli", href: "#why" },
   { label: "FAQ", href: "#faq" },
   { label: "Book", href: "#book" },
 ];

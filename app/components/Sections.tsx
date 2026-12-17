@@ -1,6 +1,5 @@
 import Image from "next/image";
 import backMassage from "../../public/images/back-massage.jpg";
-import lapisStone from "../../public/images/lapis-lazuli-stone.jpg";
 import lapisTexture from "../../public/images/lapis-lazuli-texture.jpg";
 import spaTowel from "../../public/images/spa-towel-candles.jpg";
 import { BOOKING_HREF, contact, faqs, services, visitSteps } from "../content";
@@ -152,55 +151,6 @@ export function Visit() {
               </li>
             ))}
           </ol>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── The stone (light) ───────── */
-export function Stone() {
-  return (
-    <section className="section stone" id="stone">
-      <div className="container stone-grid">
-        <div data-anim="up">
-          <span className="eyebrow">The stone behind our name</span>
-          <h2 className="title">Deep blue, touched with gold</h2>
-          <p className="lead">
-            Lapis lazuli is a deep blue stone flecked with golden pyrite. It has
-            been treasured for thousands of years, carved into jewelry and
-            ground into ultramarine, a pigment painters once prized as highly
-            as gold.
-          </p>
-          <p className="lead">
-            We chose its name because its quiet blue and warm glints of gold
-            reflect what we want every visit to feel like: calm, unhurried and
-            made with care.
-          </p>
-          <div className="facts">
-            <div>
-              <strong data-count="6000" data-suffix="+">6,000+</strong>
-              <span>years of history</span>
-            </div>
-            <div>
-              <strong>Pyrite</strong>
-              <span>its golden flecks</span>
-            </div>
-            <div>
-              <strong>Ultramarine</strong>
-              <span>the pigment made from it</span>
-            </div>
-          </div>
-        </div>
-        <div className="stone-media" data-anim="clip">
-          <Image
-            src={lapisStone}
-            alt="A raw piece of lapis lazuli, deep blue with golden veins of pyrite"
-            fill
-            placeholder="blur"
-            sizes="(min-width: 900px) 45vw, 100vw"
-          />
-          <Image src={lapisTexture} alt="" sizes="140px" className="stone-badge" data-anim="badge" />
         </div>
       </div>
     </section>
