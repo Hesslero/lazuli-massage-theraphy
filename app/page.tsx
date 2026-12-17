@@ -1,15 +1,7 @@
+import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Motion } from "./components/Motion";
-import {
-  Booking,
-  FinalCTA,
-  Footer,
-  Hero,
-  Manifesto,
-  Services,
-  Stone,
-  Visit,
-} from "./components/Sections";
+import { Booking, FAQ, Hero, Services, Stone, Visit } from "./components/Sections";
 
 export default function Home() {
   return (
@@ -20,12 +12,11 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <Manifesto />
-        <Visit />
         <Services />
+        <Visit />
         <Stone />
+        <FAQ />
         <Booking />
-        <FinalCTA />
       </main>
       <Footer />
       <Motion />

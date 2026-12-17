@@ -4,248 +4,245 @@ import backMassage from "../../public/images/back-massage.jpg";
 import lapisStone from "../../public/images/lapis-lazuli-stone.jpg";
 import lapisTexture from "../../public/images/lapis-lazuli-texture.jpg";
 import spaTowel from "../../public/images/spa-towel-candles.jpg";
-import { BOOKING_HREF, brand, contact, navLinks, services, steps } from "../content";
+import { BOOKING_HREF, contact, faqs, services, visitSteps } from "../content";
 import { ContactForm } from "./ContactForm";
 import { Icon } from "./Icons";
 
-/** Stagger helper for CSS animation/transition delays. */
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
+/* ───────── Hero (dark, full-bleed photo) ───────── */
 export function Hero() {
   return (
     <section className="hero">
-      <div className="hero-index" aria-hidden>
-        <i />
-        <small>Welcome</small>
-      </div>
-
-      <div className="hero-copy">
-        <p className="kicker rise" style={delay(120)}>
-          Massage therapy · Your space for well-being
-        </p>
-        <h1 className="rise" style={delay(235)}>
-          Give yourself a moment to <em>reconnect.</em>
+      <Image
+        src={backMassage}
+        alt=""
+        fill
+        priority
+        placeholder="blur"
+        sizes="100vw"
+        className="hero-bg"
+      />
+      <div className="container hero-inner">
+        <span className="eyebrow eyebrow-light fade-in">Lazuli Massage Therapy</span>
+        <h1 className="fade-in" style={delay(100)}>
+          Massage therapy to help you <em>pause</em>, unwind and feel at ease.
         </h1>
-        <p className="hero-lead rise" style={delay(350)}>
-          Enjoy a massage experience designed to help you step away from your
-          routine and make time for your well-being.
+        <p className="hero-lead fade-in" style={delay(200)}>
+          Relaxing Swedish, deep tissue, hot stone and aromatherapy massages,
+          each one adapted to the pressure and pace you prefer.
         </p>
-        <div className="hero-actions rise" style={delay(465)}>
-          <a className="pill-link" href={BOOKING_HREF}>
-            Book an appointment <span aria-hidden>↗</span>
+        <div className="hero-actions fade-in" style={delay(300)}>
+          <a className="btn btn-gold" href={BOOKING_HREF}>
+            Book an appointment
           </a>
-          <a className="text-link" href="#services">
-            Explore services
+          <a className="btn btn-outline-light" href="#services">
+            View our massages
           </a>
         </div>
       </div>
 
-      <div className="hero-visual rise-visual">
-        <div className="orbit orbit-one" aria-hidden />
-        <div className="orbit orbit-two" aria-hidden />
-        <Image
-          src={backMassage}
-          alt="A massage therapist's hands working gently on a client's upper back"
-          priority
-          placeholder="blur"
-          sizes="(min-width: 650px) 40vw, 320px"
-          className="hero-photo"
-        />
-        <Image src={lapisTexture} alt="" sizes="96px" className="hero-stone" />
-        <p className="hero-caption">
-          <span aria-hidden>✦</span>A pause, just for you
-        </p>
+      <div className="container">
+        <nav className="service-bar fade-in" style={delay(420)} aria-label="Our massages">
+          {services.map((s) => (
+            <a key={s.id} href={`#${s.id}`}>
+              <span className="service-bar-icon">
+                <Icon name={s.icon} />
+              </span>
+              <span>
+                <strong>{s.short}</strong>
+                <small>{s.pressure} pressure</small>
+              </span>
+            </a>
+          ))}
+        </nav>
       </div>
-
-      <a className="scroll-cue" href="#lazuli">
-        <span>Scroll to explore</span>
-        <i aria-hidden>↓</i>
-      </a>
     </section>
   );
 }
 
-const flecks = [
-  { left: "8%", top: "12%", s: 12, path: "drift-1", t: 22 },
-  { right: "8%", top: "15%", s: 9, path: "drift-2", t: 28 },
-  { left: "12%", top: "48%", s: 10, path: "drift-3", t: 20 },
-  { left: "15%", top: "80%", s: 14, path: "drift-1", t: 25 },
-  { right: "6%", top: "48%", s: 8, path: "drift-3", t: 21 },
-  { right: "14%", top: "78%", s: 11, path: "drift-2", t: 26 },
-];
-
-export function Manifesto() {
+/* ───────── Services (light) ───────── */
+export function Services() {
   return (
-    <section className="manifesto" id="lazuli">
-      {flecks.map(({ s, path, t, ...pos }, i) => (
-        <span
-          key={i}
-          className="fleck"
-          aria-hidden
-          style={{ ...pos, ...({ "--s": `${s}px`, "--path": path, "--t": `${t}s` } as CSSProperties) }}
-        />
-      ))}
+    <section className="section services" id="services">
+      <div className="container">
+        <div className="section-head" data-reveal>
+          <span className="eyebrow">Our massages</span>
+          <h2 className="title">Four ways to make time for yourself</h2>
+          <p className="lead">
+            Every session is adapted to you. Read about each massage below, or
+            tell us what you are looking for and we will help you choose.
+          </p>
+        </div>
 
-      <span className="kicker">The Lazuli way</span>
+        <div className="service-list">
+          {services.map((s, i) => (
+            <article key={s.id} id={s.id} className="service-card" data-reveal style={delay((i % 2) * 120)}>
+              <div className="service-photo">
+                <Image src={s.image} alt={s.alt} fill placeholder="blur" sizes="(min-width: 900px) 24vw, 100vw" />
+              </div>
+              <div className="service-info">
+                <span className="service-icon">
+                  <Icon name={s.icon} />
+                </span>
+                <h3>{s.name}</h3>
+                <p>{s.description}</p>
+                <dl className="service-facts">
+                  <div>
+                    <dt>Pressure</dt>
+                    <dd>{s.pressure}</dd>
+                  </div>
+                  <div>
+                    <dt>Good for</dt>
+                    <dd>{s.goodFor}</dd>
+                  </div>
+                  {s.duration && (
+                    <div>
+                      <dt>Duration</dt>
+                      <dd>{s.duration}</dd>
+                    </div>
+                  )}
+                  {s.price && (
+                    <div>
+                      <dt>Price</dt>
+                      <dd>{s.price}</dd>
+                    </div>
+                  )}
+                </dl>
+                <a className="link-arrow" href={BOOKING_HREF} data-service={s.id}>
+                  Book this massage <span aria-hidden>→</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-      <div className="manifesto-title" data-reveal>
-        <p>A massage at Lazuli is</p>
-        <h2 className="display">
-          Not a rush.
-          <br />
-          Not a routine.
-          <br />
-          <em>Time for you.</em>
-        </h2>
-        <figure className="practice-image">
+/* ───────── Your visit (dark) ───────── */
+export function Visit() {
+  return (
+    <section className="section visit" id="visit">
+      <div className="container visit-grid">
+        <div className="visit-media" data-reveal>
           <Image
             src={spaTowel}
             alt="A rolled white towel, a reed diffuser and lit candles in soft light"
+            fill
             placeholder="blur"
-            sizes="(min-width: 650px) 520px, 100vw"
+            sizes="(min-width: 900px) 40vw, 100vw"
           />
-          <figcaption>A space to leave the noise behind.</figcaption>
-        </figure>
-      </div>
-
-      {/* PLACEHOLDER: refine with verified details about the business. */}
-      <div className="manifesto-copy" data-reveal style={delay(150)}>
-        <p>
-          Every session is time devoted entirely to you: a serene setting,
-          attentive care, and room to leave the everyday behind for a while.
-        </p>
-        <p>
-          We welcome you without hurry and listen to your preferences, so the
-          experience feels like your own from the moment you arrive.
-        </p>
-        <aside>
-          Deep blue for calm, warm gold for care: the colors of the stone that
-          gives us our name.
-        </aside>
-      </div>
-    </section>
-  );
-}
-
-export function Visit() {
-  return (
-    <section className="path-section" id="visit" data-path>
-      <div className="path-heading" data-reveal>
+        </div>
         <div>
-          <span className="kicker">The visit</span>
-          <h2 className="display">
-            Four simple steps.
-            <br />
-            One calm visit.
-          </h2>
+          <div data-reveal>
+            <span className="eyebrow eyebrow-light">Your visit</span>
+            <h2 className="title">What to expect, step by step</h2>
+            <p className="lead">
+              Whether it is your first massage or your fiftieth, here is how a
+              visit to Lazuli works.
+            </p>
+          </div>
+          <ol className="visit-steps">
+            {visitSteps.map((step, i) => (
+              <li key={step.title} data-reveal style={delay(i * 100)}>
+                <span className="visit-num">{i + 1}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-        <p>Every visit follows your pace, never a formula.</p>
-      </div>
-
-      <div className="path-layout">
-        <div className="path-line" aria-hidden>
-          <span className="path-progress" />
-        </div>
-        {steps.map((step, i) => (
-          <article key={step.title} className="path-step" data-reveal style={delay(i * 180)}>
-            <div className="step-icon">
-              <Icon name={step.icon} />
-            </div>
-            <div>
-              <p className="step-count">Step 0{i + 1}</p>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          </article>
-        ))}
       </div>
     </section>
   );
 }
 
-export function Services() {
-  return (
-    <section className="services" id="services">
-      <div className="services-sticky">
-        <span className="kicker">Services</span>
-        <h2>
-          Choose your
-          <br />
-          <em>massage.</em>
-        </h2>
-        <p>
-          Each session is adapted to your preferences. Ask us about any of them
-          and we will help you choose.
-        </p>
-      </div>
-
-      <div>
-        {services.map((s, i) => (
-          <article key={s.name} className="service-panel" data-reveal style={delay(i * 130)}>
-            <span>0{i + 1}</span>
-            <h3>{s.name}</h3>
-            <p>{s.description}</p>
-            {(s.duration || s.price) && (
-              <p className="service-meta">
-                {s.duration && <span>{s.duration}</span>}
-                {s.price && <strong>{s.price}</strong>}
-              </p>
-            )}
-            <a href={BOOKING_HREF}>
-              Ask about it <span className="sr-only">: {s.name}</span>
-              <span aria-hidden>↗</span>
-            </a>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
+/* ───────── The stone (light) ───────── */
 export function Stone() {
   return (
-    <section className="stone" id="stone">
-      <figure className="stone-arch" data-reveal>
-        <Image
-          src={lapisStone}
-          alt="A raw piece of lapis lazuli, deep blue with golden veins of pyrite"
-          placeholder="blur"
-          sizes="(min-width: 650px) 38vw, 100vw"
-        />
-        <figcaption>Lapis lazuli · deep blue, golden pyrite</figcaption>
-      </figure>
-
-      <div className="stone-copy" data-reveal style={delay(150)}>
-        <span className="kicker">The stone behind our name</span>
-        <h2 className="display">
-          Deep blue,
-          <br />
-          <em>touched with gold.</em>
-        </h2>
-        <p className="stone-intro">
-          Lapis lazuli has been treasured for thousands of years: a calm, deep
-          blue scattered with flecks of golden pyrite.
-        </p>
-        <div className="stone-columns">
-          <p>
-            It was carved into jewelry and ground into ultramarine, a pigment
-            painters once prized as highly as gold.
+    <section className="section stone" id="stone">
+      <div className="container stone-grid">
+        <div data-reveal>
+          <span className="eyebrow">The stone behind our name</span>
+          <h2 className="title">Deep blue, touched with gold</h2>
+          <p className="lead">
+            Lapis lazuli is a deep blue stone flecked with golden pyrite. It has
+            been treasured for thousands of years, carved into jewelry and
+            ground into ultramarine, a pigment painters once prized as highly
+            as gold.
           </p>
-          <p>
-            Its quiet blue and warm glints of gold inspire everything about our
-            space: calm, unhurried, and made with care.
+          <p className="lead">
+            We chose its name because its quiet blue and warm glints of gold
+            reflect what we want every visit to feel like: calm, unhurried and
+            made with care.
           </p>
+          <div className="facts">
+            <div>
+              <strong>6,000+</strong>
+              <span>years of history</span>
+            </div>
+            <div>
+              <strong>Pyrite</strong>
+              <span>its golden flecks</span>
+            </div>
+            <div>
+              <strong>Ultramarine</strong>
+              <span>the pigment made from it</span>
+            </div>
+          </div>
         </div>
-        <div className="chips">
-          <span>Deep lapis blue</span>
-          <span>Golden pyrite</span>
-          <span>Treasured for millennia</span>
+        <div className="stone-media" data-reveal style={delay(120)}>
+          <Image
+            src={lapisStone}
+            alt="A raw piece of lapis lazuli, deep blue with golden veins of pyrite"
+            fill
+            placeholder="blur"
+            sizes="(min-width: 900px) 45vw, 100vw"
+          />
+          <Image src={lapisTexture} alt="" sizes="140px" className="stone-badge" />
         </div>
       </div>
     </section>
   );
 }
 
+/* ───────── FAQ (light ivory) ───────── */
+export function FAQ() {
+  return (
+    <section className="section faq" id="faq">
+      <div className="container faq-grid">
+        <div className="faq-intro" data-reveal>
+          <span className="eyebrow">Questions</span>
+          <h2 className="title">Good to know before your massage</h2>
+          <p className="lead">
+            Can&apos;t find your answer? Write to us in the booking form and we
+            will get back to you.
+          </p>
+          <a className="btn btn-primary" href={BOOKING_HREF}>
+            Ask a question
+          </a>
+        </div>
+        <div className="faq-list" data-reveal style={delay(120)}>
+          {faqs.map((f, i) => (
+            <details key={f.q} open={i === 0}>
+              <summary>
+                {f.q}
+                <span className="faq-toggle" aria-hidden />
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Booking (dark) ───────── */
 export function Booking() {
   const whatsappHref = contact.whatsapp
     ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
@@ -254,121 +251,67 @@ export function Booking() {
     : null;
 
   return (
-    <section className="booking" id="book">
-      <div className="booking-intro" data-reveal>
-        <span className="kicker">Book</span>
-        <h2>
-          A pause,
-          <br />
-          whenever you
-          <br />
-          need it.
-        </h2>
-        <p>
-          Leave your details and we will get in touch to find a day and time
-          that works for you.
-        </p>
-        <dl className="booking-details">
-          {contact.phone && (
-            <div>
-              <dt>Phone</dt>
-              <dd>
-                <a href={`tel:${contact.phone}`}>{contact.phone}</a>
-              </dd>
-            </div>
+    <section className="section booking" id="book">
+      <Image src={lapisTexture} alt="" fill sizes="100vw" className="booking-bg" />
+      <div className="container booking-grid">
+        <div className="booking-intro" data-reveal>
+          <span className="eyebrow eyebrow-light">Book</span>
+          <h2 className="title">Request your appointment</h2>
+          <p className="lead">
+            Tell us which massage you would like and when suits you. We will get
+            back to you to confirm.
+          </p>
+          <ul className="next-steps">
+            <li>
+              <Icon name="check" size={20} /> Send your request in under a minute
+            </li>
+            <li>
+              <Icon name="check" size={20} /> We contact you to confirm day and time
+            </li>
+            <li>
+              <Icon name="check" size={20} /> Your appointment is booked once confirmed
+            </li>
+          </ul>
+          {(contact.phone || contact.email || contact.address || contact.hours) && (
+            <dl className="booking-details">
+              {contact.phone && (
+                <div>
+                  <dt>Phone</dt>
+                  <dd>
+                    <a href={`tel:${contact.phone}`}>{contact.phone}</a>
+                  </dd>
+                </div>
+              )}
+              {contact.email && (
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  </dd>
+                </div>
+              )}
+              {contact.address && (
+                <div>
+                  <dt>Address</dt>
+                  <dd>{contact.address}</dd>
+                </div>
+              )}
+              {contact.hours && (
+                <div>
+                  <dt>Hours</dt>
+                  <dd>{contact.hours}</dd>
+                </div>
+              )}
+            </dl>
           )}
-          {contact.email && (
-            <div>
-              <dt>Email</dt>
-              <dd>
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              </dd>
-            </div>
+          {whatsappHref && (
+            <a className="btn btn-outline-light" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              Message us on WhatsApp
+            </a>
           )}
-          {contact.address && (
-            <div>
-              <dt>Address</dt>
-              <dd>{contact.address}</dd>
-            </div>
-          )}
-          {contact.hours && (
-            <div>
-              <dt>Hours</dt>
-              <dd>{contact.hours}</dd>
-            </div>
-          )}
-        </dl>
-        {whatsappHref && (
-          <a className="text-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-            Message us on WhatsApp ↗
-          </a>
-        )}
-      </div>
-
-      <ContactForm />
-    </section>
-  );
-}
-
-export function FinalCTA() {
-  return (
-    <section className="contact" aria-labelledby="cta-title">
-      <Image src={lapisTexture} alt="" fill sizes="100vw" className="contact-bg" />
-      <div className="contact-symbol" aria-hidden>
-        ✦
-      </div>
-      <span className="kicker" data-reveal>
-        Your moment starts here
-      </span>
-      <h2 id="cta-title" className="display" data-reveal style={delay(100)}>
-        Ready for a pause?
-        <br />
-        <em>Book your massage.</em>
-      </h2>
-      <div data-reveal style={delay(200)}>
-        <a className="pill-link light" href={BOOKING_HREF}>
-          Book an appointment <span aria-hidden>↗</span>
-        </a>
-      </div>
-      <div className="contact-meta">
-        <span>{brand.name}</span>
-        {contact.phone && <span>{contact.phone}</span>}
-        {contact.email && <span>{contact.email}</span>}
-        {contact.address && <span>{contact.address}</span>}
-        <span>{brand.closingLine}</span>
+        </div>
+        <ContactForm />
       </div>
     </section>
-  );
-}
-
-async function CopyrightYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
-
-export function Footer() {
-  return (
-    <footer className="site-footer">
-      <div>
-        <strong>{brand.name}</strong>
-        <span>{brand.closingLine}</span>
-      </div>
-      <nav aria-label="Footer">
-        {navLinks.map((l) => (
-          <a key={l.href} href={l.href}>
-            {l.label}
-          </a>
-        ))}
-        {contact.instagram && <a href={contact.instagram}>Instagram</a>}
-      </nav>
-      <p>
-        © <CopyrightYear /> {brand.name}. All rights reserved.
-        <br />
-        Photos via <a href="https://unsplash.com">Unsplash</a>. Lapis lazuli:
-        Parent Géry (<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>)
-        and Hannes Grobe (<a href="https://creativecommons.org/licenses/by-sa/2.5">CC BY-SA 2.5</a>),
-        via Wikimedia Commons.
-      </p>
-    </footer>
   );
 }
