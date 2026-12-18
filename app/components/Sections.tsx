@@ -3,6 +3,7 @@ import spaTowel from "../../public/images/spa-towel-candles.jpg";
 import { BOOKING_HREF, contact, faqs, services, visitSteps } from "../content";
 import { ContactForm } from "./ContactForm";
 import { Icon } from "./Icons";
+import { ServicesCarousel } from "./ServicesCarousel";
 import { waves, wavePath } from "./waves";
 
 /* ───────── Hero (text only, over rolling wave lines) ───────── */
@@ -84,10 +85,13 @@ export function Ribbon() {
   );
 }
 
-/* ───────── Services (light, arch cards) ───────── */
+/* ───────── Services (Instagram-story style carousel) ───────── */
 export function Services() {
   return (
     <section className="section services" id="services">
+      {services.map((s) => (
+        <span key={s.id} id={s.id} className="service-anchor" aria-hidden />
+      ))}
       <div className="container">
         <div className="section-head" data-anim="up">
           <span className="eyebrow">Our massages</span>
@@ -95,64 +99,12 @@ export function Services() {
             Four ways to make time for <em>yourself</em>
           </h2>
           <p className="lead">
-            Every session is adapted to you. Read about each massage below, or tell us what you are looking
-            for and we will help you choose.
+            Every session is adapted to you. Watch each story pass by, tap to explore, or tell us what
+            you are looking for and we will help you choose.
           </p>
         </div>
 
-        <div className="service-list">
-          {services.map((s, i) => (
-            <article
-              key={s.id}
-              id={s.id}
-              className={`service-card${i % 2 ? " is-offset" : ""}`}
-              data-anim="card"
-            >
-              <div className="service-photo">
-                <Image
-                  src={s.image}
-                  alt={s.alt}
-                  fill
-                  placeholder="blur"
-                  sizes="(min-width: 1100px) 22vw, (min-width: 640px) 45vw, 100vw"
-                />
-                <span className="service-icon" data-anim="icon">
-                  <Icon name={s.icon} />
-                </span>
-              </div>
-              <div className="service-info">
-                <span className="service-num">0{i + 1}</span>
-                <h3>{s.name}</h3>
-                <p>{s.description}</p>
-                <dl className="service-facts">
-                  <div>
-                    <dt>Pressure</dt>
-                    <dd>{s.pressure}</dd>
-                  </div>
-                  <div>
-                    <dt>Good for</dt>
-                    <dd>{s.goodFor}</dd>
-                  </div>
-                  {s.duration && (
-                    <div>
-                      <dt>Duration</dt>
-                      <dd>{s.duration}</dd>
-                    </div>
-                  )}
-                  {s.price && (
-                    <div>
-                      <dt>Price</dt>
-                      <dd>{s.price}</dd>
-                    </div>
-                  )}
-                </dl>
-                <a className="link-arrow" href={BOOKING_HREF} data-service={s.id}>
-                  Book this massage <span aria-hidden>→</span>
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ServicesCarousel />
       </div>
     </section>
   );
