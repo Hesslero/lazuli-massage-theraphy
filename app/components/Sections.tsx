@@ -1,4 +1,5 @@
 import Image from "next/image";
+import amtaLogo from "../../public/images/amta-logo.png";
 import spaTowel from "../../public/images/spa-towel-candles.jpg";
 import portrait from "../../public/images/maria-elena-burgett.jpg";
 import {
@@ -13,7 +14,7 @@ import {
 } from "../content";
 import { ContactForm } from "./ContactForm";
 import { Icon } from "./Icons";
-import { priceFrom, Rates } from "./Rates";
+import { Rates } from "./Rates";
 import { ServicesCarousel } from "./ServicesCarousel";
 import { waves, wavePath } from "./waves";
 
@@ -54,19 +55,10 @@ export function Hero() {
       </svg>
 
       <div className="container">
-        <nav className="service-bar" aria-label="Popular services">
-          {services.filter((s) => s.featured).map((s) => (
-            <a key={s.id} href={`#${s.id}`} data-anim="bar">
-              <span className="service-bar-icon">
-                <Icon name={s.icon} />
-              </span>
-              <span>
-                <strong>{s.short}</strong>
-                <small>{priceFrom(s)}</small>
-              </span>
-            </a>
-          ))}
-        </nav>
+        <p className="hero-member" data-anim="bar">
+          <span>Member of</span>
+          <Image src={amtaLogo} alt="American Massage Therapy Association (AMTA)" sizes="240px" />
+        </p>
       </div>
     </section>
   );

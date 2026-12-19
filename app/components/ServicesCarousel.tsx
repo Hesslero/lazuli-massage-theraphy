@@ -43,7 +43,7 @@ export function ServicesCarousel() {
     setActive((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  // Sync with Hero service-bar anchor links (#swedish, #prenatal, etc.)
+  // Sync with service anchor links (#swedish, #prenatal, etc.)
   useEffect(() => {
     const syncFromHash = (hash: string) => {
       const id = hash.replace(/^#/, "");

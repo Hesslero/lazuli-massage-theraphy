@@ -50,7 +50,6 @@ export type Service = {
   alt: string;
   focus?: string; // object-position for the photo
   rates: Rate[]; // empty = price on request
-  featured?: boolean; // shown in the hero shortcuts
 };
 
 export const services: Service[] = [
@@ -69,7 +68,6 @@ export const services: Service[] = [
       { minutes: 75, price: 105 },
       { minutes: 90, price: 120 },
     ],
-    featured: true,
   },
   {
     id: "prenatal",
@@ -87,7 +85,6 @@ export const services: Service[] = [
       { minutes: 75, price: 155 },
       { minutes: 90, price: 155 },
     ],
-    featured: true,
   },
   {
     id: "reflexology",
@@ -103,7 +100,6 @@ export const services: Service[] = [
       { minutes: 30, price: 45 },
       { minutes: 60, price: 85 },
     ],
-    featured: true,
   },
   {
     id: "mps",
@@ -135,7 +131,6 @@ export const services: Service[] = [
       { minutes: 75, price: 145 },
       { minutes: 90, price: 170 },
     ],
-    featured: true,
   },
   {
     id: "lymphatic",

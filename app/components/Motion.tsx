@@ -142,12 +142,7 @@ function heroIntro() {
     .add(words, { y: ["110%", "0%"], duration: 1100, delay: stagger(60) }, 150)
     .add(".hero-lead", { y: [24, 0], opacity: [0, 1], duration: 1000 }, "-=700")
     .add(".hero-actions", { y: [24, 0], opacity: [0, 1], duration: 1000 }, "-=800")
-    .add("[data-anim='bar']", { y: [40, 0], opacity: [0, 1], duration: 900, delay: stagger(100) }, "-=700")
-    .add(
-      ".service-bar-icon",
-      { scale: [0, 1], rotate: [-90, 0], duration: 900, delay: stagger(100), ease: "outBack(2)" },
-      "-=800",
-    );
+    .add("[data-anim='bar']", { y: [40, 0], opacity: [0, 1], duration: 900 }, "-=700");
 }
 
 /**

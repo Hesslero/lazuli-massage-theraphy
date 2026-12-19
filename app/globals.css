@@ -382,7 +382,7 @@ h3 em {
   background: var(--pearl);
 }
 .hero-flow {
-  /* its own band between the buttons and the service pills */
+  /* its own band between the buttons and the AMTA line */
   display: block;
   width: 100%;
   height: clamp(130px, 14vw, 200px);
@@ -450,52 +450,23 @@ h3 em {
   margin-top: 30px;
 }
 
-.service-bar {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 4px;
-}
-.service-bar a {
+/* AMTA membership: the official logo under the waves, unaltered */
+.hero-member {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: 12px 20px 12px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #fff;
-  text-decoration: none;
-  color: var(--lapis);
-  box-shadow: 0 10px 30px -20px rgba(18, 59, 104, 0.4);
-  transition: transform 0.5s var(--soft), background 0.4s, box-shadow 0.4s;
+  gap: 12px;
+  margin: 12px 0 0;
 }
-.service-bar a:hover {
-  transform: translateY(-4px);
-  background: #fff;
-  box-shadow: 0 18px 36px -20px rgba(18, 59, 104, 0.5);
+.hero-member img {
+  width: clamp(190px, 17vw, 240px);
+  height: auto;
 }
-.service-bar-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--blush);
+.hero-member span {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--royal);
-  transition: rotate 0.6s var(--soft);
-}
-.service-bar a:hover .service-bar-icon {
-  rotate: 20deg;
-}
-.service-bar strong {
-  display: block;
-  font: 500 1.2rem/1.1 var(--serif);
-}
-.service-bar small {
-  display: block;
-  font-size: 0.76rem;
-  color: var(--muted);
 }
 
 /* ───────── Ribbon ───────── */
@@ -1772,9 +1743,6 @@ details[open] .faq-toggle::after {
     font: italic 400 1.15rem var(--serif);
     color: var(--muted);
   }
-  .service-bar {
-    grid-template-columns: 1fr 1fr;
-  }
   .extras,
   .visit-grid,
   .about-grid,
@@ -1815,9 +1783,6 @@ details[open] .faq-toggle::after {
   }
   .hero-actions .btn {
     flex: 1 1 100%;
-  }
-  .service-bar {
-    grid-template-columns: 1fr;
   }
   .story-highlights {
     gap: 12px;
