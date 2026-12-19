@@ -10,13 +10,17 @@ import { services } from "../content";
 export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [service, setService] = useState("");
+  const [minutes, setMinutes] = useState("");
+  const rates = services.find((s) => s.id === service)?.rates ?? [];
   const doneRef = useRef<HTMLDivElement>(null);
 
-  // "Book this massage" links preselect the service.
+  // Booking links preselect the service and, when known, the session length.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const link = (e.target as HTMLElement).closest<HTMLElement>("[data-service]");
-      if (link?.dataset.service) setService(link.dataset.service);
+      if (!link?.dataset.service) return;
+      setService(link.dataset.service);
+      setMinutes(link.dataset.minutes ?? "");
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -50,6 +54,7 @@ export function ContactForm() {
             onClick={() => {
               setSent(false);
               setService("");
+              setMinutes("");
             }}
           >
             Send another request
@@ -89,7 +94,10 @@ export function ContactForm() {
           name="service"
           required
           value={service}
-          onChange={(e) => setService(e.target.value)}
+          onChange={(e) => {
+            setService(e.target.value);
+            setMinutes("");
+          }}
         >
           <option value="" disabled>
             Choose a service
@@ -102,6 +110,27 @@ export function ContactForm() {
           <option value="not-sure">Not sure yet, help me choose</option>
         </select>
       </div>
+
+      {rates.length > 0 && (
+        <div className="form-field">
+          <label htmlFor="minutes">
+            Session length <small>(optional)</small>
+          </label>
+          <select
+            id="minutes"
+            name="minutes"
+            value={minutes}
+            onChange={(e) => setMinutes(e.target.value)}
+          >
+            <option value="">Not sure yet</option>
+            {rates.map((r) => (
+              <option key={r.minutes} value={r.minutes}>
+                {r.minutes} min, ${r.price}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       <div className="form-row">
         <div className="form-field">

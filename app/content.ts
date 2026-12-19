@@ -30,6 +30,7 @@ export const BOOKING_HREF = "#book";
 
 export const navLinks = [
   { label: "Services & rates", href: "#services" },
+  { label: "Find your massage", href: "#find" },
   { label: "About me", href: "#about" },
   { label: "Book", href: "#book" },
 ];
@@ -167,10 +168,23 @@ export const services: Service[] = [
   },
 ];
 
-export type Package = { name: string; detail: string; rates: Rate[] };
+/** What a visitor may be looking for, matched to what the site says each service is for. */
+export const needs: { label: string; service: string }[] = [
+  { label: "Relax and lower stress", service: "swedish" },
+  { label: "Loosen tight muscles", service: "cupping" },
+  { label: "Ease pregnancy discomfort", service: "prenatal" },
+  { label: "Care for my feet", service: "reflexology" },
+  { label: "Work on specific points", service: "mps" },
+  { label: "Have a light, gentle touch", service: "lymphatic" },
+  { label: "Be pampered head to toe", service: "peppermint" },
+  { label: "Have it at home or work", service: "chair" },
+];
+
+export type Package = { service: string; name: string; detail: string; rates: Rate[] };
 
 export const packages: Package[] = [
   {
+    service: "swedish",
     name: "3 Swedish massages",
     detail: "with aromatherapy",
     rates: [
@@ -180,6 +194,7 @@ export const packages: Package[] = [
     ],
   },
   {
+    service: "swedish",
     name: "3 Swedish massages",
     detail: "with hot stones or cupping",
     rates: [
@@ -189,6 +204,7 @@ export const packages: Package[] = [
     ],
   },
   {
+    service: "prenatal",
     name: "2 prenatal massages",
     detail: "for expecting mothers",
     rates: [
@@ -198,6 +214,7 @@ export const packages: Package[] = [
     ],
   },
   {
+    service: "lymphatic",
     name: "2 lymphatic massages",
     detail: "manual lymphatic drainage",
     rates: [{ minutes: 60, price: 220 }],

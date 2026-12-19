@@ -861,6 +861,164 @@ h3 em {
   color: var(--lapis);
 }
 
+/* ───────── Find your massage (mist) ───────── */
+.find {
+  background: var(--mist);
+}
+.find .title em {
+  color: #8f564c;
+}
+.find-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 560px);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+.find fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.find legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.find-needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.find .find-needs {
+  margin-top: 32px;
+}
+.find label {
+  position: relative;
+  cursor: pointer;
+}
+.find input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.find label span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px 0 16px;
+  border: 1px solid rgba(18, 59, 104, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.95rem;
+  color: var(--lapis);
+  transition: background 0.35s, color 0.35s, border-color 0.35s, transform 0.5s var(--soft);
+}
+.find label:hover span {
+  border-color: var(--lapis);
+  transform: translateY(-2px);
+}
+.find input:checked + span {
+  border-color: var(--lapis);
+  background: var(--lapis);
+  color: #fff;
+}
+.find input:focus-visible + span {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 3px;
+}
+.find-result {
+  padding: 28px 14px 0;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 0 28px 60px -36px rgba(18, 59, 104, 0.45);
+}
+.find-photo {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background: var(--ivory);
+}
+.find-photo img {
+  object-fit: cover;
+}
+.find-body {
+  padding: 22px clamp(8px, 1.6vw, 22px) clamp(22px, 2.6vw, 34px);
+}
+.find-kicker {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.find-body h3 {
+  margin: 2px 0 18px;
+  font-size: clamp(1.7rem, 2.6vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--lapis);
+}
+.find-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.find .find-times span {
+  min-height: 44px;
+  padding: 0 18px;
+}
+.find-price {
+  margin: 18px 0 0;
+  color: var(--muted);
+}
+.find-price strong {
+  margin-right: 4px;
+  font: 500 2.4rem/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: var(--lapis);
+}
+.find-extras {
+  margin: 16px 0 24px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.find-extras li + li {
+  margin-top: 6px;
+}
+/* A new suggestion settles in softly */
+@media (prefers-reduced-motion: no-preference) {
+  .find-photo img {
+    animation: find-zoom 1.2s var(--soft);
+  }
+  .find-body > * {
+    animation: find-rise 0.7s var(--soft) backwards;
+  }
+  .find-body > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .find-body > :nth-child(n + 3) {
+    animation-delay: 0.12s;
+  }
+}
+@keyframes find-zoom {
+  from {
+    opacity: 0;
+    scale: 1.08;
+  }
+}
+@keyframes find-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
 /* ───────── About ───────── */
 .about {
   background: var(--blush);
@@ -1665,6 +1823,7 @@ details[open] .faq-toggle::after {
     color: var(--muted);
   }
   .extras,
+  .find-grid,
   .visit-grid,
   .about-grid,
   .faq-grid,

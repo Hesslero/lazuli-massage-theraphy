@@ -1,3 +1,4 @@
+import { FindMassage } from "./components/FindMassage";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Motion } from "./components/Motion";
@@ -13,6 +14,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Services />
+        <FindMassage />
         <About />
         <Booking />
       </main>
