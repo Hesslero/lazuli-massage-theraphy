@@ -309,6 +309,7 @@ export function ServicesCarousel() {
                     style={{ objectPosition: s.focus }}
                     fill
                     placeholder="blur"
+                    quality={90}
                     sizes="(min-width: 1520px) 730px, (min-width: 900px) 50vw, 92vw"
                     draggable={false}
                   />

@@ -8,7 +8,7 @@ import chair from "../public/images/service-chair.jpg";
 import cupping from "../public/images/service-cupping.jpg";
 import lymphatic from "../public/images/service-lymphatic.jpg";
 import mps from "../public/images/service-mps.jpg";
-import peppermint from "../public/images/service-peppermint.png";
+import peppermint from "../public/images/service-peppermint.jpg";
 import prenatal from "../public/images/service-prenatal.jpg";
 import reflexology from "../public/images/service-reflexology.jpg";
 import swedish from "../public/images/service-swedish.jpg";
@@ -78,7 +78,7 @@ export const services: Service[] = [
       "Bodywork designed specifically for expecting mothers. Specially developed techniques help release the discomfort that comes with pregnancy and support easier breathing and relaxation.",
     image: prenatal,
     alt: "An expecting mother resting her hands around her belly",
-    focus: "85% 50%",
+    focus: "30% 50%",
     rates: [
       { minutes: 30, price: 80 },
       { minutes: 60, price: 130 },
@@ -95,7 +95,6 @@ export const services: Service[] = [
       "A focused massage that applies pressure to specific points in the feet, to increase relaxation and reduce tension. Perfect if you prefer an alternative to a full body massage.",
     image: reflexology,
     alt: "A therapist pressing points on the sole of a client's foot",
-    focus: "80% 50%",
     rates: [
       { minutes: 30, price: 45 },
       { minutes: 60, price: 85 },
@@ -109,7 +108,7 @@ export const services: Service[] = [
     description:
       "Microcurrent Point Stimulation combines the principles of acupuncture, trigger point and neuromuscular therapies with gentle microcurrent, applied to specific points alongside a Swedish massage.",
     image: mps,
-    alt: "A therapist holding a microcurrent device against a client's lower back",
+    alt: "A therapist's hands massaging a client's shoulder",
     rates: [
       { minutes: 60, price: 170 },
       { minutes: 75, price: 185 },
@@ -124,8 +123,8 @@ export const services: Service[] = [
     description:
       "Cups create a gentle vacuum on the skin, often together with other massage techniques. It may help with muscular tightness, range of motion and circulation.",
     image: cupping,
-    alt: "Clear cupping cups placed along a client's back",
-    focus: "35% 50%",
+    alt: "A therapist placing a glass cup on a client's back",
+    focus: "60% 50%",
     rates: [
       { minutes: 60, price: 70 },
       { minutes: 75, price: 145 },
@@ -140,7 +139,7 @@ export const services: Service[] = [
     description:
       "Unlike traditional massage, it uses light, rhythmic pressure to gently move lymph through the body, especially in swollen areas.",
     image: lymphatic,
-    alt: "A therapist's hands working gently along a client's lower leg",
+    alt: "A therapist's hands working gently along a client's leg",
     rates: [{ minutes: 60, price: 150 }],
   },
   {
@@ -152,7 +151,7 @@ export const services: Service[] = [
       "A refreshing peppermint scalp massage, gentle hand exfoliation, and a soothing foot scrub and massage. A beautiful combination designed to pamper you from head to toe.",
     image: peppermint,
     alt: "A woman with her eyes closed enjoying a head massage",
-    focus: "60% 50%",
+    focus: "40% 60%",
     rates: [{ minutes: 40, price: 60 }],
   },
   {
