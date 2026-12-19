@@ -16,7 +16,6 @@ import swedish from "../public/images/service-swedish.jpg";
 export const brand = {
   name: "Lazuli Massage Therapy",
   shortName: "Lazuli",
-  tagline: "Massage Therapy",
   closingLine: "Unwind, relax, and leave feeling restored.",
 };
 

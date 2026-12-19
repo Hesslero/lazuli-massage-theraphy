@@ -18,6 +18,7 @@ export function ServicesCarousel() {
   const [active, setActive] = useState(0);
   const [pausedByUser, setPausedByUser] = useState(false);
   const [holding, setHolding] = useState(false);
+  const [hovering, setHovering] = useState(false); // mouse over the cards
   const [inView, setInView] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -95,7 +96,7 @@ export function ServicesCarousel() {
       scaleX: [0, 1],
       duration: STORY_DURATION_MS,
       ease: "linear",
-      autoplay: inView && !pausedByUser && !holding,
+      autoplay: inView && !pausedByUser && !holding && !hovering,
       onComplete: () => {
         setActive((prev) => (prev + 1) % total);
       },
@@ -114,9 +115,9 @@ export function ServicesCarousel() {
   useEffect(() => {
     const anim = progressAnim.current;
     if (!anim || reduceMotion()) return;
-    if (inView && !pausedByUser && !holding) anim.play();
+    if (inView && !pausedByUser && !holding && !hovering) anim.play();
     else anim.pause();
-  }, [inView, pausedByUser, holding]);
+  }, [inView, pausedByUser, holding, hovering]);
 
   // Clean up pending hold timer on unmount
   useEffect(() => {
@@ -197,7 +198,11 @@ export function ServicesCarousel() {
       }}
     >
       {/* Story Stage with desktop side peeks */}
-      <div className="story-viewport">
+      <div
+        className="story-viewport"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovering(true)}
+        onPointerLeave={() => setHovering(false)}
+      >
         <button
           type="button"
           className="story-nav story-nav-prev"

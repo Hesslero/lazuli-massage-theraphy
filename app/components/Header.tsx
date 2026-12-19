@@ -4,6 +4,7 @@ import { animate, stagger } from "animejs";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import lapisTexture from "../../public/images/lapis-lazuli-texture.jpg";
+import logo from "../../public/images/logo-transparent.png";
 import { BOOKING_HREF, brand, navLinks } from "../content";
 
 const pageLinks = navLinks.filter((l) => l.href !== BOOKING_HREF);
@@ -13,13 +14,7 @@ const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)")
 function Logo({ onClick }: { onClick?: () => void }) {
   return (
     <a className="logo" href="#top" aria-label={`${brand.name}, home`} onClick={onClick}>
-      <span className="logo-stone">
-        <Image src={lapisTexture} alt="" sizes="44px" />
-      </span>
-      <span className="logo-text">
-        <strong>{brand.shortName}</strong>
-        <small>{brand.tagline}</small>
-      </span>
+      <Image src={logo} alt="" sizes="160px" quality={90} loading="eager" />
     </a>
   );
 }
