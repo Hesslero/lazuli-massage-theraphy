@@ -100,10 +100,6 @@ export function Services() {
           <h2 className="title">
             A session for what <em>you</em> need
           </h2>
-          <p className="lead">
-            From a relaxing Swedish massage to cupping, reflexology and prenatal care. Explore each
-            service with its session lengths and prices.
-          </p>
         </div>
 
         <ServicesCarousel />

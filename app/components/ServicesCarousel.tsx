@@ -196,30 +196,6 @@ export function ServicesCarousel() {
         }
       }}
     >
-      {/* Instagram-style Story Highlights strip */}
-      <div className="story-highlights" role="tablist" aria-label="Choose a massage story">
-        {services.map((s, i) => {
-          const isCurrent = i === active;
-          return (
-            <button
-              key={s.id}
-              type="button"
-              role="tab"
-              aria-selected={isCurrent}
-              className={`story-ring-btn${isCurrent ? " is-active" : ""}`}
-              onClick={() => goTo(i)}
-            >
-              <span className="story-ring">
-                <span className="story-ring-thumb">
-                  <Image src={s.image} alt="" fill sizes="64px" style={{ objectPosition: s.focus }} />
-                </span>
-              </span>
-              <span className="story-ring-label">{s.short}</span>
-            </button>
-          );
-        })}
-      </div>
-
       {/* Story Stage with desktop side peeks */}
       <div className="story-viewport">
         <button
@@ -333,7 +309,7 @@ export function ServicesCarousel() {
                     style={{ objectPosition: s.focus }}
                     fill
                     placeholder="blur"
-                    sizes="(min-width: 900px) 440px, 92vw"
+                    sizes="(min-width: 1520px) 730px, (min-width: 900px) 50vw, 92vw"
                     draggable={false}
                   />
                 </div>
