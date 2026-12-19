@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
-import { brand } from "./content";
+import { brand, therapist } from "./content";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -15,14 +15,12 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
-// TODO: add the city to the title/description once the location is confirmed.
 export const metadata: Metadata = {
-  title: brand.name,
-  description:
-    "Enjoy a massage experience designed to help you step away from your routine and make time for your well-being.",
+  title: `${brand.name} | Orlando, FL`,
+  description: `${therapist.name}, ${therapist.title}. Swedish, prenatal, cupping, reflexology, MPS and lymphatic massage in Orlando, Florida. By appointment only. English and Spanish.`,
   openGraph: {
     title: brand.name,
-    description: "Your moment of well-being starts here. Book your appointment.",
+    description: "Relief from chronic tension, or simply time to unwind. Massage therapy in Orlando, Florida.",
     type: "website",
   },
 };

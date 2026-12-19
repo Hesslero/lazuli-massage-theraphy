@@ -41,8 +41,8 @@ export function ContactForm() {
           </span>
           <h3>Thank you for your request.</h3>
           <p>
-            We will contact you soon to confirm availability. Your appointment
-            is booked once we confirm it.
+            I will reach out by phone to confirm your appointment details and answer
+            your questions.
           </p>
           <button
             type="button"
@@ -83,7 +83,7 @@ export function ContactForm() {
       </div>
 
       <div className="form-field">
-        <label htmlFor="service">Massage</label>
+        <label htmlFor="service">Service</label>
         <select
           id="service"
           name="service"
@@ -92,7 +92,7 @@ export function ContactForm() {
           onChange={(e) => setService(e.target.value)}
         >
           <option value="" disabled>
-            Choose a massage
+            Choose a service
           </option>
           {services.map((s) => (
             <option key={s.id} value={s.id}>
@@ -125,14 +125,14 @@ export function ContactForm() {
 
       <div className="form-field">
         <label htmlFor="message">
-          Anything we should know? <small>(optional)</small>
+          Anything I should know? <small>(optional)</small>
         </label>
         <textarea
           id="message"
           name="message"
           rows={3}
           maxLength={2000}
-          placeholder="Preferred pressure, areas to focus on, injuries, allergies…"
+          placeholder="Areas to focus on, injuries, pregnancy, questions…"
         />
       </div>
 

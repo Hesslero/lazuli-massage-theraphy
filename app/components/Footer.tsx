@@ -1,4 +1,4 @@
-import { brand, contact, navLinks } from "../content";
+import { brand, contact, navLinks, therapist } from "../content";
 
 async function CopyrightYear() {
   "use cache";
@@ -11,7 +11,16 @@ export function Footer() {
       <div className="container footer-grid">
         <div>
           <strong>{brand.name}</strong>
-          <p>{brand.closingLine}</p>
+          <p>
+            {therapist.name}, {therapist.title} · License {therapist.license}
+          </p>
+          <address className="footer-contact">
+            <a href={contact.phoneHref}>{contact.phone}</a>
+            <a href={contact.mapHref} target="_blank" rel="noopener noreferrer">
+              {contact.address}
+            </a>
+            <span>{contact.hours}</span>
+          </address>
         </div>
         <div>
           <h4>Explore</h4>
@@ -27,7 +36,7 @@ export function Footer() {
         <div className="footer-credits">
           <h4>Image credits</h4>
           <p>
-            Photos via <a href="https://unsplash.com">Unsplash</a>. Lapis
+            Some photos via <a href="https://unsplash.com">Unsplash</a>. Lapis
             lazuli: Parent Géry (
             <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>) and Hannes
             Grobe (<a href="https://creativecommons.org/licenses/by-sa/2.5">CC BY-SA 2.5</a>), via

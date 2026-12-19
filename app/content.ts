@@ -1,152 +1,282 @@
 /**
  * Page content, kept apart from the components.
- * Items marked PLACEHOLDER / TO CONFIRM need the business's sign-off
- * before publishing (see design.md §15).
+ * Source of truth: https://lazulimassagetherapy.amtamembers.com (read 2026-12-19).
+ * Services, rates and contact details come from there; update both together.
  */
 import type { StaticImageData } from "next/image";
-import aromatherapy from "../public/images/service-aromatherapy.jpg";
-import deepTissue from "../public/images/service-deep-tissue.jpg";
-import hotStone from "../public/images/service-hot-stone.jpg";
+import chair from "../public/images/service-chair.jpg";
+import cupping from "../public/images/service-cupping.jpg";
+import lymphatic from "../public/images/service-lymphatic.jpg";
+import mps from "../public/images/service-mps.jpg";
+import peppermint from "../public/images/service-peppermint.png";
+import prenatal from "../public/images/service-prenatal.jpg";
+import reflexology from "../public/images/service-reflexology.jpg";
 import swedish from "../public/images/service-swedish.jpg";
 
 export const brand = {
   name: "Lazuli Massage Therapy",
   shortName: "Lazuli",
   tagline: "Massage Therapy",
-  closingLine: "A space to pause and unwind.",
+  closingLine: "Unwind, relax, and leave feeling restored.",
+};
+
+export const therapist = {
+  name: "Maria Elena Burgett",
+  title: "LMT",
+  license: "MA72858",
 };
 
 /** Every booking button points here (the on-page booking form). */
 export const BOOKING_HREF = "#book";
 
 export const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Your visit", href: "#visit" },
-  { label: "Why Lazuli", href: "#why" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Services & rates", href: "#services" },
+  { label: "About me", href: "#about" },
   { label: "Book", href: "#book" },
 ];
 
-export type ServiceIcon = "leaf" | "hand" | "stone" | "drop";
+export type ServiceIcon = "leaf" | "hand" | "stone" | "drop" | "heart" | "foot" | "spark" | "cup" | "chair";
+
+/** Price in US dollars for a session of the given length. */
+export type Rate = { minutes: number; price: number };
 
 export type Service = {
   id: string;
   name: string;
   short: string;
   icon: ServiceIcon;
-  pressure: string;
-  goodFor: string;
   description: string;
   image: StaticImageData;
   alt: string;
-  duration?: string; // TO CONFIRM: add once the business provides it
-  price?: string; // TO CONFIRM: add once the business provides it
+  focus?: string; // object-position for the photo
+  rates: Rate[]; // empty = price on request
+  featured?: boolean; // shown in the hero shortcuts
 };
 
 export const services: Service[] = [
   {
     id: "swedish",
-    name: "Relaxing Swedish Massage",
-    short: "Relaxing",
+    name: "Swedish Massage",
+    short: "Swedish",
     icon: "leaf",
-    pressure: "Light to medium",
-    goodFor: "Unwinding and a first visit",
     description:
-      "Long, flowing strokes and gentle kneading that help you slow down and let go of the day. A classic, calming choice if you simply want to relax.",
+      "A very relaxing and therapeutic style of bodywork. Oils or lotion are combined with rolling, kneading and percussion strokes to ease aches, lower stress and improve flexibility.",
     image: swedish,
-    alt: "A therapist's hands resting on a client's upper back, with soft white towels",
+    alt: "A therapist's hands massaging a client's upper back, with soft white towels",
+    rates: [
+      { minutes: 30, price: 50 },
+      { minutes: 60, price: 90 },
+      { minutes: 75, price: 105 },
+      { minutes: 90, price: 120 },
+    ],
+    featured: true,
   },
   {
-    id: "deep-tissue",
-    name: "Deep Tissue Massage",
-    short: "Deep tissue",
-    icon: "hand",
-    pressure: "Medium to firm",
-    goodFor: "Those who prefer firmer pressure",
+    id: "prenatal",
+    name: "Prenatal Massage",
+    short: "Prenatal",
+    icon: "heart",
     description:
-      "Slower, more focused pressure that works into the deeper layers of muscle. Ideal if a light massage never feels like enough.",
-    image: deepTissue,
-    alt: "A therapist applying firm, focused pressure to a client's back",
+      "Bodywork designed specifically for expecting mothers. Specially developed techniques help release the discomfort that comes with pregnancy and support easier breathing and relaxation.",
+    image: prenatal,
+    alt: "An expecting mother resting her hands around her belly",
+    focus: "85% 50%",
+    rates: [
+      { minutes: 30, price: 80 },
+      { minutes: 60, price: 130 },
+      { minutes: 75, price: 155 },
+      { minutes: 90, price: 155 },
+    ],
+    featured: true,
   },
   {
-    id: "hot-stone",
-    name: "Hot Stone Massage",
-    short: "Hot stone",
-    icon: "stone",
-    pressure: "Light to medium",
-    goodFor: "Warmth and deep calm",
+    id: "reflexology",
+    name: "Feet Reflexology",
+    short: "Reflexology",
+    icon: "foot",
     description:
-      "Smooth, heated stones are placed on and glided along the body, adding a soothing warmth that makes the massage feel even more enveloping.",
-    image: hotStone,
-    alt: "A row of smooth black massage stones resting along a person's back",
+      "A focused massage that applies pressure to specific points in the feet, to increase relaxation and reduce tension. Perfect if you prefer an alternative to a full body massage.",
+    image: reflexology,
+    alt: "A therapist pressing points on the sole of a client's foot",
+    focus: "80% 50%",
+    rates: [
+      { minutes: 30, price: 45 },
+      { minutes: 60, price: 85 },
+    ],
+    featured: true,
   },
   {
-    id: "aromatherapy",
-    name: "Aromatherapy Massage",
-    short: "Aromatherapy",
+    id: "mps",
+    name: "Swedish Massage with MPS",
+    short: "MPS",
+    icon: "spark",
+    description:
+      "Microcurrent Point Stimulation combines the principles of acupuncture, trigger point and neuromuscular therapies with gentle microcurrent, applied to specific points alongside a Swedish massage.",
+    image: mps,
+    alt: "A therapist holding a microcurrent device against a client's lower back",
+    rates: [
+      { minutes: 60, price: 170 },
+      { minutes: 75, price: 185 },
+      { minutes: 90, price: 210 },
+    ],
+  },
+  {
+    id: "cupping",
+    name: "Cupping Massage",
+    short: "Cupping",
+    icon: "cup",
+    description:
+      "Cups create a gentle vacuum on the skin, often together with other massage techniques. It may help with muscular tightness, range of motion and circulation.",
+    image: cupping,
+    alt: "Clear cupping cups placed along a client's back",
+    focus: "35% 50%",
+    rates: [
+      { minutes: 60, price: 70 },
+      { minutes: 75, price: 145 },
+      { minutes: 90, price: 170 },
+    ],
+    featured: true,
+  },
+  {
+    id: "lymphatic",
+    name: "Manual Lymphatic Drainage",
+    short: "Lymphatic",
     icon: "drop",
-    pressure: "Light to medium",
-    goodFor: "A calm, sensory experience",
     description:
-      "A gentle massage with essential oils chosen to your liking, for a fragrant, peaceful session that engages all your senses.",
-    image: aromatherapy,
-    alt: "A hand holding an amber bottle of massage oil",
+      "Unlike traditional massage, it uses light, rhythmic pressure to gently move lymph through the body, especially in swollen areas.",
+    image: lymphatic,
+    alt: "A therapist's hands working gently along a client's lower leg",
+    rates: [{ minutes: 60, price: 150 }],
+  },
+  {
+    id: "peppermint",
+    name: "Peppermint Head-to-Toe Renewal",
+    short: "Head to toe",
+    icon: "hand",
+    description:
+      "A refreshing peppermint scalp massage, gentle hand exfoliation, and a soothing foot scrub and massage. A beautiful combination designed to pamper you from head to toe.",
+    image: peppermint,
+    alt: "A woman with her eyes closed enjoying a head massage",
+    focus: "60% 50%",
+    rates: [{ minutes: 40, price: 60 }],
+  },
+  {
+    id: "chair",
+    name: "Corporate Chair Massage",
+    short: "Chair",
+    icon: "chair",
+    description:
+      "I bring a specialized ergonomic chair to your home or workplace. Sessions are done over your clothing and are usually shorter, so they fit into a busy schedule.",
+    image: chair,
+    alt: "A man in a shirt receiving a shoulder massage in a massage chair",
+    focus: "65% 50%",
+    rates: [],
   },
 ];
 
-// TO CONFIRM: general massage etiquette; adjust to how the business works.
+export type Package = { name: string; detail: string; rates: Rate[] };
+
+export const packages: Package[] = [
+  {
+    name: "3 Swedish massages",
+    detail: "with aromatherapy",
+    rates: [
+      { minutes: 60, price: 195 },
+      { minutes: 75, price: 220 },
+      { minutes: 90, price: 260 },
+    ],
+  },
+  {
+    name: "3 Swedish massages",
+    detail: "with hot stones or cupping",
+    rates: [
+      { minutes: 60, price: 230 },
+      { minutes: 75, price: 245 },
+      { minutes: 90, price: 265 },
+    ],
+  },
+  {
+    name: "2 prenatal massages",
+    detail: "for expecting mothers",
+    rates: [
+      { minutes: 60, price: 150 },
+      { minutes: 75, price: 175 },
+      { minutes: 90, price: 195 },
+    ],
+  },
+  {
+    name: "2 lymphatic massages",
+    detail: "manual lymphatic drainage",
+    rates: [{ minutes: 60, price: 220 }],
+  },
+];
+
+export const enhancements = {
+  minutes: 15,
+  price: 20,
+  items: [
+    "Essential Oil Scalp Renewal",
+    "Silky Hands Renewal",
+    "Sole Serenity",
+    "Aromatherapy Escape",
+    "Lavender, Vitamin C, Tea Tree Foot Scrub and massage",
+  ],
+};
+
 export const visitSteps = [
   {
-    title: "Before you arrive",
-    text: "Request your appointment with the form and we will confirm your day and time. Let us know about any injuries, allergies or pregnancy.",
+    title: "Choose your session",
+    text: "Look through the services and rates and pick what you need, whether that is relief from chronic tension or simply time to unwind.",
   },
   {
-    title: "When you arrive",
-    text: "Arrive a few minutes early to settle in, and tell us what you would like from your session and which areas to focus on.",
+    title: "Send me a note",
+    text: "Use the booking form or call me, and tell me which massage you would like and when suits you.",
   },
   {
-    title: "During your massage",
-    text: "Undress to your comfort level; you stay covered with a sheet except for the area being massaged. Ask for more or less pressure at any time.",
+    title: "I call you back",
+    text: "I will reach out by phone to confirm your appointment details and answer all your questions before you arrive.",
   },
   {
-    title: "After your session",
-    text: "Take your time getting up, have some water and enjoy the calm before heading back to your day.",
+    title: "Come and unwind",
+    text: "I tailor the session to your specific needs, in a welcoming space where you can completely relax.",
   },
 ];
 
-// TO CONFIRM: answers reflect common practice; adjust to the business.
 export const faqs = [
   {
-    q: "Which massage should I choose?",
-    a: "If you want to relax, the Swedish massage is a great start. Prefer firmer pressure? Try deep tissue. Hot stone adds warmth, and aromatherapy adds essential oils. Not sure? Choose \"Not sure yet\" in the form and we will help you decide.",
+    q: "How do I book an appointment?",
+    a: "Send me a note with the booking form or call (407) 588-7346. I will reach out by phone to confirm the details of your appointment.",
   },
   {
-    q: "It's my first massage. What should I know?",
-    a: "Nothing special is needed. Arrive a few minutes early, tell us your preferences, and remember you can ask us to adjust the pressure or pause at any time.",
+    q: "What are your hours?",
+    a: "I work by appointment only, every day of the week from Sunday to Saturday.",
   },
   {
-    q: "What should I wear?",
-    a: "Wear whatever is comfortable. You undress only to your comfort level, and you stay covered with a sheet except for the area being massaged.",
+    q: "Where are you located?",
+    a: "At 7000 Forest City Road, #100, Room #1, Orlando, FL 32810.",
   },
   {
-    q: "Should I tell you about health conditions?",
-    a: "Yes. Please share any injuries, medical conditions, allergies (including to oils) or pregnancy before your session, so we can adapt it to you.",
+    q: "Do you speak Spanish?",
+    a: "Yes, I am bilingual in English and Spanish. ¡Hablo español!",
   },
   {
-    q: "How do I book, and when is my appointment confirmed?",
-    a: "Send a request with the booking form below. We will contact you to confirm the day and time. Your appointment is booked once we confirm it.",
+    q: "Do you offer massage during pregnancy?",
+    a: "Yes. Prenatal Massage is designed specifically for expecting mothers, with sessions from 30 to 90 minutes and a package of two.",
+  },
+  {
+    q: "Can you come to my home or workplace?",
+    a: "Yes, for chair massage. I bring a specialized ergonomic chair to you, and the massage is done over your clothing.",
   },
 ];
 
-/**
- * PLACEHOLDER: contact channels. Leave a value as null to hide it;
- * only publish channels the business actually uses.
- */
+/** Contact channels. Leave a value as null to hide it. */
 export const contact = {
   whatsapp: null as string | null, // digits only, with country code
-  phone: null as string | null,
+  phone: "(407) 588-7346" as string | null,
+  phoneHref: "tel:+14075887346",
   email: null as string | null,
-  address: null as string | null,
-  hours: null as string | null,
+  address: "7000 Forest City Road, #100, Room #1, Orlando, FL 32810" as string | null,
+  mapHref: "https://www.google.com/maps/search/?api=1&query=7000+Forest+City+Road+%23100+Orlando+FL+32810",
+  hours: "By appointment only, Sunday to Saturday" as string | null,
   instagram: null as string | null,
 };

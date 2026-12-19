@@ -307,6 +307,8 @@ Keep content data separate from presentation where practical, especially for ser
 
 ## 15. Information Needed Before Launch
 
+**Content source:** services, rates, biography and contact details come from https://lazulimassagetherapy.amtamembers.com (Maria Elena Burgett, LMT) and live in `app/content.ts`. Do not add services or claims that are not on that site.
+
 The following business-specific information must be supplied before the page is considered production-ready:
 
 - Business name and logo.

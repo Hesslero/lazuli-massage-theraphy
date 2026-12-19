@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { BOOKING_HREF, services } from "../content";
 import { Icon } from "./Icons";
+import { priceFrom, Rates } from "./Rates";
 
 const STORY_DURATION_MS = 6500;
 const SWIPE_THRESHOLD_PX = 42;
@@ -42,7 +43,7 @@ export function ServicesCarousel() {
     setActive((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  // Sync with Hero service-bar anchor links (#swedish, #deep-tissue, etc.)
+  // Sync with Hero service-bar anchor links (#swedish, #prenatal, etc.)
   useEffect(() => {
     const syncFromHash = (hash: string) => {
       const id = hash.replace(/^#/, "");
@@ -210,7 +211,7 @@ export function ServicesCarousel() {
             >
               <span className="story-ring">
                 <span className="story-ring-thumb">
-                  <Image src={s.image} alt="" fill sizes="64px" />
+                  <Image src={s.image} alt="" fill sizes="64px" style={{ objectPosition: s.focus }} />
                 </span>
               </span>
               <span className="story-ring-label">{s.short}</span>
@@ -294,7 +295,7 @@ export function ServicesCarousel() {
                       <div className="story-author-meta">
                         <strong>{s.short}</strong>
                         <small>
-                          0{i + 1} / 0{total} · {s.pressure}
+                          0{i + 1} / 0{total} · {priceFrom(s)}
                           {isCurrent && isPaused ? " · Paused" : ""}
                         </small>
                       </div>
@@ -329,6 +330,7 @@ export function ServicesCarousel() {
                   <Image
                     src={s.image}
                     alt={isCurrent ? s.alt : ""}
+                    style={{ objectPosition: s.focus }}
                     fill
                     placeholder="blur"
                     sizes="(min-width: 900px) 440px, 92vw"
@@ -340,28 +342,7 @@ export function ServicesCarousel() {
                 <div className="story-body">
                   <h3>{s.name}</h3>
                   <p>{s.description}</p>
-                  <dl className="story-facts">
-                    <div>
-                      <dt>Pressure</dt>
-                      <dd>{s.pressure}</dd>
-                    </div>
-                    <div>
-                      <dt>Good for</dt>
-                      <dd>{s.goodFor}</dd>
-                    </div>
-                    {s.duration && (
-                      <div>
-                        <dt>Duration</dt>
-                        <dd>{s.duration}</dd>
-                      </div>
-                    )}
-                    {s.price && (
-                      <div>
-                        <dt>Price</dt>
-                        <dd>{s.price}</dd>
-                      </div>
-                    )}
-                  </dl>
+                  <Rates rates={s.rates} />
                   <a
                     className="link-arrow"
                     href={BOOKING_HREF}

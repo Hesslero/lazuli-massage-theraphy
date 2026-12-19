@@ -28,29 +28,29 @@ type Value = {
 
 const values: Value[] = [
   {
-    title: "Calm",
-    text: "A quiet, unhurried space where you can switch off from the moment you arrive.",
+    title: "A welcoming space",
+    text: "My goal is a welcoming space where you can completely unwind, relax, and leave feeling restored.",
     image: valueCalm,
     alt: "A small vase with dried leaves on a wooden shelf above soft white linen",
     focus: "50% 40%",
   },
   {
-    title: "Care",
-    text: "Every massage is adapted to you: the pressure you like and the areas you want us to focus on.",
+    title: "Tailored to you",
+    text: "I am trained in a variety of therapeutic modalities and adapt every session to your specific needs.",
     image: valueCare,
     alt: "Drops of massage oil falling from an amber bottle into an open hand",
     focus: "70% 50%",
   },
   {
-    title: "Respect",
-    text: "Your comfort and privacy come first, and you can ask for a change at any time.",
+    title: "Real understanding",
+    text: "I know firsthand how deeply stress affects the body, and how transformative proper care can be.",
     image: massageRoom,
-    alt: "A tidy massage room with a massage table, folded towel and a warm lamp",
+    alt: "A massage table with a folded towel and a warm lamp",
     focus: "88% 90%",
   },
   {
-    title: "A touch of gold",
-    text: "Small details that make you feel welcome, like the warm flecks of gold in the stone.",
+    title: "Guidance along the way",
+    text: "My mission is to educate my clients on the benefits of massage therapy and support them in their healing process.",
     image: valueDetails,
     alt: "A rolled towel, a candle and pink tulips beside a bottle of massage lotion",
     focus: "45% 60%",
@@ -256,7 +256,7 @@ export function Why() {
               <span className="why-caption-title">{values[active].title}</span>
             </div>
             <p className="why-tag">
-              <span aria-hidden>✦</span> Named after lapis lazuli
+              <span aria-hidden>✦</span> AMTA member
             </p>
           </div>
           <div className="why-stone" aria-hidden>
@@ -272,11 +272,11 @@ export function Why() {
           <div className="why-copy">
             <span className="eyebrow">Why Lazuli</span>
             <h2 className="title">
-              Calm, care and a touch of <em>gold</em>
+              Care from someone who <em>understands</em>
             </h2>
             <p className="lead">
-              Lapis lazuli is a deep blue stone with warm flecks of gold. We chose its name
-              because it reflects what we want every visit to feel like.
+              Whether you are dealing with everyday tension, chronic aches, or recovering from an
+              injury, I am here to support you.
             </p>
           </div>
 

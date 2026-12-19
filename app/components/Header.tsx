@@ -167,7 +167,7 @@ export function Header() {
           />
         </nav>
 
-        <a className="btn btn-primary btn-sm header-cta" href={BOOKING_HREF} data-anim="nav" data-magnetic>
+        <a className="btn btn-primary btn-sm header-cta" href={BOOKING_HREF} data-anim="nav">
           Book a massage
           <span aria-hidden className="header-cta-arrow">
             →

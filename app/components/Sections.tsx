@@ -1,8 +1,19 @@
 import Image from "next/image";
 import spaTowel from "../../public/images/spa-towel-candles.jpg";
-import { BOOKING_HREF, contact, faqs, services, visitSteps } from "../content";
+import portrait from "../../public/images/maria-elena-burgett.jpg";
+import {
+  BOOKING_HREF,
+  contact,
+  enhancements,
+  faqs,
+  packages,
+  services,
+  therapist,
+  visitSteps,
+} from "../content";
 import { ContactForm } from "./ContactForm";
 import { Icon } from "./Icons";
+import { priceFrom, Rates } from "./Rates";
 import { ServicesCarousel } from "./ServicesCarousel";
 import { waves, wavePath } from "./waves";
 
@@ -10,18 +21,17 @@ import { waves, wavePath } from "./waves";
 export function Hero() {
   return (
     <section className="hero">
-
       <div className="container hero-inner">
         <div className="hero-copy">
           <span className="eyebrow" data-anim="hero">
-            Lazuli Massage Therapy
+            {therapist.name}, {therapist.title} · Orlando, FL
           </span>
           <h1 data-anim="hero">
-            Massage therapy to help you <em>pause</em>, unwind and feel at ease.
+            Relief from chronic tension, or simply time to <em>unwind</em>.
           </h1>
           <p className="hero-lead" data-anim="hero">
-            Relaxing Swedish, deep tissue, hot stone and aromatherapy massages, each one adapted to the
-            pressure and pace you prefer.
+            Welcome, I am glad you&apos;re here. I am trained in a variety of therapeutic modalities and
+            tailor every session to your specific needs.
           </p>
           <div className="hero-actions" data-anim="hero">
             <a className="btn btn-primary" href={BOOKING_HREF} data-magnetic>
@@ -31,7 +41,7 @@ export function Hero() {
               </span>
             </a>
             <a className="btn btn-ghost" href="#services">
-              View our massages
+              Services &amp; rates
             </a>
           </div>
         </div>
@@ -44,15 +54,15 @@ export function Hero() {
       </svg>
 
       <div className="container">
-        <nav className="service-bar" aria-label="Our massages">
-          {services.map((s) => (
+        <nav className="service-bar" aria-label="Popular services">
+          {services.filter((s) => s.featured).map((s) => (
             <a key={s.id} href={`#${s.id}`} data-anim="bar">
               <span className="service-bar-icon">
                 <Icon name={s.icon} />
               </span>
               <span>
                 <strong>{s.short}</strong>
-                <small>{s.pressure} pressure</small>
+                <small>{priceFrom(s)}</small>
               </span>
             </a>
           ))}
@@ -94,23 +104,105 @@ export function Services() {
       ))}
       <div className="container">
         <div className="section-head" data-anim="up">
-          <span className="eyebrow">Our massages</span>
+          <span className="eyebrow">Services &amp; rates</span>
           <h2 className="title">
-            Four ways to make time for <em>yourself</em>
+            A session for what <em>you</em> need
           </h2>
           <p className="lead">
-            Every session is adapted to you. Watch each story pass by, tap to explore, or tell us what
-            you are looking for and we will help you choose.
+            From a relaxing Swedish massage to cupping, reflexology and prenatal care. Explore each
+            service with its session lengths and prices.
           </p>
         </div>
 
         <ServicesCarousel />
+
+        <div className="extras">
+          <div className="extras-packages" data-anim="up">
+            <h3>Packages</h3>
+            <ul>
+              {packages.map((p) => (
+                <li key={p.name + p.detail}>
+                  <div>
+                    <strong>{p.name}</strong>
+                    <small>{p.detail}</small>
+                  </div>
+                  <Rates rates={p.rates} />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="extras-add" data-anim="up">
+            <h3>Enhancements</h3>
+            <p>
+              Make your session more relaxing. Each one adds {enhancements.minutes} minutes for $
+              {enhancements.price}.
+            </p>
+            <ul>
+              {enhancements.items.map((item) => (
+                <li key={item}>
+                  <Icon name="check" size={20} /> {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ───────── Your visit (soft lapis mist) ───────── */
+/* ───────── About Maria Elena (blush) ───────── */
+export function About() {
+  return (
+    <section className="section about" id="about">
+      <div className="container about-grid">
+        <div className="about-photo" data-anim="clip">
+          <Image
+            src={portrait}
+            alt={`${therapist.name}, licensed massage therapist`}
+            fill
+            placeholder="blur"
+            sizes="(min-width: 960px) 420px, 90vw"
+          />
+        </div>
+        <div data-anim="up">
+          <span className="eyebrow">About me</span>
+          <h2 className="title">
+            My name is <em>Maria Elena</em>
+          </h2>
+          <div className="about-text">
+            <p>
+              Before finding my calling in massage therapy, I spent years in corporate roles, caught in
+              the daily grind: constantly stressed and exhausted. Over time, that took a heavy toll on my
+              health and my relationships.
+            </p>
+            <p>
+              Everything changed after I booked my very first massage. The relief was immediate. With the
+              encouragement of my own massage therapist, I took a leap of faith, left the business world
+              and discovered my true purpose.
+            </p>
+            <p>
+              I share my story because I genuinely understand what my clients are going through. I feel
+              deeply blessed that God led me to this work.
+            </p>
+            <p>
+              My mission is to educate my clients on the benefits of massage therapy and support you in
+              your healing process.
+            </p>
+          </div>
+          <ul className="about-facts">
+            <li>Graduate of the Florida College of Natural Health, Maitland, FL</li>
+            <li>Member of the American Massage Therapy Association (AMTA)</li>
+            <li>Bilingual in English and Spanish</li>
+            <li>License {therapist.license}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── How it works (soft lapis mist) ───────── */
 export function Visit() {
   return (
     <section className="section visit" id="visit">
@@ -126,17 +218,17 @@ export function Visit() {
             />
           </div>
           <p className="visit-note" data-parallax="8">
-            <em>Take your time.</em> Your session moves at your pace.
+            <em>Made for you.</em> Every session is tailored to your specific needs.
           </p>
         </div>
         <div>
           <div data-anim="up">
-            <span className="eyebrow">Your visit</span>
+            <span className="eyebrow">How it works</span>
             <h2 className="title">
-              What to expect, <em>step by step</em>
+              From your note to your <em>massage</em>
             </h2>
             <p className="lead">
-              Whether it is your first massage or your fiftieth, here is how a visit to Lazuli works.
+              Booking is simple, and all your questions are answered before you arrive.
             </p>
           </div>
           <ol className="visit-steps">
@@ -167,10 +259,10 @@ export function FAQ() {
         <div className="faq-intro" data-anim="up">
           <span className="eyebrow">Questions</span>
           <h2 className="title">
-            Good to know <em>before</em> your massage
+            Good to know <em>before</em> you book
           </h2>
           <p className="lead">
-            Can&apos;t find your answer? Write to us in the booking form and we will get back to you.
+            Can&apos;t find your answer? Send me a note or call me, I am happy to help.
           </p>
           <a className="btn btn-primary" href={BOOKING_HREF} data-magnetic>
             Ask a question
@@ -208,20 +300,20 @@ export function Booking() {
             <div className="booking-intro" data-anim="up">
               <span className="eyebrow eyebrow-light">Book</span>
               <h2 className="title">
-                Request your <em>moment</em>
+                Schedule your <em>session</em>
               </h2>
               <p className="lead">
-                Tell us which massage you would like and when suits you. We will get back to you to confirm.
+                Send me a note and I will reach out by phone to confirm your appointment details.
               </p>
               <ul className="next-steps">
                 <li data-anim="check">
-                  <Icon name="check" size={20} /> Send your request in under a minute
+                  <Icon name="check" size={20} /> Tell me which service you would like
                 </li>
                 <li data-anim="check">
-                  <Icon name="check" size={20} /> We contact you to confirm day and time
+                  <Icon name="check" size={20} /> I call you to confirm day and time
                 </li>
                 <li data-anim="check">
-                  <Icon name="check" size={20} /> Your appointment is booked once confirmed
+                  <Icon name="check" size={20} /> Your questions are answered before you arrive
                 </li>
               </ul>
               {(contact.phone || contact.email || contact.address || contact.hours) && (
@@ -230,7 +322,7 @@ export function Booking() {
                     <div>
                       <dt>Phone</dt>
                       <dd>
-                        <a href={`tel:${contact.phone}`}>{contact.phone}</a>
+                        <a href={contact.phoneHref}>{contact.phone}</a>
                       </dd>
                     </div>
                   )}
@@ -245,7 +337,11 @@ export function Booking() {
                   {contact.address && (
                     <div>
                       <dt>Address</dt>
-                      <dd>{contact.address}</dd>
+                      <dd>
+                        <a href={contact.mapHref} target="_blank" rel="noopener noreferrer">
+                          {contact.address}
+                        </a>
+                      </dd>
                     </div>
                   )}
                   {contact.hours && (
