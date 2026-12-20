@@ -308,16 +308,22 @@ export function ServicesCarousel() {
 
                 {/* Story visual frame (tap left/right to navigate, hold to pause) */}
                 <div className="story-media">
-                  <Image
-                    src={s.image}
-                    alt={isCurrent ? s.alt : ""}
-                    style={{ objectPosition: s.focus }}
-                    fill
-                    placeholder="blur"
-                    quality={90}
-                    sizes="(min-width: 1520px) 730px, (min-width: 900px) 50vw, 92vw"
-                    draggable={false}
-                  />
+                  {[{ image: s.image, alt: s.alt, focus: s.focus }, ...(s.second ? [s.second] : [])].map(
+                    (photo) => (
+                      <div className="story-photo" key={photo.alt}>
+                        <Image
+                          src={photo.image}
+                          alt={isCurrent ? photo.alt : ""}
+                          style={{ objectPosition: photo.focus }}
+                          fill
+                          placeholder="blur"
+                          quality={90}
+                          sizes="(min-width: 1520px) 730px, (min-width: 900px) 50vw, 92vw"
+                          draggable={false}
+                        />
+                      </div>
+                    ),
+                  )}
                 </div>
 
                 {/* Service info */}

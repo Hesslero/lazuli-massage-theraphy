@@ -8,6 +8,7 @@ import chair from "../public/images/service-chair.jpg";
 import cupping from "../public/images/service-cupping.jpg";
 import lymphatic from "../public/images/service-lymphatic.jpg";
 import mps from "../public/images/service-mps.jpg";
+import mpsBack from "../public/images/service-mps-back.jpg";
 import peppermint from "../public/images/service-peppermint.jpg";
 import prenatal from "../public/images/service-prenatal.jpg";
 import reflexology from "../public/images/service-reflexology.jpg";
@@ -49,6 +50,7 @@ export type Service = {
   image: StaticImageData;
   alt: string;
   focus?: string; // object-position for the photo
+  second?: { image: StaticImageData; alt: string; focus?: string }; // shown beside the first
   rates: Rate[]; // empty = price on request
 };
 
@@ -108,7 +110,13 @@ export const services: Service[] = [
     description:
       "Microcurrent Point Stimulation combines the principles of acupuncture, trigger point and neuromuscular therapies with gentle microcurrent, applied to specific points alongside a Swedish massage.",
     image: mps,
-    alt: "A therapist's hands massaging a client's shoulder",
+    alt: "A therapist holding a microcurrent device against a client's lower back",
+    focus: "60% 35%",
+    second: {
+      image: mpsBack,
+      alt: "Two microcurrent devices applied to points on a client's lower back",
+      focus: "50% 55%",
+    },
     rates: [
       { minutes: 60, price: 170 },
       { minutes: 75, price: 185 },
