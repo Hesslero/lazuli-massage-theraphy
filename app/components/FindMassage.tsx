@@ -2,6 +2,7 @@
 
 import { useRef, useState, type CSSProperties } from "react";
 import { BOOKING_HREF, enhancements, needs, packages, services, type Service } from "../content";
+import { Candles } from "./Candles";
 import { Icon } from "./Icons";
 
 const DEFAULT_MINUTES = 60;
@@ -26,6 +27,7 @@ export function FindMassage() {
 
   return (
     <section className="section find" id="find">
+      <Candles />
       <div className="container find-grid">
         <div data-anim="up">
           <span className="eyebrow">Find your massage</span>

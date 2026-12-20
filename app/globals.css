@@ -863,7 +863,104 @@ h3 em {
 
 /* ───────── Find your massage (mist) ───────── */
 .find {
+  overflow: hidden;
   background: var(--mist);
+}
+/* Candles that sketch themselves behind the content */
+.candles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.candles svg {
+  position: absolute;
+  bottom: 12px;
+  overflow: visible;
+  fill: none;
+  stroke: rgba(18, 59, 104, 0.42);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.candles-left {
+  left: 10px;
+}
+/* in the gap between the options and the card */
+.candles-middle {
+  left: calc(50% + min(600px, 50vw - 24px) - 560px - clamp(40px, 6vw, 88px) / 2 - 30px);
+}
+.candles-right {
+  right: 0;
+}
+.candle-flame {
+  stroke: var(--gold-deep);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .candles path {
+    /* the dash is as long as the line (pathLength 1), so moving it draws it */
+    stroke-dasharray: 1 1.2;
+    stroke-dashoffset: 1.1;
+    animation: candle-draw 16s var(--delay) cubic-bezier(0.45, 0, 0.25, 1) infinite paused;
+  }
+  .candle-flame {
+    animation: candle-flicker 2.6s ease-in-out infinite alternate paused;
+  }
+  /* the flame goes out before its candle is erased */
+  .candle-flame path {
+    animation-name: candle-burn;
+  }
+  .candles.is-playing path,
+  .candles.is-playing .candle-flame {
+    animation-play-state: running;
+  }
+}
+@keyframes candle-draw {
+  0% {
+    stroke-dashoffset: 1.1;
+  }
+  16%,
+  82% {
+    stroke-dashoffset: 0;
+  }
+  96%,
+  100% {
+    stroke-dashoffset: -1.1;
+  }
+}
+@keyframes candle-burn {
+  0% {
+    stroke-dashoffset: 1.1;
+  }
+  12%,
+  54% {
+    stroke-dashoffset: 0;
+  }
+  64%,
+  100% {
+    stroke-dashoffset: -1.1;
+  }
+}
+@keyframes candle-flicker {
+  0% {
+    transform: scale(1, 0.96) skewX(-2deg);
+  }
+  45% {
+    transform: scale(0.95, 1.06) skewX(2deg);
+  }
+  100% {
+    transform: scale(1.03, 1) skewX(-1deg);
+  }
+}
+/* Tall candles need an empty margin beside the content */
+@media (max-width: 1380px) {
+  .find {
+    padding-bottom: 170px;
+  }
+  .candles-left .is-tall,
+  .candles-right .is-tall {
+    display: none;
+  }
 }
 .find .title em {
   color: #8f564c;
@@ -1817,6 +1914,18 @@ details[open] .faq-toggle::after {
   }
 }
 @media (max-width: 960px) {
+  .find {
+    padding-bottom: 190px;
+  }
+  .candles-middle {
+    display: none;
+  }
+  .candles-left {
+    left: -64px;
+  }
+  .candles-right {
+    right: -46px;
+  }
   .header-nav,
   .header-cta {
     display: none;
