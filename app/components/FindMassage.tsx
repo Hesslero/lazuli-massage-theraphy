@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { useRef, useState } from "react";
-import { BOOKING_HREF, enhancements, needs, packages, services } from "../content";
+import { useRef, useState, type CSSProperties } from "react";
+import { BOOKING_HREF, enhancements, needs, packages, services, type Service } from "../content";
 import { Icon } from "./Icons";
 
 const DEFAULT_MINUTES = 60;
@@ -17,23 +16,11 @@ export function FindMassage() {
   const [wanted, setWanted] = useState(DEFAULT_MINUTES);
   const resultRef = useRef<HTMLDivElement>(null);
 
-  const service = services.find((s) => s.id === serviceId)!;
-  // Keep the chosen length when the service offers it, else the closest one.
-  const rate = service.rates.reduce<(typeof service.rates)[number] | undefined>(
-    (best, r) =>
-      !best || Math.abs(r.minutes - wanted) < Math.abs(best.minutes - wanted) ? r : best,
-    undefined,
-  );
-  const deals = packages
-    .filter((p) => p.service === service.id)
-    .map((p) => ({ ...p, price: p.rates.find((r) => r.minutes === rate?.minutes)?.price }))
-    .filter((p) => p.price !== undefined);
-
   const choose = (id: string) => {
     setServiceId(id);
     // Stacked layout: the suggestion sits below the options, so bring it into view.
     if (window.matchMedia("(max-width: 960px)").matches) {
-      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: "nearest" }));
+      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: "start" }));
     }
   };
 
@@ -69,77 +56,124 @@ export function FindMassage() {
           </fieldset>
         </div>
 
-        <div className="find-result" ref={resultRef} data-anim="up">
-          <div className="find-photo" key={`photo-${service.id}`}>
-            <Image
-              src={service.image}
-              alt={service.alt}
-              fill
-              placeholder="blur"
-              quality={90}
-              sizes="(min-width: 960px) 560px, 92vw"
-              style={{ objectPosition: service.focus }}
+        {/* Every card shares one grid cell, so all are as tall as the tallest. */}
+        <div className="find-cards" ref={resultRef} data-anim="up">
+          {services.map((s) => (
+            <SessionCard
+              key={s.id}
+              service={s}
+              active={s.id === serviceId}
+              wanted={wanted}
+              onMinutes={setWanted}
             />
-          </div>
-
-          <div className="find-body" key={service.id}>
-            <p className="find-kicker">I suggest</p>
-            <h3 aria-live="polite">{service.name}</h3>
-
-            {rate ? (
-              <>
-                <fieldset className="find-times">
-                  <legend>How long would you like?</legend>
-                  {service.rates.map((r) => (
-                    <label key={r.minutes}>
-                      <input
-                        type="radio"
-                        name="find-minutes"
-                        value={r.minutes}
-                        checked={r.minutes === rate.minutes}
-                        onChange={() => setWanted(r.minutes)}
-                      />
-                      <span>{r.minutes} min</span>
-                    </label>
-                  ))}
-                </fieldset>
-                <p className="find-price" aria-live="polite">
-                  <strong>${rate.price}</strong> for {rate.minutes} minutes
-                </p>
-              </>
-            ) : (
-              <p className="find-price">Contact me for rates</p>
-            )}
-
-            <ul className="find-extras">
-              {deals.map((d) => (
-                <li key={d.detail}>
-                  Package: {d.name}
-                  {d.detail.startsWith("with") && ` ${d.detail}`}, ${d.price}
-                </li>
-              ))}
-              {rate && (
-                <li>
-                  Add an enhancement: {enhancements.minutes} more minutes for ${enhancements.price}
-                </li>
-              )}
-              {!rate && <li>I come to your home or workplace</li>}
-            </ul>
-
-            <a
-              className="btn btn-primary btn-block"
-              href={BOOKING_HREF}
-              data-service={service.id}
-              data-minutes={rate?.minutes}
-            >
-              Book this session{" "}
-              <span aria-hidden className="btn-arrow">
-                →
-              </span>
-            </a>
-          </div>
+          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function SessionCard({
+  service,
+  active,
+  wanted,
+  onMinutes,
+}: {
+  service: Service;
+  active: boolean;
+  wanted: number;
+  onMinutes: (minutes: number) => void;
+}) {
+  const { rates } = service;
+  // Keep the chosen length when the service offers it, else the closest one.
+  const rate = rates.reduce<(typeof rates)[number] | undefined>(
+    (best, r) =>
+      !best || Math.abs(r.minutes - wanted) < Math.abs(best.minutes - wanted) ? r : best,
+    undefined,
+  );
+  const deals = packages
+    .filter((p) => p.service === service.id)
+    .map((p) => ({ ...p, price: p.rates.find((r) => r.minutes === rate?.minutes)?.price }))
+    .filter((p) => p.price !== undefined);
+
+  return (
+    <article className={`find-card${active ? " is-active" : ""}`} aria-hidden={!active}>
+      <div className="find-card-top">
+        <div className="find-card-head">
+          <h3>{service.name}</h3>
+          <span className="find-card-icon">
+            <Icon name={service.icon} size={26} />
+          </span>
+        </div>
+        <p className="find-card-text">{service.description}</p>
+
+        {rate && (
+          <fieldset
+            className="find-scale"
+            style={
+              {
+                "--n": rates.length,
+                "--fill": rates.length > 1 ? rates.indexOf(rate) / (rates.length - 1) : 0,
+              } as CSSProperties
+            }
+          >
+            <legend>{rates.length > 1 ? "How long would you like?" : "Session length"}</legend>
+            <div className="find-scale-track">
+              {rates.map((r) => (
+                <label key={r.minutes}>
+                  <input
+                    type="radio"
+                    name={`find-minutes-${service.id}`}
+                    value={r.minutes}
+                    checked={r.minutes === rate.minutes}
+                    onChange={() => onMinutes(r.minutes)}
+                  />
+                  <i aria-hidden />
+                  <span>{r.minutes} min</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+      </div>
+
+      <div className="find-stub">
+        <i aria-hidden />
+        <i aria-hidden />
+        <p className="find-price" aria-live="polite" key={rate?.minutes}>
+          {rate ? (
+            <>
+              <strong>${rate.price}</strong> {rate.minutes} min
+            </>
+          ) : (
+            "Contact me for rates"
+          )}
+        </p>
+        <a
+          className="btn btn-gold"
+          href={BOOKING_HREF}
+          data-service={service.id}
+          data-minutes={rate?.minutes}
+        >
+          Book this session{" "}
+          <span aria-hidden className="btn-arrow">
+            →
+          </span>
+        </a>
+        {rate && (
+          <ul className="find-extras">
+            {deals.map((d) => (
+              <li key={d.detail}>
+                Package: {d.name}
+                {d.detail.startsWith("with") && ` ${d.detail}`}, ${d.price}
+              </li>
+            ))}
+            <li>
+              Add an enhancement: {enhancements.minutes} more minutes for ${enhancements.price}
+            </li>
+          </ul>
+        )}
+      </div>
+    </article>
   );
 }

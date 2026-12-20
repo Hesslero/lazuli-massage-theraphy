@@ -904,7 +904,7 @@ h3 em {
   opacity: 0;
   cursor: pointer;
 }
-.find label span {
+.find-needs label span {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -917,99 +917,224 @@ h3 em {
   color: var(--lapis);
   transition: background 0.35s, color 0.35s, border-color 0.35s, transform 0.5s var(--soft);
 }
-.find label:hover span {
+.find-needs label:hover span {
   border-color: var(--lapis);
   transform: translateY(-2px);
 }
-.find input:checked + span {
+.find-needs input:checked + span {
   border-color: var(--lapis);
   background: var(--lapis);
   color: #fff;
 }
-.find input:focus-visible + span {
+.find-needs input:focus-visible + span {
   outline: 2px solid var(--gold-deep);
   outline-offset: 3px;
 }
-.find-result {
-  padding: 28px 14px 0;
+/* The suggestion as an appointment card: details on top, a tear-off stub
+   with the price below. No photo, so it never repeats the carousel. */
+.find-cards {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+/* All cards stack in the same two rows (details, stub), so they share one
+   size and the dashed line never moves. Only the active one is visible. */
+.find-card {
+  grid-area: 1 / 1 / span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  visibility: hidden;
   border-radius: 32px;
-  background: #fff;
-  box-shadow: 0 28px 60px -36px rgba(18, 59, 104, 0.45);
+  background: var(--lapis);
+  color: #fff;
+  box-shadow: 0 30px 60px -34px rgba(18, 59, 104, 0.7);
 }
-.find-photo {
-  position: relative;
-  aspect-ratio: 16 / 7;
-  overflow: hidden;
-  background: var(--ivory);
+.find-card.is-active {
+  visibility: visible;
 }
-.find-photo img {
-  object-fit: cover;
-}
-.find-body {
-  padding: 22px clamp(8px, 1.6vw, 22px) clamp(22px, 2.6vw, 34px);
-}
-.find-kicker {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-.find-body h3 {
-  margin: 2px 0 18px;
-  font-size: clamp(1.7rem, 2.6vw, 2.1rem);
-  font-weight: 500;
-  line-height: 1.15;
-  color: var(--lapis);
-}
-.find-times {
+.find-card-top {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  padding: clamp(26px, 3.4vw, 44px) clamp(24px, 3.4vw, 44px) 0;
+}
+.find-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+.find-card-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold-soft);
+}
+.find-card h3 {
+  margin: 0;
+  font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.find-card-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Session length: stops along a line that fills with gold */
+.find .find-scale {
+  margin-top: auto;
+  padding-top: 22px;
+}
+.find .find-scale legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
+  color: var(--gold-soft);
+}
+.find-scale-track {
+  --inset: calc(50% / var(--n));
+  clear: both;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  margin-inline: -12px;
+}
+.find-scale-track::before,
+.find-scale-track::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: var(--inset);
+  right: var(--inset);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.28);
+}
+.find-scale-track::after {
+  background: var(--gold);
+  transform: scaleX(var(--fill));
+  transform-origin: left;
+  transition: transform 0.6s var(--soft);
+}
+.find .find-scale label {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 8px;
 }
-.find .find-times span {
-  min-height: 44px;
-  padding: 0 18px;
+.find-scale i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+.find-scale i::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--lapis);
+  transition: width 0.45s var(--soft), height 0.45s var(--soft), background 0.3s, border-color 0.3s;
+}
+.find-scale label:hover i::before {
+  width: 18px;
+  height: 18px;
+}
+.find-scale input:checked + i::before {
+  width: 26px;
+  height: 26px;
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.find-scale input:focus-visible + i {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+.find .find-scale label span {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+.find .find-scale input:checked ~ span {
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Tear-off stub: dashed line with a notch cut in each side */
+.find-stub {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: start;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 26px;
+  padding: 26px clamp(24px, 3.4vw, 44px) clamp(26px, 3vw, 38px);
+}
+.find-stub::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.32);
+}
+.find-stub > i {
+  position: absolute;
+  top: -13px;
+  left: -14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mist);
+}
+.find-stub > i + i {
+  left: auto;
+  right: -14px;
 }
 .find-price {
-  margin: 18px 0 0;
-  color: var(--muted);
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
 }
 .find-price strong {
-  margin-right: 4px;
-  font: 500 2.4rem/1 var(--serif);
+  margin-right: 8px;
+  font: 400 clamp(3rem, 4.4vw, 3.8rem) / 0.9 var(--serif);
   font-variant-numeric: lining-nums;
-  color: var(--lapis);
+  color: var(--gold-soft);
 }
 .find-extras {
-  margin: 16px 0 24px;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--line);
+  flex: 1 1 100%;
+  margin: 0;
+  padding: 0;
   list-style: none;
   font-size: 0.92rem;
   line-height: 1.5;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.82);
 }
 .find-extras li + li {
   margin-top: 6px;
 }
 /* A new suggestion settles in softly */
 @media (prefers-reduced-motion: no-preference) {
-  .find-photo img {
-    animation: find-zoom 1.2s var(--soft);
-  }
-  .find-body > * {
+  .is-active .find-card-top > *,
+  .is-active .find-price {
     animation: find-rise 0.7s var(--soft) backwards;
   }
-  .find-body > :nth-child(2) {
+  .is-active .find-card-top > :nth-child(2) {
     animation-delay: 0.06s;
   }
-  .find-body > :nth-child(n + 3) {
+  .is-active .find-card-top > :nth-child(n + 3) {
     animation-delay: 0.12s;
-  }
-}
-@keyframes find-zoom {
-  from {
-    opacity: 0;
-    scale: 1.08;
   }
 }
 @keyframes find-rise {
@@ -1860,6 +1985,9 @@ details[open] .faq-toggle::after {
 @media (max-width: 640px) {
   body {
     font-size: 16px;
+  }
+  .find-stub .btn {
+    flex: 1 1 100%;
   }
   .hero-actions .btn {
     flex: 1 1 100%;
