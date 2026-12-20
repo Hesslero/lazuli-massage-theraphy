@@ -28,11 +28,6 @@ const groups: { name: string; width: number; candles: CandleSpec[] }[] = [
     ],
   },
   {
-    name: "middle",
-    width: 60,
-    candles: [{ x: 8, w: 40, h: 470, delay: 0.8, tall: true }],
-  },
-  {
     name: "right",
     width: 230,
     candles: [
