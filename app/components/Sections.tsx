@@ -46,6 +46,10 @@ export function Hero() {
               Services &amp; rates
             </a>
           </div>
+          <p className="hero-member" data-anim="bar">
+            <span>Member of</span>
+            <Image src={amtaLogo} alt="American Massage Therapy Association (AMTA)" sizes="320px" />
+          </p>
         </div>
       </div>
 
@@ -54,13 +58,6 @@ export function Hero() {
           <path key={i} d={wavePath(w, 0)} />
         ))}
       </svg>
-
-      <div className="container">
-        <p className="hero-member" data-anim="bar">
-          <span>Member of</span>
-          <Image src={amtaLogo} alt="American Massage Therapy Association (AMTA)" sizes="240px" />
-        </p>
-      </div>
     </section>
   );
 }
