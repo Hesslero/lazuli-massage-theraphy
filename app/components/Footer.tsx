@@ -1,3 +1,5 @@
+import Image from "next/image";
+import logoLight from "../../public/images/logo-light.png";
 import { brand, contact, navLinks, social, therapist } from "../content";
 
 async function CopyrightYear() {
@@ -10,7 +12,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <strong>{brand.name}</strong>
+          <Image className="footer-logo" src={logoLight} alt={brand.name} sizes="220px" quality={90} />
           <p>
             {therapist.name}, {therapist.title} · License {therapist.license}
           </p>

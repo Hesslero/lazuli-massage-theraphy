@@ -1,4 +1,5 @@
 import Image from "next/image";
+import logo from "../../public/images/logo-transparent.png";
 import amtaLogo from "../../public/images/amta-logo.png";
 import spaTowel from "../../public/images/spa-towel-candles.jpg";
 import portrait from "../../public/images/maria-elena-burgett.jpg";
@@ -25,6 +26,15 @@ export function Hero() {
     <section className="hero">
       <div className="container hero-inner">
         <div className="hero-copy">
+          <Image
+            className="hero-logo"
+            src={logo}
+            alt="Lazuli Massage Therapy"
+            sizes="240px"
+            quality={90}
+            preload
+            data-anim="hero"
+          />
           <span className="eyebrow" data-anim="hero">
             {therapist.name}, {therapist.title} · Orlando, FL
           </span>
