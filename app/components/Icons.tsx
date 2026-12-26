@@ -1,6 +1,8 @@
-import type { ServiceIcon } from "../content";
+import type { ServiceIcon, SocialIcon } from "../content";
 
-const paths: Record<ServiceIcon | "check", string> = {
+type IconName = ServiceIcon | SocialIcon | "check";
+
+const paths: Record<IconName, string> = {
   leaf: "M5 19c0-8 5-13 14-14-1 9-6 14-14 14ZM5 19l8-8",
   hand: "M12 21c4 0 6.5-2.5 6.5-6V9.5a1.5 1.5 0 0 0-3 0V12M15.5 11V6.5a1.5 1.5 0 0 0-3 0V11M12.5 10.5V5a1.5 1.5 0 0 0-3 0v6M9.5 11V7.5a1.5 1.5 0 0 0-3 0V15c0 3.5 2 6 5.5 6",
   stone: "M4 15c0-2.5 3.6-4 8-4s8 1.5 8 4-3.6 4-8 4-8-1.5-8-4ZM7 10.5C7 8.6 9.2 7 12 7s5 1.6 5 3.5",
@@ -11,9 +13,11 @@ const paths: Record<ServiceIcon | "check", string> = {
   cup: "M6 16c0-5.500 2.400-9 6-9s6 3.500 6 9M4.500 16h15v2.500h-15ZM12 7V4M10 4h4",
   chair: "M7 4v9h9M7 13l-2 7M16 13l2 7M7 8h5",
   check: "M5 12.5l4.5 4.5L19 7.5",
+  instagram: "M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM17.5 6.5h.01",
+  facebook: "M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.6 1.6-1.6H17V4.4a19 19 0 0 0-2.4-.1C12.2 4.3 11 5.8 11 8.3v2.2H8.5v3H11V21",
 };
 
-export function Icon({ name, size = 24 }: { name: ServiceIcon | "check"; size?: number }) {
+export function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
   return (
     <svg
       width={size}

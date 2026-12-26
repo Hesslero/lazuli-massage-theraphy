@@ -1,4 +1,4 @@
-import { brand, contact, navLinks, therapist } from "../content";
+import { brand, contact, navLinks, social, therapist } from "../content";
 
 async function CopyrightYear() {
   "use cache";
@@ -30,7 +30,14 @@ export function Footer() {
                 {l.label}
               </a>
             ))}
-            {contact.instagram && <a href={contact.instagram}>Instagram</a>}
+            {social.map(
+              (s) =>
+                s.href && (
+                  <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.name}
+                  </a>
+                ),
+            )}
           </nav>
         </div>
         <div className="footer-credits">

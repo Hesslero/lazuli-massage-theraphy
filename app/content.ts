@@ -30,12 +30,13 @@ export const therapist = {
 export const BOOKING_HREF = "#book";
 
 export const navLinks = [
-  { label: "Services & rates", href: "#services" },
-  { label: "Find your massage", href: "#find" },
   { label: "About me", href: "#about" },
-  { label: "Book", href: "#book" },
+  { label: "Find your massage", href: "#find" },
+  { label: "Services & rates", href: "#services" },
+  { label: "Contact", href: "#book" },
 ];
 
+export type SocialIcon = "instagram" | "facebook";
 export type ServiceIcon = "leaf" | "hand" | "stone" | "drop" | "heart" | "foot" | "spark" | "cup" | "chair";
 
 /** Price in US dollars for a session of the given length. */
@@ -296,5 +297,10 @@ export const contact = {
   address: "7000 Forest City Road, #100, Room #1, Orlando, FL 32810" as string | null,
   mapHref: "https://www.google.com/maps/search/?api=1&query=7000+Forest+City+Road+%23100+Orlando+FL+32810",
   hours: "By appointment only, Sunday to Saturday" as string | null,
-  instagram: null as string | null,
 };
+
+/** Social media. Paste the full profile link in href; null shows "Link coming soon". */
+export const social: { name: string; icon: SocialIcon; cta: string; href: string | null }[] = [
+  { name: "Instagram", icon: "instagram", cta: "Follow on Instagram", href: null },
+  { name: "Facebook", icon: "facebook", cta: "Follow on Facebook", href: null },
+];
