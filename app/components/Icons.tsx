@@ -1,6 +1,6 @@
 import type { ServiceIcon, SocialIcon } from "../content";
 
-type IconName = ServiceIcon | SocialIcon | "check";
+type IconName = ServiceIcon | SocialIcon | "check" | "cap" | "award" | "language" | "license";
 
 const paths: Record<IconName, string> = {
   leaf: "M5 19c0-8 5-13 14-14-1 9-6 14-14 14ZM5 19l8-8",
@@ -13,6 +13,10 @@ const paths: Record<IconName, string> = {
   cup: "M6 16c0-5.500 2.400-9 6-9s6 3.500 6 9M4.500 16h15v2.500h-15ZM12 7V4M10 4h4",
   chair: "M7 4v9h9M7 13l-2 7M16 13l2 7M7 8h5",
   check: "M5 12.5l4.5 4.5L19 7.5",
+  cap: "M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5ZM6.5 11.5V16c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8v-4.5M21.5 9.5V15",
+  award: "M12 14.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11ZM8.6 13.3 7.5 21l4.5-2.4 4.5 2.4-1.1-7.7",
+  language: "M3.5 5.5h9M8 3.5v2M5.5 5.5c.6 3 2.6 5.4 5.5 7M10.5 5.5c-.8 3.4-3.3 6.2-7 7.8M13 20.5l4-9 4 9M14.4 17.5h5.2",
+  license: "M3.5 5.5h17v13h-17ZM7.5 10h3v4h-3ZM13.5 10h3.5M13.5 14h3.5",
   instagram: "M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM17.5 6.5h.01",
   facebook: "M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.6 1.6-1.6H17V4.4a19 19 0 0 0-2.4-.1C12.2 4.3 11 5.8 11 8.3v2.2H8.5v3H11V21",
 };

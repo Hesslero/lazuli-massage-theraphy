@@ -26,6 +26,14 @@ export const therapist = {
   license: "MA72858",
 };
 
+/** Credentials, from her site. */
+export const aboutCredentials: { label: string; text: string }[] = [
+  { label: "Graduate", text: "Florida College of Natural Health, Maitland, FL" },
+  { label: "Member", text: "American Massage Therapy Association" },
+  { label: "Bilingual", text: "English and Spanish" },
+  { label: "Licensed", text: "Massage therapist, MA72858" },
+];
+
 /** Every booking button points here (the on-page booking form). */
 export const BOOKING_HREF = "#book";
 

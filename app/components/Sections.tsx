@@ -3,6 +3,7 @@ import amtaLogo from "../../public/images/amta-logo.png";
 import spaTowel from "../../public/images/spa-towel-candles.jpg";
 import portrait from "../../public/images/maria-elena-burgett.jpg";
 import {
+  aboutCredentials,
   BOOKING_HREF,
   contact,
   enhancements,
@@ -139,53 +140,60 @@ export function Services() {
   );
 }
 
-/* ───────── About Maria Elena (blush) ───────── */
+/* ───────── About Maria Elena: portrait, her words, her path ───────── */
 export function About() {
   return (
     <section className="section about" id="about">
       <div className="container about-grid">
-        <div className="about-photo" data-anim="clip">
-          <Image
-            src={portrait}
-            alt={`${therapist.name}, licensed massage therapist`}
-            fill
-            placeholder="blur"
-            sizes="(min-width: 960px) 420px, 90vw"
-          />
-        </div>
-        <div data-anim="up">
-          <span className="eyebrow">About me</span>
-          <h2 className="title">
-            My name is <em>Maria Elena</em>
-          </h2>
-          <div className="about-text">
-            <p>
-              Before finding my calling in massage therapy, I spent years in corporate roles, caught in
-              the daily grind: constantly stressed and exhausted. Over time, that took a heavy toll on my
-              health and my relationships.
-            </p>
-            <p>
-              Everything changed after I booked my very first massage. The relief was immediate. With the
-              encouragement of my own massage therapist, I took a leap of faith, left the business world
-              and discovered my true purpose.
-            </p>
-            <p>
-              I share my story because I genuinely understand what my clients are going through. I feel
-              deeply blessed that God led me to this work.
-            </p>
-            <p>
-              My mission is to educate my clients on the benefits of massage therapy and support you in
-              your healing process.
-            </p>
+        <figure className="about-portrait" data-anim="clip">
+          <div className="about-photo">
+            <Image
+              src={portrait}
+              alt={`${therapist.name}, licensed massage therapist`}
+              fill
+              placeholder="blur"
+              quality={90}
+              sizes="(min-width: 960px) 440px, 86vw"
+            />
           </div>
-          <ul className="about-facts">
-            <li>Graduate of the Florida College of Natural Health, Maitland, FL</li>
-            <li>Member of the American Massage Therapy Association (AMTA)</li>
-            <li>Bilingual in English and Spanish</li>
-            <li>License {therapist.license}</li>
-          </ul>
+          <figcaption>
+            <strong>{therapist.name}</strong>
+            Licensed massage therapist &middot; {therapist.license}
+          </figcaption>
+        </figure>
+
+        <div className="about-letter" data-anim="up">
+          <span className="eyebrow">About me</span>
+          <h2 className="about-quote">
+            &ldquo;I know firsthand how deeply stress affects the body, and how{" "}
+            <em>transformative proper care</em> can be.&rdquo;
+          </h2>
+          <div className="about-story">
+            <p>
+              Years in corporate roles left me constantly stressed and exhausted. My first massage
+              brought immediate relief, and it sparked a curiosity I couldn&rsquo;t ignore. Encouraged by
+              my own massage therapist, I left the business world and graduated from the Florida College
+              of Natural Health.
+            </p>
+            <p>
+              Whether you are dealing with everyday tension, chronic aches, or recovering from an injury,
+              I genuinely understand what you are going through. Today I offer a welcoming space where
+              you can completely unwind, relax, and leave feeling restored.
+            </p>
+            <p className="about-faith">I feel deeply blessed that God led me to this work.</p>
+          </div>
+          <p className="about-sign">Maria Elena</p>
         </div>
       </div>
+
+      <ul className="container about-creds" data-anim="up">
+        {aboutCredentials.map((c) => (
+          <li key={c.label}>
+            <small>{c.label}</small>
+            {c.text}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

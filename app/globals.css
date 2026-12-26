@@ -1317,45 +1317,118 @@ a.social-card:hover .social-cta span {
   }
 }
 
-/* ───────── About ───────── */
+/* ───────── About: a short letter from Maria Elena, on solid lapis ───────── */
 .about {
-  background: var(--blush);
-}
-.about .title em {
-  color: #8f564c; /* deeper rose: the usual one is too faint on blush */
+  overflow: hidden;
+  background: var(--deep);
+  color: #fff;
 }
 .about-grid {
   display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: clamp(40px, 7vw, 100px);
+  grid-template-columns: minmax(0, 440px) 1fr;
+  gap: clamp(48px, 7vw, 110px);
   align-items: center;
 }
 .about-photo {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   overflow: hidden;
 }
 .about-photo img {
   object-fit: cover;
 }
-.about-text {
-  max-width: 62ch;
-  margin-top: 22px;
+/* thin gold line just inside the photo */
+.about-photo::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgb(213 181 106 / 0.7);
+  pointer-events: none;
 }
-.about-text p {
-  margin: 0 0 14px;
-}
-.about-facts {
+.about-portrait figcaption {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px 28px;
-  margin: 26px 0 0;
-  padding: 22px 0 0;
-  border-top: 1px solid rgba(18, 59, 104, 0.2);
+  gap: 4px;
+  margin-top: 22px;
+  padding-left: 18px;
+  border-left: 1px solid var(--gold);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  color: rgb(255 255 255 / 0.66);
+}
+.about-portrait figcaption strong {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #fff;
+}
+.about .eyebrow {
+  color: var(--gold);
+}
+.about .eyebrow::before {
+  background: var(--gold);
+}
+.about-quote {
+  margin: 22px 0 32px;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3.3vw, 2.9rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.18;
+  color: #fff;
+}
+.about-quote em {
+  color: var(--gold);
+}
+.about-story {
+  display: grid;
+  gap: 16px;
+  max-width: 58ch;
+  color: rgb(255 255 255 / 0.74);
+  line-height: 1.8;
+}
+.about-faith {
+  color: #fff;
+}
+.about-sign {
+  margin-top: 30px;
+  font-family: var(--serif);
+  font-size: 2.3rem;
+  font-style: italic;
+  color: var(--gold);
+}
+.about-sign::before {
+  content: "— ";
+  color: rgb(213 181 106 / 0.6);
+}
+.about-creds {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(64px, 8vw, 100px);
+  border-top: 1px solid rgb(255 255 255 / 0.16);
   list-style: none;
+}
+.about-creds li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 26px 24px 0;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: var(--lapis);
+  color: rgb(255 255 255 / 0.86);
+}
+.about-creds li:first-child {
+  padding-left: 0;
+}
+.about-creds li + li {
+  border-left: 1px solid rgb(255 255 255 / 0.16);
+}
+.about-creds small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 /* ───────── How it works (soft mist) ───────── */
@@ -2135,7 +2208,6 @@ details[open] .faq-toggle::after {
   .extras,
   .find-grid,
   .visit-grid,
-  .about-grid,
   .faq-grid,
   .booking-grid {
     grid-template-columns: 1fr;
@@ -2147,9 +2219,24 @@ details[open] .faq-toggle::after {
     width: min(100%, 460px);
     justify-self: center;
   }
-  .about-photo {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-portrait {
     width: min(100%, 420px);
-    justify-self: center;
+  }
+  .about-creds {
+    grid-template-columns: 1fr 1fr;
+  }
+  .about-creds li {
+    padding: 22px 20px;
+  }
+  .about-creds li:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .about-creds li:nth-child(n + 3) {
+    border-top: 1px solid rgb(255 255 255 / 0.16);
   }
   .visit-note {
     right: -12px;
@@ -2189,8 +2276,17 @@ details[open] .faq-toggle::after {
     grid-auto-rows: 1fr;
     aspect-ratio: 4 / 3;
   }
-  .about-facts {
+  .about-creds {
     grid-template-columns: 1fr;
+  }
+  .about-creds li,
+  .about-creds li:nth-child(odd) {
+    padding: 18px 0;
+    border-left: 0;
+  }
+  .about-creds li + li {
+    border-left: 0;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
   }
   .extras-packages li {
     flex-direction: column;
