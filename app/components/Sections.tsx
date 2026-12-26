@@ -24,30 +24,29 @@ import { waves, wavePath } from "./waves";
 export function Hero() {
   return (
     <section className="hero">
-      <div className="container hero-grid">
-        {/* the Lazuli logo, large: the first thing the eye lands on */}
-        <div className="hero-brand" data-anim="hero">
-          <Image
-            className="hero-logo"
-            src={logo}
-            alt="Lazuli Massage Therapy"
-            sizes="(min-width: 960px) 520px, 300px"
-            quality={90}
-            preload
-          />
-        </div>
-
-        <div className="hero-copy">
+      <div className="container">
+        {/* nameplate: label, the Lazuli logo large and free, the headline */}
+        <div className="hero-head">
           <span className="eyebrow" data-anim="hero">
             Orlando, FL · By appointment
           </span>
+          <div className="hero-brand" data-anim="hero">
+            <Image
+              className="hero-logo"
+              src={logo}
+              alt="Lazuli Massage Therapy"
+              sizes="(min-width: 960px) 340px, 220px"
+              quality={90}
+              preload
+            />
+          </div>
           <h1 data-anim="hero">
             Relief from chronic tension, or simply time to <em>unwind</em>.
           </h1>
-          <p className="hero-lead" data-anim="hero">
-            Welcome, I am glad you&apos;re here. I am trained in a variety of therapeutic modalities and
-            tailor every session to your specific needs.
-          </p>
+        </div>
+
+        {/* under one fine rule, centred: the actions, then AMTA */}
+        <div className="hero-row">
           <div className="hero-actions" data-anim="hero">
             <a className="btn btn-primary" href={BOOKING_HREF} data-magnetic>
               Book an appointment{" "}
@@ -59,11 +58,9 @@ export function Hero() {
               Services &amp; rates
             </a>
           </div>
-
-          {/* AMTA membership, large and labelled */}
           <p className="hero-member" data-anim="bar">
-            <span>Proud member of</span>
-            <Image src={amtaLogo} alt="American Massage Therapy Association (AMTA)" sizes="300px" quality={90} />
+            <span>Member of</span>
+            <Image src={amtaLogo} alt="American Massage Therapy Association (AMTA)" sizes="170px" quality={90} />
           </p>
         </div>
       </div>

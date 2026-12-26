@@ -10,9 +10,13 @@ async function CopyrightYear() {
 export function Footer() {
   return (
     <footer className="site-footer">
+      {/* the logo gets its own row, so the columns below start on one line */}
+      <div className="container footer-brand">
+        <Image className="footer-logo" src={logoLight} alt={brand.name} sizes="200px" quality={90} />
+      </div>
       <div className="container footer-grid">
         <div>
-          <Image className="footer-logo" src={logoLight} alt={brand.name} sizes="220px" quality={90} />
+          <h4>Contact</h4>
           <p>
             {therapist.name}, {therapist.title} · License {therapist.license}
           </p>
@@ -41,17 +45,6 @@ export function Footer() {
                 ),
             )}
           </nav>
-        </div>
-        <div className="footer-credits">
-          <h4>Image credits</h4>
-          <p>
-            Some photos via <a href="https://unsplash.com">Unsplash</a> and{" "}
-            <a href="https://www.pexels.com">Pexels</a>. Lapis
-            lazuli: Parent Géry (
-            <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>) and Hannes
-            Grobe (<a href="https://creativecommons.org/licenses/by-sa/2.5">CC BY-SA 2.5</a>), via
-            Wikimedia Commons.
-          </p>
         </div>
       </div>
       <p className="footer-wordmark" aria-hidden>

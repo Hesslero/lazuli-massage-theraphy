@@ -141,8 +141,7 @@ function heroIntro() {
     .add(".hero .eyebrow", { y: [-16, 0], opacity: [0, 1], duration: 900 }, 0)
     .add(".hero-brand", { scale: [0.94, 1], opacity: [0, 1], duration: 1400 }, 0)
     .add(words, { y: ["110%", "0%"], duration: 1100, delay: stagger(60) }, 150)
-    .add(".hero-lead", { y: [24, 0], opacity: [0, 1], duration: 1000 }, "-=700")
-    .add(".hero-actions", { y: [24, 0], opacity: [0, 1], duration: 1000 }, "-=800")
+    .add(".hero-actions", { y: [24, 0], opacity: [0, 1], duration: 1000 }, "-=700")
     .add("[data-anim='bar']", { y: [40, 0], opacity: [0, 1], duration: 900 }, "-=700");
 }
 
