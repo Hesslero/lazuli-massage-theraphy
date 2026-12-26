@@ -139,6 +139,7 @@ function heroIntro() {
 
   tl.add(".hero [data-anim='hero']", { opacity: [0, 1], duration: 10 }, 0)
     .add(".hero .eyebrow", { y: [-16, 0], opacity: [0, 1], duration: 900 }, 0)
+    .add(".hero-brand", { scale: [0.94, 1], opacity: [0, 1], duration: 1400 }, 0)
     .add(words, { y: ["110%", "0%"], duration: 1100, delay: stagger(60) }, 150)
     .add(".hero-lead", { y: [24, 0], opacity: [0, 1], duration: 1000 }, "-=700")
     .add(".hero-actions", { y: [24, 0], opacity: [0, 1], duration: 1000 }, "-=800")
@@ -149,6 +150,8 @@ function heroIntro() {
  * Hero lines as moving waves. Each line is a sum of two travelling sine
  * waves, rebuilt every frame; the lines first draw themselves in from the
  * left, then keep rolling. Paused while the hero is off screen.
+ * Infinite on purpose (the owner asked for moving waves); it never runs
+ * off screen, and not at all under reduced motion.
  */
 function heroWaves() {
   const svg = document.querySelector<SVGSVGElement>(".hero-flow");

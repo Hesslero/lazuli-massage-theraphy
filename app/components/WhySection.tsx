@@ -8,6 +8,7 @@ import stoneCutout from "../../public/images/lapis-lazuli-stone-cutout.webp";
 import valueCalm from "../../public/images/value-calm.jpg";
 import valueCare from "../../public/images/value-care.jpg";
 import valueDetails from "../../public/images/value-details.jpg";
+import { Icon } from "./Icons";
 
 /**
  * "Why Lazuli": the business values, as an interactive showcase.
@@ -256,7 +257,7 @@ export function Why() {
               <span className="why-caption-title">{values[active].title}</span>
             </div>
             <p className="why-tag">
-              <span aria-hidden>✦</span> AMTA member
+              <Icon name="spark" size={14} /> AMTA member
             </p>
           </div>
           <div className="why-stone" aria-hidden>

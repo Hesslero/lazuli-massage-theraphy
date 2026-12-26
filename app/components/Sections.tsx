@@ -24,7 +24,19 @@ import { waves, wavePath } from "./waves";
 export function Hero() {
   return (
     <section className="hero">
-      <div className="container hero-inner">
+      <div className="container hero-grid">
+        {/* the Lazuli logo, large: the first thing the eye lands on */}
+        <div className="hero-brand" data-anim="hero">
+          <Image
+            className="hero-logo"
+            src={logo}
+            alt="Lazuli Massage Therapy"
+            sizes="(min-width: 960px) 520px, 300px"
+            quality={90}
+            preload
+          />
+        </div>
+
         <div className="hero-copy">
           <span className="eyebrow" data-anim="hero">
             Orlando, FL · By appointment
@@ -47,34 +59,12 @@ export function Hero() {
               Services &amp; rates
             </a>
           </div>
-          <p className="hero-member" data-anim="bar">
-            <span>Member of</span>
-            <Image src={amtaLogo} alt="American Massage Therapy Association (AMTA)" sizes="220px" />
-          </p>
-        </div>
 
-        {/* the logo as a seal, circled by a slowly turning line of text */}
-        <div className="hero-seal" data-anim="hero">
-          <svg className="hero-ring" viewBox="0 0 400 400" aria-hidden>
-            <defs>
-              <path id="hero-ring-path" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0" />
-            </defs>
-            <text>
-              <textPath href="#hero-ring-path" textLength="1100" lengthAdjust="spacing">
-                {therapist.name}, {therapist.title} ✦ Licensed massage therapist ✦ Orlando, Florida ✦
-              </textPath>
-            </text>
-          </svg>
-          <div className="hero-disc">
-            <Image
-              className="hero-logo"
-              src={logo}
-              alt="Lazuli Massage Therapy"
-              sizes="(min-width: 960px) 300px, 190px"
-              quality={90}
-              preload
-            />
-          </div>
+          {/* AMTA membership, large and labelled */}
+          <p className="hero-member" data-anim="bar">
+            <span>Proud member of</span>
+            <Image src={amtaLogo} alt="American Massage Therapy Association (AMTA)" sizes="300px" quality={90} />
+          </p>
         </div>
       </div>
 
@@ -100,7 +90,9 @@ export function Ribbon() {
             {loop.map((w, i) => (
               <span key={i}>
                 {w}
-                <i>✦</i>
+                <i>
+                  <Icon name="spark" size={18} />
+                </i>
               </span>
             ))}
           </div>

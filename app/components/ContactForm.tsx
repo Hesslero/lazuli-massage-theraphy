@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { services } from "../content";
+import { Icon } from "./Icons";
 
 /**
  * TODO before launch: the form is not connected to a backend yet.
@@ -41,7 +42,7 @@ export function ContactForm() {
       <div className="booking-form">
         <div className="form-done" role="status" tabIndex={-1} ref={doneRef}>
           <span className="form-done-icon" aria-hidden>
-            ✓
+            <Icon name="check" size={26} />
           </span>
           <h3>Thank you for your request.</h3>
           <p>

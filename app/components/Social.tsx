@@ -2,7 +2,7 @@ import { social } from "../content";
 import { Icon } from "./Icons";
 
 /**
- * Social media, after the booking section. Each network is a large card;
+ * Social media, after the booking section. Each network is a compact row;
  * until its link is set in content.ts the card says the link is coming.
  */
 export function Social() {
