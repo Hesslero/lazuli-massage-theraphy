@@ -26,17 +26,8 @@ export function Hero() {
     <section className="hero">
       <div className="container hero-inner">
         <div className="hero-copy">
-          <Image
-            className="hero-logo"
-            src={logo}
-            alt="Lazuli Massage Therapy"
-            sizes="240px"
-            quality={90}
-            preload
-            data-anim="hero"
-          />
           <span className="eyebrow" data-anim="hero">
-            {therapist.name}, {therapist.title} · Orlando, FL
+            Orlando, FL · By appointment
           </span>
           <h1 data-anim="hero">
             Relief from chronic tension, or simply time to <em>unwind</em>.
@@ -58,8 +49,32 @@ export function Hero() {
           </div>
           <p className="hero-member" data-anim="bar">
             <span>Member of</span>
-            <Image src={amtaLogo} alt="American Massage Therapy Association (AMTA)" sizes="320px" />
+            <Image src={amtaLogo} alt="American Massage Therapy Association (AMTA)" sizes="220px" />
           </p>
+        </div>
+
+        {/* the logo as a seal, circled by a slowly turning line of text */}
+        <div className="hero-seal" data-anim="hero">
+          <svg className="hero-ring" viewBox="0 0 400 400" aria-hidden>
+            <defs>
+              <path id="hero-ring-path" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0" />
+            </defs>
+            <text>
+              <textPath href="#hero-ring-path" textLength="1100" lengthAdjust="spacing">
+                {therapist.name}, {therapist.title} ✦ Licensed massage therapist ✦ Orlando, Florida ✦
+              </textPath>
+            </text>
+          </svg>
+          <div className="hero-disc">
+            <Image
+              className="hero-logo"
+              src={logo}
+              alt="Lazuli Massage Therapy"
+              sizes="(min-width: 960px) 300px, 190px"
+              quality={90}
+              preload
+            />
+          </div>
         </div>
       </div>
 

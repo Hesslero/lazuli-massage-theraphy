@@ -342,22 +342,136 @@ h3 em {
   display: none;
 }
 
-/* ───────── Hero ───────── */
+/* ───────── Hero: words on the left, the logo as a seal on the right ───────── */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   /* the waves close the hero, so no padding below them */
-  padding: calc(104px + clamp(20px, 3vw, 40px)) 0 0;
+  padding: calc(112px + clamp(24px, 4vw, 64px)) 0 0;
   background: var(--pearl);
 }
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.hero .eyebrow {
+  font-size: 0.82rem;
+}
+.hero h1 {
+  margin: 20px 0 0;
+  font-size: clamp(2.8rem, 4.9vw, 4.7rem);
+  font-weight: 300;
+  line-height: 1.02;
+  color: var(--lapis);
+}
+.hero h1 em {
+  font-weight: 400;
+  color: var(--rose);
+  animation: tint 5s ease-in-out infinite alternate;
+}
+@keyframes tint {
+  to {
+    color: var(--gold-deep);
+  }
+}
+.hero-lead {
+  max-width: 520px;
+  margin: 24px 0 0;
+  font-size: clamp(1.08rem, 1.25vw, 1.18rem);
+  color: var(--muted);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+/* AMTA membership: the official logo, unaltered, under a fine line */
+.hero-member {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 40px 0 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.hero-member img {
+  width: clamp(170px, 15vw, 220px);
+  height: auto;
+}
+.hero-member span {
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--royal);
+}
+
+/* the seal: a white disc holding the logo, ringed by turning text */
+.hero-seal {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 470px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.hero-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: ring-turn 80s linear infinite;
+}
+.hero-ring text {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  fill: var(--gold-deep);
+}
+@keyframes ring-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.hero-disc {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(213 181 106 / 0.55),
+    0 0 0 12px #fff,
+    0 0 0 13px rgb(213 181 106 / 0.3),
+    0 40px 80px -40px rgb(18 59 104 / 0.35);
+}
+.hero-logo {
+  display: block;
+  width: 72%;
+  height: auto;
+  margin-top: -4%;
+}
+
+/* the waves: the last thing in the hero */
 .hero-flow {
-  /* the last thing in the hero, under the AMTA logo */
+  --flow-h: clamp(120px, 12vw, 180px);
   display: block;
   width: 100%;
-  --flow-h: clamp(130px, 14vw, 200px);
   height: var(--flow-h);
-  margin-top: clamp(16px, 2.5vw, 36px);
+  margin-top: clamp(16px, 3vw, 44px);
   /* the lowest wave sits above the box's bottom; end the hero right under it */
   margin-bottom: calc(var(--flow-h) * -0.14);
   fill: none;
@@ -378,78 +492,44 @@ h3 em {
 .hero-flow path:nth-child(4) {
   stroke: rgba(18, 59, 104, 0.22);
 }
-.hero-inner,
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+
+/* the seal already shows the logo: the bar's logo waits until you scroll */
+.site-header:not(.is-scrolled):not(.drawer-open) .header-inner .logo {
+  opacity: 0;
+  visibility: hidden;
 }
-/* the full logo opens the hero */
-.hero-logo {
-  display: block;
-  width: clamp(170px, 17vw, 240px);
-  height: auto;
-  margin-bottom: clamp(22px, 2.6vw, 34px);
-}
-.hero .eyebrow {
-  font-size: 0.82rem;
-}
-.hero h1 {
-  max-width: 1120px;
-  margin: 18px 0 0;
-  font-size: clamp(3rem, 6vw, 5.7rem);
-  font-weight: 300;
-  line-height: 0.98;
-  color: var(--lapis);
-}
-.hero h1 em {
-  font-weight: 400;
-  color: var(--rose);
-  animation: tint 5s ease-in-out infinite alternate;
-}
-@keyframes tint {
-  to {
-    color: var(--gold-deep);
-  }
-}
-@keyframes sheen {
-  50% {
-    background-position: 100% 0;
-  }
-}
-.hero-lead {
-  text-wrap: balance;
-  max-width: 640px;
-  margin: 24px 0 0;
-  font-size: clamp(1.12rem, 1.3vw, 1.2rem);
-  color: var(--muted);
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 30px;
+.header-inner .logo {
+  transition:
+    opacity 0.5s var(--soft),
+    visibility 0.5s;
 }
 
-/* AMTA membership: the official logo under the buttons, unaltered */
-.hero-member {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin: clamp(40px, 5vw, 60px) 0 0;
-}
-.hero-member img {
-  width: clamp(240px, 22vw, 320px);
-  height: auto;
-}
-.hero-member span {
-  font-size: 0.82rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--royal);
+@media (max-width: 960px) {
+  .hero {
+    padding-top: calc(92px + 16px);
+  }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hero-seal {
+    order: -1;
+    width: min(76vw, 320px);
+  }
+  .hero-copy {
+    align-items: center;
+    text-align: center;
+  }
+  .hero-lead {
+    text-wrap: balance;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .hero-member {
+    flex-direction: column;
+    gap: 12px;
+  }
 }
 
 /* ───────── Ribbon ───────── */
