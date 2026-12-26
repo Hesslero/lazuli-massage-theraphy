@@ -307,20 +307,28 @@ export function Booking() {
             <div className="booking-intro" data-anim="up">
               <span className="eyebrow eyebrow-light">Book</span>
               <h2 className="title">
-                Schedule your <em>session</em>
+                Book by <em>phone</em>
               </h2>
               <p className="lead">
-                Send me a note and I will reach out by phone to confirm your appointment details.
+                {contact.phone ? (
+                  <>
+                    Appointments are booked by phone: call me at{" "}
+                    <a href={contact.phoneHref}>{contact.phone}</a>.
+                  </>
+                ) : (
+                  "Appointments are booked by phone."
+                )}{" "}
+                Have a question first? Send it with the form and I will get back to you.
               </p>
               <ul className="next-steps">
                 <li data-anim="check">
-                  <Icon name="check" size={20} /> Tell me which service you would like
+                  <Icon name="check" size={20} /> Call me to book your day and time
                 </li>
                 <li data-anim="check">
-                  <Icon name="check" size={20} /> I call you to confirm day and time
+                  <Icon name="check" size={20} /> Use the form for any question before you book
                 </li>
                 <li data-anim="check">
-                  <Icon name="check" size={20} /> Your questions are answered before you arrive
+                  <Icon name="check" size={20} /> I answer by phone or email
                 </li>
               </ul>
               {(contact.phone || contact.email || contact.address || contact.hours) && (

@@ -9,8 +9,8 @@ const DEFAULT_MINUTES = 60;
 
 /**
  * "Find your massage": the visitor picks what they are looking for and how long
- * they have, sees one suggestion with its price, and books it. The booking
- * button fills in the form (see data-service in ContactForm).
+ * they have, sees one suggestion with its price, and books it. The button
+ * leads to the Book section, where booking is by phone.
  */
 export function FindMassage() {
   const [serviceId, setServiceId] = useState(needs[0].service);

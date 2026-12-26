@@ -257,7 +257,7 @@ export const visitSteps = [
   },
   {
     title: "Send me a note",
-    text: "Use the booking form or call me, and tell me which massage you would like and when suits you.",
+    text: "Call me to book and tell me which massage you would like and when suits you. Questions are welcome through the form.",
   },
   {
     title: "I call you back",
@@ -272,7 +272,7 @@ export const visitSteps = [
 export const faqs = [
   {
     q: "How do I book an appointment?",
-    a: "Send me a note with the booking form or call (407) 588-7346. I will reach out by phone to confirm the details of your appointment.",
+    a: "Call me at (407) 588-7346 to book your appointment. For questions, you can also use the contact form.",
   },
   {
     q: "What are your hours?",
