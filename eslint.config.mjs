@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The UI/UX design toolkit for Claude (not part of the site).
+    ".claude/**",
   ]),
 ]);
 
