@@ -16,12 +16,21 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  // Absolute base for the share image (app/opengraph-image.png) in link previews
+  metadataBase: new URL("https://lazulimassagetherapy.com"),
   title: `${brand.name} | Orlando, FL`,
   description: `${therapist.name}, ${therapist.title}. Swedish, prenatal, cupping, reflexology, MPS and lymphatic massage in Orlando, Florida. By appointment only. English and Spanish.`,
   openGraph: {
     title: brand.name,
     description: "Relief from chronic tension, or simply time to unwind. Massage therapy in Orlando, Florida.",
     type: "website",
+    url: "/",
+    siteName: brand.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: brand.name,
+    description: "Relief from chronic tension, or simply time to unwind. Massage therapy in Orlando, Florida.",
   },
 };
 
