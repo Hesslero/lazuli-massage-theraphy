@@ -10,6 +10,7 @@ import {
   enhancements,
   faqs,
   packages,
+  priceNote,
   services,
   social,
   therapist,
@@ -113,6 +114,7 @@ export function Services() {
           <h2 className="title">
             A session for what <em>you</em> need
           </h2>
+          <p className="price-note">{priceNote}</p>
         </div>
 
         <ServicesCarousel />

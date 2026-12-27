@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import logo from "../../public/images/logo-mark.png";
-import { brand, contact } from "../content";
+import { brand, contact, priceNote } from "../content";
 
 /** "Opening soon" pop up. Shows on every load and reload, a moment after the page loads. */
 export function OpeningSoon() {
@@ -41,7 +41,8 @@ export function OpeningSoon() {
           Thank you for stopping by. The doors open soon. Meanwhile, you can call to ask a question or save your
           spot.
         </p>
-        <p className="soon-license">MM# to be decided</p>
+        <p className="soon-text soon-note">{priceNote}</p>
+        <p className="soon-license">MM# to be determined</p>
         <div className="soon-actions">
           {contact.phone && (
             <a className="btn btn-primary btn-sm" href={contact.phoneHref} onClick={close}>

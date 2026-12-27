@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties } from "react";
-import { BOOKING_HREF, enhancements, needs, packages, services, type Service } from "../content";
+import { BOOKING_HREF, enhancements, needs, packages, priceNote, services, type Service } from "../content";
 import { Candles } from "./Candles";
 import { Icon } from "./Icons";
 
@@ -173,6 +173,7 @@ function SessionCard({
             <li>
               Add an enhancement: {enhancements.minutes} more minutes for ${enhancements.price}
             </li>
+            <li className="find-note">{priceNote}</li>
           </ul>
         )}
       </div>

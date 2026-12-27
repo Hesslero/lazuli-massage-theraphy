@@ -34,6 +34,9 @@ export const aboutCredentials: { label: string; text: string }[] = [
   { label: "Licensed", text: "Massage therapist, MA72858" },
 ];
 
+/** Shown wherever prices appear, until the rates are final. */
+export const priceNote = "Prices are not final yet and may change.";
+
 /** Every booking button points here (the on-page booking form). */
 export const BOOKING_HREF = "#book";
 
