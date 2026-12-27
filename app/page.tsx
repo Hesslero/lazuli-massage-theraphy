@@ -1,3 +1,4 @@
+import { Breathe } from "./components/Breathe";
 import { FindMassage } from "./components/FindMassage";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
@@ -17,6 +18,7 @@ export default function Home() {
         <About />
         <FindMassage />
         <Services />
+        <Breathe />
         <Booking />
         <Social />
       </main>

@@ -41,6 +41,7 @@ export const navLinks = [
   { label: "About me", href: "#about" },
   { label: "Find your massage", href: "#find" },
   { label: "Services & rates", href: "#services" },
+  { label: "Why Lazuli", href: "#why" },
   { label: "Contact", href: "#book" },
 ];
 
@@ -277,6 +278,14 @@ export const faqs = [
   {
     q: "What are your hours?",
     a: "I work by appointment only, every day of the week from Sunday to Saturday.",
+  },
+  {
+    q: "How long are the sessions?",
+    a: "From 30 to 90 minutes, depending on the massage. Every length and price is listed under Services & rates.",
+  },
+  {
+    q: "Can I add something extra to my session?",
+    a: `Yes. Each enhancement adds ${enhancements.minutes} minutes for $${enhancements.price}: ${enhancements.items.join(", ")}.`,
   },
   {
     q: "Where are you located?",
