@@ -34,7 +34,7 @@ export function ContactForm() {
           <p>I will get back to you by phone or email as soon as I can.</p>
           {contact.phone && (
             <p>
-              Ready to book? Call me at <a href={contact.phoneHref}>{contact.phone}</a>.
+              Ready to book? Text or call me at <a href={contact.phoneHref}>{contact.phone}</a>.
             </p>
           )}
           <button
@@ -57,7 +57,7 @@ export function ContactForm() {
         {contact.phone && (
           <>
             {" "}
-            To book, please call <a href={contact.phoneHref}>{contact.phone}</a>.
+            To book, please text or call <a href={contact.phoneHref}>{contact.phone}</a>.
           </>
         )}
       </p>

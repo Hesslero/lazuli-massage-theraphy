@@ -38,7 +38,7 @@ export function OpeningSoon() {
           Opening <em>soon</em>
         </h2>
         <p className="soon-text">
-          Thank you for stopping by. The doors open soon. Meanwhile, you can call to ask a question or save your
+          Thank you for stopping by. The doors open soon. Meanwhile, you can text or call to ask a question or save your
           spot.
         </p>
         <p className="soon-text soon-note">{priceNote}</p>
@@ -46,7 +46,7 @@ export function OpeningSoon() {
         <div className="soon-actions">
           {contact.phone && (
             <a className="btn btn-primary btn-sm" href={contact.phoneHref} onClick={close}>
-              Call {contact.phone}
+              Text or call {contact.phone}
             </a>
           )}
           <button type="button" className="btn btn-ghost btn-sm" onClick={close}>

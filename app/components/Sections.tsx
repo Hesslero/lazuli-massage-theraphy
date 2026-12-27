@@ -272,7 +272,7 @@ export function FAQ() {
             Good to know <em>before</em> you book
           </h2>
           <p className="lead">
-            Can&apos;t find your answer? Send me a note or call me, I am happy to help.
+            Can&apos;t find your answer? Send me a note, text or call me, I am happy to help.
           </p>
           <a className="btn btn-primary" href={BOOKING_HREF} data-magnetic>
             Ask a question
@@ -315,7 +315,7 @@ export function Booking() {
               <p className="lead">
                 {contact.phone ? (
                   <>
-                    Appointments are booked by phone: call me at{" "}
+                    Appointments are booked by phone: text or call me at{" "}
                     <a href={contact.phoneHref}>{contact.phone}</a>.
                   </>
                 ) : (
@@ -325,7 +325,7 @@ export function Booking() {
               </p>
               <ul className="next-steps">
                 <li data-anim="check">
-                  <Icon name="check" size={20} /> Call me to book your day and time
+                  <Icon name="check" size={20} /> Text or call me to book your day and time
                 </li>
                 <li data-anim="check">
                   <Icon name="check" size={20} /> Use the form for any question before you book
