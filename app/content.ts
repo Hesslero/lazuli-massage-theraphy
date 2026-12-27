@@ -42,6 +42,7 @@ export const navLinks = [
   { label: "Find your massage", href: "#find" },
   { label: "Services & rates", href: "#services" },
   { label: "Why Lazuli", href: "#why" },
+  { label: "Ask a question", href: "#ask" },
   { label: "Contact", href: "#book" },
 ];
 
