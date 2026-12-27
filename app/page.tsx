@@ -3,6 +3,7 @@ import { FindMassage } from "./components/FindMassage";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Motion } from "./components/Motion";
+import { OpeningSoon } from "./components/OpeningSoon";
 import { About, Booking, Hero, Services } from "./components/Sections";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
       </main>
       <Footer />
       <Motion />
+      <OpeningSoon />
     </>
   );
 }
