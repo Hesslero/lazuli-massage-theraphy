@@ -225,6 +225,28 @@ function visitThread() {
   });
 }
 
+/** Why Lazuli: the gold thread draws and the ringed emblem turns as you scroll. */
+function whyMotion() {
+  const section = document.querySelector<HTMLElement>(".why");
+  if (!section) return [];
+  const thread = section.querySelector(".why-thread");
+  const orbit = section.querySelector(".why-orbit");
+  return [
+    thread &&
+      animate(thread, {
+        scaleY: [0, 1],
+        ease: "linear",
+        autoplay: onScroll({ target: thread.parentElement!, enter: "90% top", leave: "55% bottom", sync: 0.4 }),
+      }),
+    orbit &&
+      animate(orbit, {
+        rotate: [-24, 24],
+        ease: "linear",
+        autoplay: onScroll({ target: section, sync: 0.6 }),
+      }),
+  ].filter(Boolean);
+}
+
 /** Buttons marked data-magnetic lean toward the pointer. */
 function magnetic() {
   if (!matchMedia("(hover: hover)").matches) return () => {};
@@ -293,7 +315,7 @@ export function Motion() {
       heroIntro();
       const removeWaves = heroWaves();
       const removeFaq = faqToggles();
-      const scrollAnims = [...parallax(), visitThread()];
+      const scrollAnims = [...parallax(), visitThread(), ...whyMotion()];
       const removeMagnetic = magnetic();
 
       // Reveal groups as they scroll into view; elements entering together

@@ -1,4 +1,4 @@
-import { Breathe } from "./components/Breathe";
+import { WhyLazuli } from "./components/WhyLazuli";
 import { FindMassage } from "./components/FindMassage";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
@@ -18,7 +18,7 @@ export default function Home() {
         <About />
         <FindMassage />
         <Services />
-        <Breathe />
+        <WhyLazuli />
         <Booking />
       </main>
       <Footer />

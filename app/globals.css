@@ -2407,148 +2407,140 @@ details[open] .faq-toggle::after {
   }
 }
 
-/* ───────── Breathe: one guided minute with the lotus ───────── */
-.breathe {
-  background: #fff;
+/* ───────── Why Lazuli: the story told on a field of lapis ───────── */
+.why {
+  position: relative;
+  overflow: hidden;
+  background: var(--lapis);
+  color: var(--pearl);
 }
-.breathe-grid {
+.why-grid {
   display: grid;
-  gap: 56px;
+  gap: clamp(48px, 8vw, 72px);
   align-items: center;
 }
-.breathe-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.breathe .section-head {
-  margin-bottom: 40px;
-}
-.breathe-why {
-  padding-top: 40px;
-  border-top: 1px solid var(--line);
-}
-.breathe-why h3 {
-  margin: 0 0 28px;
-  font: 400 clamp(1.9rem, 3vw, 2.5rem) / 1.15 var(--serif);
-  color: var(--lapis);
-}
-.breathe-why h3 em {
-  color: var(--rose-ink);
-}
-.why-item + .why-item {
-  margin-top: 26px;
-}
-.why-item h4 {
-  margin: 0 0 8px;
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--royal);
-}
-.why-item p {
-  margin: 0;
-  line-height: 1.75;
-  color: var(--muted);
-}
-@media (min-width: 960px) {
-  /* breathing on the left, the story beside it */
-  .breathe-grid {
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: clamp(56px, 7vw, 112px);
-  }
-  /* the menu link lands on the whole section, not just this column */
-  .breathe-why {
-    scroll-margin-top: 180px;
-    padding: 0 0 0 clamp(40px, 4vw, 64px);
-    border-top: 0;
-    border-left: 1px solid var(--line);
-  }
-}
-.breathe-stage {
-  --breath: 4000ms;
+/* the emblem: a pearl moon holding the lotus, ringed in gold, flecked like the stone */
+.why-emblem {
   position: relative;
   display: grid;
   place-items: center;
-  width: min(300px, 72vw);
+  width: min(340px, 82vw);
   aspect-ratio: 1;
+  margin: 0 auto;
 }
-.breathe-ring {
+.why-orbit {
   position: absolute;
-  border-radius: 50%;
-  border: 1px solid var(--gold);
-  transition: scale var(--breath) ease-in-out, opacity var(--breath) ease-in-out;
-}
-.breathe-ring-outer {
   inset: 0;
-  opacity: 0.35;
-  scale: 0.8;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-.breathe-ring-inner {
-  inset: 16%;
-  border-color: var(--rose);
-  opacity: 0.5;
-  scale: 0.85;
+.why-ring {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1;
+  opacity: 0.55;
 }
-.breathe-lotus {
-  position: relative;
-  width: 46%;
-  height: auto;
-  scale: 0.86;
-  transition: scale var(--breath) ease-in-out;
-}
-/* breathing in: everything opens; breathing out: it settles back */
-.breathe-stage.is-in .breathe-lotus {
-  scale: 1.18;
-}
-.breathe-stage.is-in .breathe-ring-outer {
-  scale: 1;
+.why-ring-dash {
+  stroke: var(--gold-soft);
+  stroke-dasharray: 2 10;
   opacity: 0.8;
 }
-.breathe-stage.is-in .breathe-ring-inner {
-  scale: 1.08;
-  opacity: 0.9;
+.why-fleck {
+  fill: var(--gold);
 }
-.breathe-word {
-  min-height: 1.3em;
-  margin: 36px 0 0;
-  font: italic 400 clamp(1.9rem, 4vw, 2.6rem) / 1.2 var(--serif);
-  color: var(--lapis);
+.why-moon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pearl);
 }
-.breathe-time {
-  margin: 8px 0 0;
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.why-mark {
+  width: 62%;
+  height: auto;
+  margin-top: -4%;
 }
-.breathe-actions {
-  margin-top: 28px;
+.why .eyebrow-light::before {
+  background: var(--gold-soft);
 }
-.breathe-after {
-  margin: 24px 0 0;
-  color: var(--muted);
+.why .title {
+  color: var(--pearl);
 }
-.breathe-after a {
-  color: var(--lapis);
-  font-weight: 500;
-  white-space: nowrap;
+.why .title em {
+  color: var(--gold-soft);
 }
-/* with reduced motion the words still guide; the lotus only changes tone */
-@media (prefers-reduced-motion: reduce) {
-  .breathe-lotus,
-  .breathe-ring {
-    scale: 1 !important;
+/* the story: a gold thread with two numbered stops */
+.why-list {
+  position: relative;
+  margin-top: clamp(36px, 5vw, 52px);
+  padding-left: 64px;
+}
+.why-list ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.why-thread {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 21px;
+  width: 1px;
+  background: var(--gold);
+  transform-origin: top;
+}
+.why-item {
+  position: relative;
+}
+.why-item + .why-item {
+  margin-top: clamp(32px, 4vw, 44px);
+}
+/* the thread ends at the last stop: lapis covers it below the last number */
+.why-item:last-child::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: -12px;
+  left: -45px;
+  width: 4px;
+  background: var(--lapis);
+}
+.why-num {
+  position: absolute;
+  top: -2px;
+  left: -64px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--lapis);
+  font: italic 400 1.2rem / 1 var(--serif);
+  color: var(--gold-soft);
+}
+.why-item h3 {
+  margin: 0 0 10px;
+  padding-top: 4px;
+  font: 400 clamp(1.7rem, 2.6vw, 2.1rem) / 1.15 var(--serif);
+  color: var(--pearl);
+}
+.why-item p {
+  max-width: 46ch;
+  margin: 0;
+  line-height: 1.75;
+  color: var(--mist);
+}
+@media (min-width: 960px) {
+  .why-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(64px, 8vw, 128px);
   }
-  .breathe-stage.is-in .breathe-lotus {
-    opacity: 1;
-  }
-  .breathe-stage.is-out .breathe-lotus {
-    opacity: 0.7;
+  .why-emblem {
+    width: min(440px, 100%);
   }
 }
 
