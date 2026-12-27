@@ -2434,6 +2434,14 @@ details[open] .faq-toggle::after {
   width: 100%;
   height: 100%;
   overflow: visible;
+  /* the rings and gold flecks turn slowly and endlessly */
+  animation: why-turn 60s linear infinite;
+}
+@keyframes why-turn {
+  to { rotate: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .why-orbit { animation: none; }
 }
 .why-ring {
   fill: none;

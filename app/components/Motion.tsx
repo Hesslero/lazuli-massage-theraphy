@@ -225,24 +225,17 @@ function visitThread() {
   });
 }
 
-/** Why Lazuli: the gold thread draws and the ringed emblem turns as you scroll. */
+/** Why Lazuli: the gold thread draws as you scroll (the rings turn on their own in CSS). */
 function whyMotion() {
   const section = document.querySelector<HTMLElement>(".why");
   if (!section) return [];
   const thread = section.querySelector(".why-thread");
-  const orbit = section.querySelector(".why-orbit");
   return [
     thread &&
       animate(thread, {
         scaleY: [0, 1],
         ease: "linear",
         autoplay: onScroll({ target: thread.parentElement!, enter: "90% top", leave: "55% bottom", sync: 0.4 }),
-      }),
-    orbit &&
-      animate(orbit, {
-        rotate: [-24, 24],
-        ease: "linear",
-        autoplay: onScroll({ target: section, sync: 0.6 }),
       }),
   ].filter(Boolean);
 }

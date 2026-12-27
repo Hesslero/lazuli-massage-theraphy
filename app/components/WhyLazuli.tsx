@@ -21,8 +21,8 @@ const flecks: [number, number, number][] = [
 
 /**
  * Why Lazuli: the meaning behind the lotus mark and the name, told on a field
- * of lapis. The emblem (lotus on a pearl moon, gold rings, gold flecks) turns
- * gently and the gold thread draws as you scroll; see whyMotion in Motion.tsx.
+ * of lapis. The emblem (lotus on a pearl moon, gold rings, gold flecks):
+ * the rings turn on their own (CSS) and the thread draws on scroll (whyMotion in Motion.tsx).
  */
 export function WhyLazuli() {
   return (
