@@ -11,6 +11,7 @@ import {
   faqs,
   packages,
   services,
+  social,
   therapist,
   visitSteps,
 } from "../content";
@@ -363,6 +364,22 @@ export function Booking() {
                     <div>
                       <dt>Hours</dt>
                       <dd>{contact.hours}</dd>
+                    </div>
+                  )}
+                  {social.some((x) => x.href) && (
+                    <div>
+                      <dt>Follow</dt>
+                      <dd className="booking-social">
+                        {social.map(
+                          (x) =>
+                            x.href && (
+                              <a key={x.name} href={x.href} target="_blank" rel="noopener noreferrer">
+                                <Icon name={x.icon} size={18} />
+                                {x.name}
+                              </a>
+                            ),
+                        )}
+                      </dd>
                     </div>
                   )}
                 </dl>

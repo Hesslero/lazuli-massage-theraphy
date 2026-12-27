@@ -318,6 +318,6 @@ export const contact = {
 
 /** Social media. Paste the full profile link in href; null shows "Link coming soon". */
 export const social: { name: string; icon: SocialIcon; cta: string; href: string | null }[] = [
-  { name: "Instagram", icon: "instagram", cta: "Follow on Instagram", href: null },
+  { name: "Instagram", icon: "instagram", cta: "Follow on Instagram", href: "https://www.instagram.com/lazulimassage/" },
   { name: "Facebook", icon: "facebook", cta: "Follow on Facebook", href: null },
 ];

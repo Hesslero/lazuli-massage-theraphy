@@ -4,7 +4,6 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Motion } from "./components/Motion";
 import { About, Booking, Hero, Services } from "./components/Sections";
-import { Social } from "./components/Social";
 
 export default function Home() {
   return (
@@ -20,7 +19,6 @@ export default function Home() {
         <Services />
         <Breathe />
         <Booking />
-        <Social />
       </main>
       <Footer />
       <Motion />
