@@ -1,3 +1,4 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -6,8 +7,8 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   images: { qualities: [75, 90] },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents and partialPrefetching are off: Cloudflare Workers (OpenNext)
+  // does not support Cache Components yet and the page hangs with them on.
   turbopack: {
     rules: {
       "*.css": {
@@ -19,3 +20,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Lets `next dev` use the Cloudflare bindings (images, assets) locally.
+initOpenNextCloudflareForDev();

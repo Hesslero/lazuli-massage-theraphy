@@ -2,8 +2,8 @@ import Image from "next/image";
 import logoLight from "../../public/images/logo-light.png";
 import { brand, contact, navLinks, social, therapist } from "../content";
 
-async function CopyrightYear() {
-  "use cache";
+// The page is prerendered at build time, so this is the year of the last deploy.
+function CopyrightYear() {
   return new Date().getFullYear();
 }
 
