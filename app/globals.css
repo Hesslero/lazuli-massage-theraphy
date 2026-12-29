@@ -2743,13 +2743,15 @@ details[open] .faq-toggle::after {
   position: fixed;
   top: 50%;
   left: 0;
-  z-index: 45;
+  /* above the fixed header (50) so the close button is never covered; below the drawer (60) */
+  z-index: 55;
   display: flex;
   align-items: center;
   translate: 0 -50%;
 }
 .specials-tab {
   order: 2;
+  touch-action: manipulation;
   display: grid;
   place-items: center;
   width: 44px;
@@ -2775,6 +2777,9 @@ details[open] .faq-toggle::after {
   order: 1;
   position: relative;
   width: min(320px, calc(100vw - 60px));
+  /* on short screens the panel scrolls instead of running off the top */
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
   padding: 30px 26px 26px;
   border-top: 3px solid var(--gold);
   background: var(--lapis);
@@ -2789,6 +2794,8 @@ details[open] .faq-toggle::after {
 }
 .specials-x {
   position: absolute;
+  z-index: 1;
+  touch-action: manipulation;
   top: 6px;
   right: 6px;
   display: grid;
