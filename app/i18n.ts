@@ -12,11 +12,34 @@ export type L = Record<Lang, string>;
 /** Home page path for each language. */
 export const homePath: Record<Lang, string> = { en: "/", es: "/es" };
 
-/** From the optional [[...lang]] segment: undefined = English, ["es"] = Spanish. */
-export function langFromSegments(segments: string[] | undefined): Lang | null {
-  if (!segments || segments.length === 0) return "en";
-  if (segments.length === 1 && segments[0] === "es") return "es";
+/** The site's pages: the landing page and the two legal pages. */
+export const pages = ["home", "privacy", "terms"] as const;
+export type Page = (typeof pages)[number];
+
+/** Path of a page in a language: "/", "/es", "/privacy", "/es/terms"... */
+export function pagePath(lang: Lang, page: Page): string {
+  const prefix = lang === "es" ? "/es" : "";
+  return page === "home" ? homePath[lang] : `${prefix}/${page}`;
+}
+
+/** Every [[...lang]] segment list the site serves (for generateStaticParams). */
+export const allSegments: string[][] = locales.flatMap((l) =>
+  pages.map((p) => pagePath(l, p).split("/").filter(Boolean)),
+);
+
+/** From the optional [[...lang]] segments: [] = English home, ["es","privacy"] = Spanish privacy... */
+export function parseSegments(segments: string[] | undefined): { lang: Lang; page: Page } | null {
+  const rest = [...(segments ?? [])];
+  const lang: Lang = rest[0] === "es" ? "es" : "en";
+  if (lang === "es") rest.shift();
+  if (rest.length === 0) return { lang, page: "home" };
+  if (rest.length === 1 && (rest[0] === "privacy" || rest[0] === "terms")) return { lang, page: rest[0] };
   return null;
+}
+
+/** The language only (null = not a page of the site). */
+export function langFromSegments(segments: string[] | undefined): Lang | null {
+  return parseSegments(segments)?.lang ?? null;
 }
 
 export const ui = {
@@ -153,6 +176,7 @@ export const ui = {
       sending: "Sending…",
       error: "Sorry, your question could not be sent. Please try again, or text or call",
       privacy: "Your information is used only to answer your question.",
+      consent: ["I agree to the ", "Privacy Policy", " and to be contacted by phone, text or email about my question. Message and data rates may apply."],
       thanks: "Thank you for your question.",
       reply: "I will get back to you by phone or email as soon as I can.",
       readyToBook: "Ready to book?",
@@ -166,6 +190,22 @@ export const ui = {
       explore: "Explore",
       nav: "Footer",
       rights: "All rights reserved.",
+      privacy: "Privacy Policy",
+      terms: "Terms & Conditions",
+      cookies: "Cookie settings",
+      legal: "Legal",
+    },
+    consent: {
+      label: "Cookies",
+      text: "This site uses Google Analytics cookies, only if you accept, to understand how visitors use it. Your information is never sold.",
+      policy: "Privacy Policy",
+      accept: "Accept",
+      decline: "Decline",
+    },
+    legal: {
+      back: "Back to the site",
+      updated: "Last updated",
+      contents: "Contents",
     },
     soon: {
       title: ["Opening ", "soon"],
@@ -196,6 +236,7 @@ export const ui = {
       thanks: "Thank you!",
       thanksText: "I will contact you soon to confirm your special and schedule your session.",
       error: "Sorry, it could not be sent. Please try again, or text or call",
+      consent: ["I agree to the ", "Privacy Policy", " and to be contacted by phone, text or email about the waitlist and my special. Message and data rates may apply."],
     },
   },
 
@@ -332,6 +373,7 @@ export const ui = {
       sending: "Enviando…",
       error: "Lo siento, no se pudo enviar tu pregunta. Inténtalo de nuevo, o envía un mensaje de texto o llama al",
       privacy: "Tu información se usa solo para responder tu pregunta.",
+      consent: ["Acepto la ", "Política de privacidad", " y que me contacten por teléfono, mensaje de texto o correo sobre mi pregunta. Pueden aplicar tarifas de mensajes y datos."],
       thanks: "Gracias por tu pregunta.",
       reply: "Te responderé por teléfono o por correo lo antes posible.",
       readyToBook: "¿Quieres reservar?",
@@ -345,6 +387,22 @@ export const ui = {
       explore: "Explora",
       nav: "Pie de página",
       rights: "Todos los derechos reservados.",
+      privacy: "Política de privacidad",
+      terms: "Términos y condiciones",
+      cookies: "Configurar cookies",
+      legal: "Legal",
+    },
+    consent: {
+      label: "Cookies",
+      text: "Este sitio usa cookies de Google Analytics, solo si las aceptas, para entender cómo se usa. Tu información nunca se vende.",
+      policy: "Política de privacidad",
+      accept: "Aceptar",
+      decline: "Rechazar",
+    },
+    legal: {
+      back: "Volver al sitio",
+      updated: "Última actualización",
+      contents: "Contenido",
     },
     soon: {
       title: ["Muy ", "pronto"],
@@ -375,6 +433,7 @@ export const ui = {
       thanks: "¡Gracias!",
       thanksText: "Te contactaré pronto para confirmar tu oferta y agendar tu sesión.",
       error: "Lo siento, no se pudo enviar. Inténtalo de nuevo, o envía un mensaje de texto o llama al",
+      consent: ["Acepto la ", "Política de privacidad", " y que me contacten por teléfono, mensaje de texto o correo sobre la lista de espera y mi oferta. Pueden aplicar tarifas de mensajes y datos."],
     },
   },
 } satisfies Record<Lang, unknown>;

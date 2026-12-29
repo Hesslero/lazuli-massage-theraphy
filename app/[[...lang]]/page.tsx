@@ -8,11 +8,14 @@ import { OpeningSpecials } from "../components/OpeningSpecials";
 import { About, Booking, Hero, Services } from "../components/Sections";
 import { WhyLazuli } from "../components/WhyLazuli";
 import { BackToTop } from "../components/BackToTop";
-import { langFromSegments, ui } from "../i18n";
+import { parseSegments, ui } from "../i18n";
+import { LegalPage } from "../components/LegalPage";
 
 export default async function Home({ params }: PageProps<"/[[...lang]]">) {
-  const lang = langFromSegments((await params).lang);
-  if (!lang) notFound();
+  const route = parseSegments((await params).lang);
+  if (!route) notFound();
+  const { lang, page } = route;
+  if (page !== "home") return <LegalPage lang={lang} page={page} />;
   return (
     <>
       <a className="skip" href="#main">

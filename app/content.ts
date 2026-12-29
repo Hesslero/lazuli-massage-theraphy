@@ -72,6 +72,20 @@ export const openingSpecials: { id: string; deal: L; text: L }[] = [
   },
 ];
 
+/** The business behind the site, as named in the legal pages. */
+export const legalEntity = {
+  name: "Lazuli Massage Therapy LLC",
+  /** Where privacy requests go (the same inbox that receives the forms). */
+  email: "booklazulimassage@gmail.com",
+};
+
+/**
+ * Google Tag Manager container ("GTM-XXXXXXX"), public by design. Google Analytics is
+ * configured inside this container. Empty = no tags and no cookie banner.
+ * Tag Manager only loads after the visitor accepts cookies.
+ */
+export const GTM_CONTAINER_ID = "GTM-KBTW5MS9";
+
 /** Online booking on MassageBook. Every "Book" button opens it in a new tab. */
 export const BOOKING_HREF =
   "https://www.massagebook.com/therapists/lazuli-massage-therapy-llc/widget/services?src=external";

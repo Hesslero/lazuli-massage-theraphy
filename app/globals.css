@@ -3230,3 +3230,229 @@ details[open] .faq-toggle::after {
 .why {
   overflow-x: clip;
 }
+
+/* ───────── Consent checkboxes in the two forms ───────── */
+.form-consent,
+.specials-consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  line-height: 1.5;
+}
+.form-consent input,
+.specials-consent input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--lapis);
+  cursor: pointer;
+}
+.form-consent label {
+  font-size: 0.82rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.form-consent a {
+  color: var(--royal);
+  text-decoration: underline;
+}
+.specials-consent input {
+  accent-color: var(--gold);
+}
+.specials-consent label {
+  font-size: 0.76rem;
+  color: var(--mist);
+  cursor: pointer;
+}
+.specials-consent a {
+  color: var(--gold-soft);
+  text-decoration: underline;
+}
+
+/* ───────── Footer: legal links ───────── */
+.footer-bottom-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 24px;
+}
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.footer-legal a,
+.footer-legal-btn {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  cursor: pointer;
+}
+.footer-legal a:hover,
+.footer-legal-btn:hover,
+.footer-legal a[aria-current="page"] {
+  color: var(--gold-soft);
+}
+
+/* ───────── Cookie consent banner: bottom of the screen ───────── */
+.consent {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 58;
+  display: flex;
+  align-items: center;
+  gap: 16px 24px;
+  width: min(760px, calc(100vw - 32px));
+  padding: 18px 22px;
+  border-top: 3px solid var(--gold);
+  background: var(--pearl);
+  color: var(--midnight);
+  box-shadow: var(--shadow);
+  translate: -50% 0;
+}
+.consent p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.consent a {
+  color: var(--royal);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.consent-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .consent {
+    flex-direction: column;
+    align-items: stretch;
+    bottom: 0;
+    width: 100vw;
+    padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
+  }
+  .consent-actions .btn {
+    flex: 1;
+  }
+}
+
+/* ───────── Legal pages: Privacy Policy, Terms & Conditions ───────── */
+.legal-bar {
+  border-bottom: 1px solid var(--line);
+  background: var(--pearl);
+}
+.legal-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 84px;
+}
+.legal-logo {
+  display: block;
+  width: 64px;
+}
+.legal-logo img {
+  width: 100%;
+  height: auto;
+}
+.legal {
+  padding: clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 110px);
+  background: var(--pearl);
+}
+.legal-inner {
+  max-width: 760px;
+}
+.legal-back {
+  display: inline-flex;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: var(--royal);
+}
+.legal-title {
+  margin: 18px 0 6px;
+  font: 400 clamp(2.4rem, 6vw, 3.6rem) / 1.05 var(--serif);
+  color: var(--lapis);
+}
+.legal-updated {
+  margin: 0 0 28px;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rose-ink);
+}
+.legal-intro {
+  margin: 0 0 32px;
+  font-size: 1.05rem;
+  color: var(--midnight);
+}
+.legal-toc {
+  margin-bottom: 44px;
+  padding: 22px 26px;
+  border-left: 3px solid var(--gold);
+  background: #fff;
+}
+.legal-toc ol {
+  margin: 0;
+  padding-left: 22px;
+  columns: 2 220px;
+  column-gap: 32px;
+  font-size: 0.92rem;
+}
+.legal-toc li {
+  padding: 3px 0;
+  break-inside: avoid;
+}
+.legal-toc a {
+  color: var(--royal);
+}
+.legal-section {
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+}
+.legal-section h2 {
+  margin: 0 0 14px;
+  font: 400 1.7rem / 1.2 var(--serif);
+  color: var(--lapis);
+}
+.legal-num {
+  margin-right: 6px;
+  font: 500 0.8rem var(--sans);
+  letter-spacing: 0.1em;
+  color: var(--gold-ink);
+  vertical-align: middle;
+}
+.legal-section p,
+.legal-section li {
+  color: var(--midnight);
+}
+.legal-section ul {
+  padding-left: 22px;
+}
+.legal-section li {
+  margin-bottom: 8px;
+}
+.legal-section ul {
+  list-style: disc;
+}
+.legal-section li::marker {
+  color: var(--gold-ink);
+}
+.legal-toc ol {
+  list-style: decimal;
+}
+.legal-toc li::marker {
+  color: var(--gold-ink);
+  font-size: 0.82rem;
+}

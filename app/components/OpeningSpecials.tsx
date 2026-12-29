@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { bookingLink, contact, openingSpecials } from "../content";
-import { type Lang, ui } from "../i18n";
+import { type Lang, pagePath, ui } from "../i18n";
 
 /** Fired by the "Claim special sale" button of the Opening soon pop up. */
 export const OPEN_SPECIALS_EVENT = "lazuli:open-specials";
@@ -151,6 +151,17 @@ export function OpeningSpecials({ lang }: { lang: Lang }) {
                   </option>
                 ))}
               </select>
+            </div>
+
+            <div className="specials-consent">
+              <input id="sp-consent" name="consent" type="checkbox" required />
+              <label htmlFor="sp-consent">
+                {t.consent[0]}
+                <a href={pagePath(lang, "privacy")} target="_blank" rel="noopener">
+                  {t.consent[1]}
+                </a>
+                {t.consent[2]}
+              </label>
             </div>
 
             {/* Honeypot for spam bots: hidden from people and screen readers. */}

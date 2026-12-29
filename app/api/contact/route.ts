@@ -34,7 +34,9 @@ function buildEmail(data: Record<string, unknown>): Email | null {
   const email = field(data, "email");
   const phone = field(data, "phone");
   const language = data.lang === "es" ? "Spanish" : "English";
-  if (!EMAIL_RE.test(email)) return null;
+  // Both forms require the consent checkbox (Privacy Policy + being contacted by phone, text or email).
+  if (!EMAIL_RE.test(email) || (data.consent !== "on" && data.consent !== true)) return null;
+  const consent = `Yes, checked on the website form (${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC)`;
 
   if (data.kind === "special") {
     const first = field(data, "firstName");
@@ -53,6 +55,7 @@ function buildEmail(data: Record<string, unknown>): Email | null {
         ["Email", email],
         ["Special", `${offer.deal.en}: ${offer.text.en}`],
         ["Language", language],
+        ["Consent to contact", consent],
       ],
     };
   }
@@ -70,6 +73,7 @@ function buildEmail(data: Record<string, unknown>): Email | null {
       ["Email", email],
       ["Phone", phone || "Not given"],
       ["Language", language],
+      ["Consent to contact", consent],
     ],
     body: ["Question", message],
   };

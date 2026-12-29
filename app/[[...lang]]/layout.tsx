@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { brand } from "../content";
-import { homePath, langFromSegments, ui } from "../i18n";
+import { allSegments, pagePath, parseSegments, ui } from "../i18n";
+import { privacy, terms } from "../legal";
+import { Consent } from "../components/Consent";
 import "../globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -17,9 +19,9 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
-/** Two pages, both prerendered: "/" (English) and "/es" (Spanish). */
+/** All pages prerendered: home, privacy and terms, in English ("/...") and Spanish ("/es/..."). */
 export function generateStaticParams() {
-  return [{ lang: [] }, { lang: ["es"] }];
+  return allSegments.map((lang) => ({ lang }));
 }
 export const dynamicParams = false;
 
@@ -28,22 +30,32 @@ export const dynamicParams = false;
 const shareImage = { url: "/opengraph-image.png", width: 1200, height: 630, alt: "Lazuli Massage Therapy logo" };
 
 export async function generateMetadata({ params }: LayoutProps<"/[[...lang]]">): Promise<Metadata> {
-  const lang = langFromSegments((await params).lang) ?? "en";
+  const { lang, page } = parseSegments((await params).lang) ?? { lang: "en" as const, page: "home" as const };
   const t = ui[lang].meta;
+  const legal = page === "privacy" ? privacy[lang] : page === "terms" ? terms[lang] : null;
+  const alternates = {
+    canonical: pagePath(lang, page),
+    languages: { en: pagePath("en", page), es: pagePath("es", page), "x-default": pagePath("en", page) },
+  };
+  if (legal) {
+    return {
+      metadataBase: new URL("https://lazulimassagetherapy.com"),
+      title: `${legal.title} | ${brand.name}`,
+      description: legal.intro,
+      alternates,
+    };
+  }
   return {
     // Absolute base for the share image (app/opengraph-image.png) in link previews
     metadataBase: new URL("https://lazulimassagetherapy.com"),
     title: t.title,
     description: t.description,
-    alternates: {
-      canonical: homePath[lang],
-      languages: { en: homePath.en, es: homePath.es, "x-default": homePath.en },
-    },
+    alternates,
     openGraph: {
       title: brand.name,
       description: t.share,
       type: "website",
-      url: homePath[lang],
+      url: pagePath(lang, "home"),
       siteName: brand.name,
       locale: lang === "es" ? "es_US" : "en_US",
       images: [shareImage],
@@ -58,8 +70,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[[...lang]]">):
 }
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[[...lang]]">) {
-  const lang = langFromSegments((await params).lang);
-  if (!lang) notFound();
+  const route = parseSegments((await params).lang);
+  if (!route) notFound();
+  const { lang } = route;
   return (
     <html
       lang={lang}
@@ -75,7 +88,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[[.
           }}
         />
       </head>
-      <body id="top">{children}</body>
+      <body id="top">
+        {children}
+        <Consent lang={lang} />
+      </body>
     </html>
   );
 }

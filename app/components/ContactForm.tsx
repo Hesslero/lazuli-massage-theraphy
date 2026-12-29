@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { bookingLink, contact } from "../content";
-import { type Lang, ui } from "../i18n";
+import { type Lang, pagePath, ui } from "../i18n";
 import { Icon } from "./Icons";
 
 /**
@@ -125,6 +125,17 @@ export function ContactForm({ lang }: { lang: Lang }) {
           maxLength={2000}
           placeholder={t.placeholder}
         />
+      </div>
+
+      <div className="form-consent">
+        <input id="consent" name="consent" type="checkbox" required />
+        <label htmlFor="consent">
+          {t.consent[0]}
+          <a href={pagePath(lang, "privacy")} target="_blank" rel="noopener">
+            {t.consent[1]}
+          </a>
+          {t.consent[2]}
+        </label>
       </div>
 
       {/* Honeypot for spam bots: hidden from people and screen readers. */}

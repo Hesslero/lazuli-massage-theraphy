@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import logo from "../../public/images/logo-mark.png";
 import { bookingLink, brand, CONTACT_HREF, navLinks } from "../content";
-import { homePath, type Lang, ui } from "../i18n";
+import { type Lang, type Page, pagePath, ui } from "../i18n";
 
 const pageLinks = navLinks.filter((l) => l.href !== CONTACT_HREF);
 
@@ -23,7 +23,8 @@ function Logo({ onClick, label }: { onClick?: () => void; label: string }) {
  * EN | ES switch. Each language has its own page ("/" and "/es"); the link
  * keeps the section the visitor is reading (#services, #book...).
  */
-function LangSwitch({ lang, className }: { lang: Lang; className?: string }) {
+/** EN | ES. On the home page the visitor keeps their place (#section); elsewhere the same page opens. */
+export function LangSwitch({ lang, className, page = "home" }: { lang: Lang; className?: string; page?: Page }) {
   const t = ui[lang].langSwitch;
   return (
     <div className={`lang-switch${className ? ` ${className}` : ""}`} role="group" aria-label={t.label}>
@@ -35,13 +36,13 @@ function LangSwitch({ lang, className }: { lang: Lang; className?: string }) {
         ) : (
           <a
             key={l}
-            href={homePath[l]}
+            href={pagePath(l, page)}
             hrefLang={l}
             lang={l}
             aria-label={t.other}
             onClick={(e) => {
               e.preventDefault();
-              window.location.href = homePath[l] + window.location.hash;
+              window.location.href = pagePath(l, page) + window.location.hash;
             }}
           >
             {l.toUpperCase()}
