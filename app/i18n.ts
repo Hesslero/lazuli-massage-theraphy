@@ -169,8 +169,8 @@ export const ui = {
     },
     soon: {
       title: ["Opening ", "soon"],
-      text: "Thank you for stopping by. The doors open soon, with a grand opening special sale: $50 off the Lazuli Swedish Massage with MPS for first time clients, and 20% off the rest of the sessions.",
-      waitlist: "Join the waitlist with your name, phone and email, and choose your special. I will contact you to save your spot as soon as the doors open.",
+      text: "Thank you for stopping by. The doors open soon, with a grand opening special sale.",
+      waitlist: "Join the waitlist to save your spot and claim your special.",
       license: "MM# to be determined",
       call: "Text or call",
       claim: "Join the waitlist",
@@ -348,8 +348,8 @@ export const ui = {
     },
     soon: {
       title: ["Muy ", "pronto"],
-      text: "Gracias por visitarnos. Abrimos muy pronto, con ofertas especiales de gran apertura: $50 de descuento en el masaje sueco Lazuli con MPS para clientes nuevos, y 20% de descuento en el resto de las sesiones.",
-      waitlist: "Únete a la lista de espera con tu nombre, teléfono y correo, y elige tu oferta. Te contactaré para apartar tu lugar en cuanto abramos.",
+      text: "Gracias por visitarnos. Abrimos muy pronto, con ofertas especiales de gran apertura.",
+      waitlist: "Únete a la lista de espera para apartar tu lugar y reclamar tu oferta.",
       license: "MM# por determinar",
       call: "Escribe o llama al",
       claim: "Únete a la lista de espera",

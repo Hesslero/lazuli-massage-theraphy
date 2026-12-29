@@ -9,12 +9,12 @@ export const OPEN_SPECIALS_EVENT = "lazuli:open-specials";
 
 /**
  * Grand opening specials: a gold tab fixed to the left edge of the screen.
- * The panel starts open; the tab hides and shows it. Its form sends the
+ * The panel starts closed; the tab, or "Join the waitlist" in the pop up, opens it. Its form sends the
  * visitor's details and chosen offer by email through /api/contact.
  */
 export function OpeningSpecials({ lang }: { lang: Lang }) {
   const t = ui[lang].specials;
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
   const [sent, setSent] = useState(false);
@@ -33,9 +33,8 @@ export function OpeningSpecials({ lang }: { lang: Lang }) {
     const onClaim = () => {
       setOpen(true);
       requestAnimationFrame(() => {
-        const target = firstRef.current ?? doneRef.current;
-        target?.scrollIntoView({ block: "center" });
-        target?.focus({ preventScroll: true });
+        // Open from the top, so the offers and the close button are in view; focus the form.
+        (firstRef.current ?? doneRef.current)?.focus({ preventScroll: true });
       });
     };
     window.addEventListener(OPEN_SPECIALS_EVENT, onClaim);
