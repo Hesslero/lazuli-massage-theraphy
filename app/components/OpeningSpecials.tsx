@@ -1,16 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { bookingLink, contact, openingSpecials } from "../content";
 import { type Lang, ui } from "../i18n";
 
+/** Fired by the "Claim special sale" button of the Opening soon pop up. */
+export const OPEN_SPECIALS_EVENT = "lazuli:open-specials";
+
 /**
  * Grand opening specials: a gold tab fixed to the left edge of the screen.
- * The panel with the three offers starts open; the tab hides and shows it.
+ * The panel starts open; the tab hides and shows it. Its form sends the
+ * visitor's details and chosen offer by email through /api/contact.
  */
 export function OpeningSpecials({ lang }: { lang: Lang }) {
   const t = ui[lang].specials;
   const [open, setOpen] = useState(true);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [sent, setSent] = useState(false);
+  const firstRef = useRef<HTMLInputElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -18,6 +27,47 @@ export function OpeningSpecials({ lang }: { lang: Lang }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  // "Claim special sale" in the pop up: open the panel and go to the form.
+  useEffect(() => {
+    const onClaim = () => {
+      setOpen(true);
+      requestAnimationFrame(() => {
+        const target = firstRef.current ?? doneRef.current;
+        target?.scrollIntoView({ block: "center" });
+        target?.focus({ preventScroll: true });
+      });
+    };
+    window.addEventListener(OPEN_SPECIALS_EVENT, onClaim);
+    return () => window.removeEventListener(OPEN_SPECIALS_EVENT, onClaim);
+  }, []);
+
+  useEffect(() => {
+    if (sent) doneRef.current?.focus();
+  }, [sent]);
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (sending) return;
+    const form = e.currentTarget;
+    setSending(true);
+    setFailed(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), kind: "special", lang }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!res.ok || !data?.ok) throw new Error("send failed");
+      form.reset();
+      setSent(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
     <div className={`specials${open ? " is-open" : ""}`}>
@@ -31,7 +81,12 @@ export function OpeningSpecials({ lang }: { lang: Lang }) {
         <span>{t.tab}</span>
       </button>
 
-      <aside id="specials-panel" className="specials-panel" aria-labelledby="specials-title" hidden={!open}>
+      <aside
+        id="specials-panel"
+        className="specials-panel"
+        aria-labelledby="specials-title"
+        hidden={!open}
+      >
         <button type="button" className="specials-x" aria-label={t.close} onClick={() => setOpen(false)}>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.6" fill="none" />
@@ -44,20 +99,94 @@ export function OpeningSpecials({ lang }: { lang: Lang }) {
         </h2>
         <ul className="specials-list">
           {openingSpecials.map((s) => (
-            <li key={s.text.en}>
+            <li key={s.id}>
               <strong>{s.deal[lang]}</strong>
               <span>{s.text[lang]}</span>
             </li>
           ))}
         </ul>
-        <a className="btn btn-gold btn-sm specials-cta" {...bookingLink}>
-          {t.book}
-        </a>
-        {contact.phone && (
-          <a className="specials-phone" href={contact.phoneHref}>
-            {t.orCall} {contact.phone}
-          </a>
+        <p className="specials-excluded">{t.excluded}</p>
+
+        {sent ? (
+          <div className="specials-done" role="status" tabIndex={-1} ref={doneRef}>
+            <p className="specials-done-title">{t.thanks}</p>
+            <p>{t.thanksText}</p>
+          </div>
+        ) : (
+          <form className="specials-form" onSubmit={handleSubmit}>
+            <p className="specials-form-title">{t.formTitle}</p>
+            <div className="specials-row">
+              <div className="specials-field">
+                <label htmlFor="sp-first">{t.firstName}</label>
+                <input
+                  ref={firstRef}
+                  id="sp-first"
+                  name="firstName"
+                  required
+                  autoComplete="given-name"
+                  maxLength={60}
+                />
+              </div>
+              <div className="specials-field">
+                <label htmlFor="sp-last">{t.lastName}</label>
+                <input id="sp-last" name="lastName" required autoComplete="family-name" maxLength={60} />
+              </div>
+            </div>
+            <div className="specials-field">
+              <label htmlFor="sp-phone">{t.phone}</label>
+              <input id="sp-phone" name="phone" type="tel" required autoComplete="tel" maxLength={30} />
+            </div>
+            <div className="specials-field">
+              <label htmlFor="sp-email">{t.email}</label>
+              <input id="sp-email" name="email" type="email" required autoComplete="email" maxLength={254} />
+            </div>
+            <div className="specials-field">
+              <label htmlFor="sp-offer">{t.offer}</label>
+              <select id="sp-offer" name="offer" required defaultValue="">
+                <option value="" disabled>
+                  {t.choose}
+                </option>
+                {openingSpecials.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.deal[lang]}: {s.text[lang]}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Honeypot for spam bots: hidden from people and screen readers. */}
+            <div className="form-hp" aria-hidden="true">
+              <label htmlFor="sp-website">Website</label>
+              <input id="sp-website" name="website" tabIndex={-1} autoComplete="off" />
+            </div>
+
+            {failed && (
+              <p className="specials-error" role="alert">
+                {t.error}
+                {contact.phone && (
+                  <>
+                    {" "}
+                    <a href={contact.phoneHref}>{contact.phone}</a>.
+                  </>
+                )}
+              </p>
+            )}
+
+            <button type="submit" className="btn btn-gold btn-sm specials-cta" disabled={sending} aria-busy={sending}>
+              {sending ? t.sending : t.submit}
+            </button>
+          </form>
         )}
+
+        <p className="specials-alt">
+          <a {...bookingLink}>{t.book}</a>
+          {contact.phone && (
+            <>
+              {" "}
+              {t.orCall} <a href={contact.phoneHref}>{contact.phone}</a>
+            </>
+          )}
+        </p>
       </aside>
     </div>
   );

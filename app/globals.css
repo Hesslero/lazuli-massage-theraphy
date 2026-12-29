@@ -2917,6 +2917,11 @@ details[open] .faq-toggle::after {
   color: var(--muted);
   line-height: 1.6;
 }
+/* the waitlist line sits right under the specials text, in lapis so the next step stands out */
+.soon-waitlist {
+  margin-top: -14px;
+  color: var(--lapis);
+}
 .soon-license {
   margin: -12px 0 26px;
   font: 500 0.74rem var(--sans);
@@ -3104,4 +3109,107 @@ details[open] .faq-toggle::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .to-top, .to-top svg { transition: none; translate: none; }
+}
+
+/* ───────── Grand opening specials: exclusions note and the claim form ───────── */
+.specials-excluded {
+  margin: -10px 0 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--mist);
+}
+.specials-form {
+  display: grid;
+  gap: 12px;
+}
+.specials-form-title,
+.specials-done-title {
+  margin: 0;
+  font: 400 1.45rem / 1.1 var(--serif);
+  color: var(--pearl);
+}
+.specials-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.specials-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.specials-field label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--mist);
+}
+.specials-field input,
+.specials-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: var(--pearl);
+  color: var(--midnight);
+  font: inherit;
+  font-size: 0.92rem;
+}
+.specials-field input:focus,
+.specials-field select:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  background: #fff;
+}
+.specials-form .specials-cta {
+  margin-top: 4px;
+}
+.specials-form .specials-cta:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.specials-error {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--rose-ink);
+  background: var(--blush);
+  color: var(--rose-ink);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.specials-error a {
+  color: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.specials-done {
+  display: grid;
+  gap: 6px;
+  padding: 14px 0 4px;
+  border-top: 1px solid var(--gold);
+}
+.specials-done:focus {
+  outline: none;
+}
+.specials-done p:not(.specials-done-title) {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--mist);
+}
+.specials-alt {
+  margin: 16px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--mist);
+}
+.specials-alt a {
+  color: var(--gold-soft);
+  white-space: nowrap;
 }

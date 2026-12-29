@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import logo from "../../public/images/logo-mark.png";
 import { brand, contact } from "../content";
 import { type Lang, ui } from "../i18n";
+import { OPEN_SPECIALS_EVENT } from "./OpeningSpecials";
 
 /** "Opening soon" pop up. Shows on every load and reload, a moment after the page loads. */
 export function OpeningSoon({ lang }: { lang: Lang }) {
@@ -41,6 +42,7 @@ export function OpeningSoon({ lang }: { lang: Lang }) {
           <em>{t.title[1]}</em>
         </h2>
         <p className="soon-text">{t.text}</p>
+        <p className="soon-text soon-waitlist">{t.waitlist}</p>
         <p className="soon-license">{t.license}</p>
         <div className="soon-actions">
           {contact.phone && (
@@ -48,8 +50,15 @@ export function OpeningSoon({ lang }: { lang: Lang }) {
               {t.call} {contact.phone}
             </a>
           )}
-          <button type="button" className="btn btn-ghost btn-sm" onClick={close}>
-            {t.explore}
+          <button
+            type="button"
+            className="btn btn-gold btn-sm"
+            onClick={() => {
+              close();
+              window.dispatchEvent(new Event(OPEN_SPECIALS_EVENT));
+            }}
+          >
+            {t.claim}
           </button>
         </div>
       </div>

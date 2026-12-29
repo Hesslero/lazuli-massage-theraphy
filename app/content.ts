@@ -56,8 +56,9 @@ export const aboutCredentials: { label: L; text: L }[] = [
 ];
 
 /** Grand opening specials, shown in the side banner on the left. */
-export const openingSpecials: { deal: L; text: L }[] = [
+export const openingSpecials: { id: string; deal: L; text: L }[] = [
   {
+    id: "mps-50",
     deal: { en: "$50 off", es: "$50 de descuento" },
     text: {
       en: "Lazuli Swedish Massage with MPS, for first time clients",
@@ -65,12 +66,9 @@ export const openingSpecials: { deal: L; text: L }[] = [
     },
   },
   {
+    id: "rest-20",
     deal: { en: "20% off", es: "20% de descuento" },
-    text: { en: "Swedish Massage with hot stones", es: "Masaje sueco con piedras calientes" },
-  },
-  {
-    deal: { en: "10% off", es: "10% de descuento" },
-    text: { en: "Cupping therapy plus Swedish Massage", es: "Terapia de ventosas más masaje sueco" },
+    text: { en: "For the rest of the sessions", es: "En el resto de las sesiones" },
   },
 ];
 
