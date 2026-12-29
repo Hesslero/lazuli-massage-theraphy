@@ -4,6 +4,7 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Motion } from "./components/Motion";
 import { OpeningSoon } from "./components/OpeningSoon";
+import { OpeningSpecials } from "./components/OpeningSpecials";
 import { About, Booking, Hero, Services } from "./components/Sections";
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
       </main>
       <Footer />
       <Motion />
+      <OpeningSpecials />
       <OpeningSoon />
     </>
   );

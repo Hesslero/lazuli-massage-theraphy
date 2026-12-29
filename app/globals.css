@@ -2749,3 +2749,118 @@ details[open] .faq-toggle::after {
 @media (prefers-reduced-motion: reduce) {
   .soon[open], .soon[open]::backdrop { animation: none; }
 }
+
+/* ───────── Grand opening specials: a gold tab on the left edge ───────── */
+.specials {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  translate: 0 -50%;
+}
+.specials-tab {
+  order: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 22px 0;
+  border: 0;
+  background: var(--gold);
+  color: var(--deep);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.specials-tab:hover {
+  background: var(--gold-soft);
+}
+.specials-tab span {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font: 500 0.78rem var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.specials-panel {
+  order: 1;
+  position: relative;
+  width: min(320px, calc(100vw - 60px));
+  padding: 30px 26px 26px;
+  border-top: 3px solid var(--gold);
+  background: var(--lapis);
+  color: var(--pearl);
+  box-shadow: var(--shadow);
+}
+.specials.is-open .specials-panel {
+  animation: specials-in 0.5s var(--soft);
+}
+@keyframes specials-in {
+  from { opacity: 0; translate: -40px 0; }
+}
+.specials-x {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--gold-soft);
+  cursor: pointer;
+}
+.specials-eyebrow {
+  margin: 0 0 4px;
+  font: 500 0.72rem var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.specials-title {
+  margin: 0 0 18px;
+  font: 400 2.2rem / 1 var(--serif);
+  color: var(--pearl);
+}
+.specials-title em {
+  color: var(--gold-soft);
+}
+.specials-list {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.specials-list li {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+}
+.specials-list strong {
+  font: 400 1.8rem / 1 var(--serif);
+  color: var(--gold-soft);
+}
+.specials-list span {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--mist);
+}
+.specials-cta {
+  width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .specials.is-open .specials-panel { animation: none; }
+}
+@media (max-width: 640px) {
+  /* a slimmer tab, so it covers less of the text on phones */
+  .specials-tab {
+    width: 30px;
+    padding: 16px 0;
+  }
+  .specials-tab span {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+  }
+}

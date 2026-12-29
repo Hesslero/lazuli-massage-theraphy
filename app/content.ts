@@ -34,6 +34,13 @@ export const aboutCredentials: { label: string; text: string }[] = [
   { label: "Licensed", text: "Massage therapist, MA72858" },
 ];
 
+/** Grand opening specials, shown in the side banner on the left. */
+export const openingSpecials: { deal: string; text: string }[] = [
+  { deal: "$50 off", text: "Lazuli Swedish Massage with MPS, for first time clients" },
+  { deal: "20% off", text: "Swedish Massage with hot stones" },
+  { deal: "10% off", text: "Cupping therapy plus Swedish Massage" },
+];
+
 /** Shown wherever prices appear, until the rates are final. */
 export const priceNote = "Prices are not final yet and may change.";
 
