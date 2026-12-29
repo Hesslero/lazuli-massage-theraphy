@@ -46,6 +46,8 @@
 }
 
 html {
+  /* never side to side on phones: iOS Safari ignores the body rule alone */
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
 }
@@ -3220,4 +3222,11 @@ details[open] .faq-toggle::after {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+/* Decorations that reach past the screen edge on phones (the candles, the Why ring):
+   clip them at their section so the page never scrolls sideways. */
+.find,
+.why {
+  overflow-x: clip;
 }
