@@ -15,7 +15,10 @@ export function Rates({ rates }: { rates: Rate[] }) {
       {rates.map((r) => (
         <div key={r.minutes}>
           <dt>{r.minutes} min</dt>
-          <dd>${r.price}</dd>
+          <dd>
+            ${r.price}
+            {r.value && <small className="rates-value">value ${r.value}</small>}
+          </dd>
         </div>
       ))}
     </dl>

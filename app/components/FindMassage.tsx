@@ -94,7 +94,7 @@ function SessionCard({
     undefined,
   );
   const deals = packages
-    .filter((p) => p.service === service.id)
+    .filter((p) => p.services.includes(service.id))
     .map((p) => ({ ...p, price: p.rates.find((r) => r.minutes === rate?.minutes)?.price }))
     .filter((p) => p.price !== undefined);
 

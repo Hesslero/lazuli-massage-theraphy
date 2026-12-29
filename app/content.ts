@@ -1,11 +1,13 @@
 /**
  * Page content, kept apart from the components.
  * Source of truth: https://lazulimassagetherapy.amtamembers.com (read 2026-12-19).
- * Services, rates and contact details come from there; update both together.
+ * Services and contact details come from there. Prices, packages and
+ * enhancements come from her revised Price List (12/28/26).
  */
 import type { StaticImageData } from "next/image";
 import chair from "../public/images/service-chair.jpg";
 import cupping from "../public/images/service-cupping.jpg";
+import hotStone from "../public/images/service-hot-stone.jpg";
 import lymphatic from "../public/images/service-lymphatic.jpg";
 import mps from "../public/images/service-mps.jpg";
 import mpsBack from "../public/images/service-mps-back.jpg";
@@ -59,8 +61,8 @@ export const navLinks = [
 export type SocialIcon = "instagram" | "facebook";
 export type ServiceIcon = "leaf" | "hand" | "stone" | "drop" | "heart" | "foot" | "spark" | "cup" | "chair";
 
-/** Price in US dollars for a session of the given length. */
-export type Rate = { minutes: number; price: number };
+/** Price in US dollars for a session of the given length; value = regular price, for packages. */
+export type Rate = { minutes: number; price: number; value?: number };
 
 export type Service = {
   id: string;
@@ -73,23 +75,80 @@ export type Service = {
   focus?: string; // object-position for the photo
   second?: { image: StaticImageData; alt: string; focus?: string }; // shown beside the first
   rates: Rate[]; // empty = price on request
+  signature?: boolean; // one of the Lazuli Signature Services
 };
 
 export const services: Service[] = [
+  // Lazuli Signature Services first, as on her price list.
   {
     id: "swedish",
     name: "Swedish Massage",
     short: "Swedish",
     icon: "leaf",
+    signature: true,
     description:
       "A very relaxing and therapeutic style of bodywork. Oils or lotion are combined with rolling, kneading and percussion strokes to ease aches, lower stress and improve flexibility.",
     image: swedish,
     alt: "A therapist's hands massaging a client's upper back, with soft white towels",
     rates: [
-      { minutes: 30, price: 50 },
+      { minutes: 30, price: 55 },
       { minutes: 60, price: 90 },
       { minutes: 75, price: 105 },
       { minutes: 90, price: 120 },
+    ],
+  },
+  {
+    id: "mps",
+    name: "Swedish Massage with MPS",
+    short: "MPS",
+    icon: "spark",
+    signature: true,
+    description:
+      "Microcurrent Point Stimulation combines the principles of acupuncture, trigger point and neuromuscular therapies with gentle microcurrent, applied to specific points alongside a Swedish massage.",
+    image: mps,
+    alt: "A therapist holding a microcurrent device against a client's lower back",
+    focus: "60% 35%",
+    second: {
+      image: mpsBack,
+      alt: "Two microcurrent devices applied to points on a client's lower back",
+      focus: "50% 55%",
+    },
+    rates: [
+      { minutes: 60, price: 140 },
+      { minutes: 75, price: 155 },
+      { minutes: 90, price: 175 },
+    ],
+  },
+  {
+    id: "cupping",
+    name: "Swedish Massage with Cupping",
+    short: "Cupping",
+    icon: "cup",
+    signature: true,
+    description:
+      "Cups create a gentle vacuum on the skin, often together with other massage techniques. It may help with muscular tightness, range of motion and circulation.",
+    image: cupping,
+    alt: "A therapist placing a glass cup on a client's back",
+    focus: "60% 50%",
+    rates: [
+      { minutes: 60, price: 105 },
+      { minutes: 75, price: 125 },
+      { minutes: 90, price: 145 },
+    ],
+  },
+  {
+    id: "hotstone",
+    name: "Swedish Massage with Hot Stones or Aromatherapy",
+    short: "Hot stones",
+    icon: "stone",
+    description:
+      "Your Swedish massage with your choice of warm stones or the soothing scents of aromatherapy, for an even deeper sense of relaxation.",
+    image: hotStone,
+    alt: "Smooth black massage stones lined up along a client's back",
+    rates: [
+      { minutes: 60, price: 110 },
+      { minutes: 75, price: 125 },
+      { minutes: 90, price: 145 },
     ],
   },
   {
@@ -103,10 +162,10 @@ export const services: Service[] = [
     alt: "An expecting mother resting her hands around her belly",
     focus: "30% 50%",
     rates: [
-      { minutes: 30, price: 80 },
-      { minutes: 60, price: 130 },
-      { minutes: 75, price: 155 },
-      { minutes: 90, price: 155 },
+      { minutes: 30, price: 65 },
+      { minutes: 60, price: 110 },
+      { minutes: 75, price: 125 },
+      { minutes: 90, price: 145 },
     ],
   },
   {
@@ -124,43 +183,6 @@ export const services: Service[] = [
     ],
   },
   {
-    id: "mps",
-    name: "Swedish Massage with MPS",
-    short: "MPS",
-    icon: "spark",
-    description:
-      "Microcurrent Point Stimulation combines the principles of acupuncture, trigger point and neuromuscular therapies with gentle microcurrent, applied to specific points alongside a Swedish massage.",
-    image: mps,
-    alt: "A therapist holding a microcurrent device against a client's lower back",
-    focus: "60% 35%",
-    second: {
-      image: mpsBack,
-      alt: "Two microcurrent devices applied to points on a client's lower back",
-      focus: "50% 55%",
-    },
-    rates: [
-      { minutes: 60, price: 170 },
-      { minutes: 75, price: 185 },
-      { minutes: 90, price: 210 },
-    ],
-  },
-  {
-    id: "cupping",
-    name: "Cupping Massage",
-    short: "Cupping",
-    icon: "cup",
-    description:
-      "Cups create a gentle vacuum on the skin, often together with other massage techniques. It may help with muscular tightness, range of motion and circulation.",
-    image: cupping,
-    alt: "A therapist placing a glass cup on a client's back",
-    focus: "60% 50%",
-    rates: [
-      { minutes: 60, price: 70 },
-      { minutes: 75, price: 145 },
-      { minutes: 90, price: 170 },
-    ],
-  },
-  {
     id: "lymphatic",
     name: "Manual Lymphatic Drainage",
     short: "Lymphatic",
@@ -169,7 +191,10 @@ export const services: Service[] = [
       "Unlike traditional massage, it uses light, rhythmic pressure to gently move lymph through the body, especially in swollen areas.",
     image: lymphatic,
     alt: "A therapist's hands working gently along a client's leg",
-    rates: [{ minutes: 60, price: 150 }],
+    rates: [
+      { minutes: 60, price: 125 },
+      { minutes: 90, price: 155 },
+    ],
   },
   {
     id: "peppermint",
@@ -205,48 +230,52 @@ export const needs: { label: string; service: string }[] = [
   { label: "Care for my feet", service: "reflexology" },
   { label: "Work on specific points", service: "mps" },
   { label: "Have a light, gentle touch", service: "lymphatic" },
+  { label: "Enjoy warm stones or aromas", service: "hotstone" },
   { label: "Be pampered head to toe", service: "peppermint" },
   { label: "Have it at home or work", service: "chair" },
 ];
 
-export type Package = { service: string; name: string; detail: string; rates: Rate[] };
+export type Package = { services: string[]; name: string; detail: string; rates: Rate[] };
 
 export const packages: Package[] = [
   {
-    service: "swedish",
+    services: ["swedish", "hotstone"],
     name: "3 Swedish massages",
     detail: "with aromatherapy",
     rates: [
-      { minutes: 60, price: 195 },
-      { minutes: 75, price: 220 },
-      { minutes: 90, price: 260 },
+      { minutes: 60, price: 270, value: 300 },
+      { minutes: 75, price: 310, value: 345 },
+      { minutes: 90, price: 350, value: 370 },
     ],
   },
   {
-    service: "swedish",
+    services: ["swedish", "hotstone", "cupping"],
     name: "3 Swedish massages",
     detail: "with hot stones or cupping",
     rates: [
-      { minutes: 60, price: 230 },
-      { minutes: 75, price: 245 },
-      { minutes: 90, price: 265 },
+      { minutes: 60, price: 285, value: 330 },
+      { minutes: 75, price: 340, value: 375 },
+      { minutes: 90, price: 390, value: 435 },
     ],
   },
   {
-    service: "prenatal",
+    services: ["prenatal"],
     name: "2 prenatal massages",
     detail: "for expecting mothers",
     rates: [
-      { minutes: 60, price: 150 },
-      { minutes: 75, price: 175 },
-      { minutes: 90, price: 195 },
+      { minutes: 60, price: 190, value: 220 },
+      { minutes: 75, price: 220, value: 250 },
+      { minutes: 90, price: 250, value: 290 },
     ],
   },
   {
-    service: "lymphatic",
+    services: ["lymphatic"],
     name: "2 lymphatic massages",
     detail: "manual lymphatic drainage",
-    rates: [{ minutes: 60, price: 220 }],
+    rates: [
+      { minutes: 60, price: 220, value: 250 },
+      { minutes: 90, price: 280, value: 310 },
+    ],
   },
 ];
 

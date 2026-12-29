@@ -276,7 +276,8 @@ export function ServicesCarousel() {
                       <div className="story-author-meta">
                         <strong>{s.short}</strong>
                         <small>
-                          0{i + 1} / 0{total} · {priceFrom(s)}
+                          0{i + 1} / 0{total} · {s.signature ? "Signature · " : ""}
+                          {priceFrom(s)}
                           {isCurrent && isPaused ? " · Paused" : ""}
                         </small>
                       </div>
