@@ -17,7 +17,15 @@ export function Rates({ rates }: { rates: Rate[] }) {
           <dt>{r.minutes} min</dt>
           <dd>
             ${r.price}
-            {r.value && <small className="rates-value">value ${r.value}</small>}
+            {r.value && (
+              <>
+                {" "}
+                <s className="rates-value">
+                  <span className="sr-only">instead of </span>${r.value}
+                </s>
+                <span className="rates-save">Save ${r.value - r.price}</span>
+              </>
+            )}
           </dd>
         </div>
       ))}

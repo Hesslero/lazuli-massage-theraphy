@@ -120,6 +120,10 @@ export function Services() {
         <div className="extras">
           <div className="extras-packages" data-anim="up">
             <h3>Packages</h3>
+            <p className="packages-intro">
+              <span>Book your sessions together and save.</span>
+              Crossed-out prices show the cost of booking each session separately.
+            </p>
             <ul>
               {packages.map((p) => (
                 <li key={p.name + p.detail}>
