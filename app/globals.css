@@ -2038,6 +2038,7 @@ details[open] .faq-toggle::after {
 .form-purpose a {
   color: var(--lapis);
   font-weight: 500;
+  white-space: nowrap;
 }
 .draft-note {
   margin: -6px 0 0;
@@ -2856,6 +2857,13 @@ details[open] .faq-toggle::after {
 }
 .specials-cta {
   width: 100%;
+}
+.specials-phone {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.88rem;
+  text-align: center;
+  color: var(--gold-soft);
 }
 @media (prefers-reduced-motion: reduce) {
   .specials.is-open .specials-panel { animation: none; }

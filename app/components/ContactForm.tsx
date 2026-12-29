@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { contact } from "../content";
+import { bookingLink, contact } from "../content";
 import { Icon } from "./Icons";
 
 /**
@@ -34,7 +34,8 @@ export function ContactForm() {
           <p>I will get back to you by phone or email as soon as I can.</p>
           {contact.phone && (
             <p>
-              Ready to book? Text or call me at <a href={contact.phoneHref}>{contact.phone}</a>.
+              Ready to book? <a {...bookingLink}>Book online</a> or text or call me at{" "}
+              <a href={contact.phoneHref}>{contact.phone}</a>.
             </p>
           )}
           <button
@@ -53,13 +54,15 @@ export function ContactForm() {
     <form className="booking-form" id="ask" onSubmit={handleSubmit} data-anim="up">
       <h3 className="form-title">Ask a question</h3>
       <p className="form-purpose">
-        This form is for questions only. It does not book an appointment.
+        This form is for questions only. It does not book an appointment. To book,{" "}
+        <a {...bookingLink}>use online booking</a>
         {contact.phone && (
           <>
             {" "}
-            To book, please text or call <a href={contact.phoneHref}>{contact.phone}</a>.
+            or text or call <a href={contact.phoneHref}>{contact.phone}</a>
           </>
         )}
+        .
       </p>
       <p className="draft-note">Draft: this form does not send anything yet.</p>
 

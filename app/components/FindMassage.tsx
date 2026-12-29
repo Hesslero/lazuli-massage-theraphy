@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties } from "react";
-import { BOOKING_HREF, enhancements, needs, packages, priceNote, services, type Service } from "../content";
+import { bookingLink, enhancements, needs, packages, priceNote, services, type Service } from "../content";
 import { Candles } from "./Candles";
 import { Icon } from "./Icons";
 
@@ -153,7 +153,7 @@ function SessionCard({
         </p>
         <a
           className="btn btn-gold"
-          href={BOOKING_HREF}
+          {...bookingLink}
           data-service={service.id}
           data-minutes={rate?.minutes}
         >

@@ -5,7 +5,7 @@ import spaTowel from "../../public/images/spa-towel-candles.jpg";
 import portrait from "../../public/images/maria-elena-burgett.jpg";
 import {
   aboutCredentials,
-  BOOKING_HREF,
+  bookingLink,
   contact,
   enhancements,
   faqs,
@@ -50,7 +50,7 @@ export function Hero() {
         {/* under one fine rule, centred: the actions, then AMTA */}
         <div className="hero-row">
           <div className="hero-actions" data-anim="hero">
-            <a className="btn btn-primary" href={BOOKING_HREF} data-magnetic>
+            <a className="btn btn-primary" {...bookingLink} data-magnetic>
               Book an appointment{" "}
               <span aria-hidden className="btn-arrow">
                 →
@@ -274,7 +274,7 @@ export function FAQ() {
           <p className="lead">
             Can&apos;t find your answer? Send me a note, text or call me, I am happy to help.
           </p>
-          <a className="btn btn-primary" href={BOOKING_HREF} data-magnetic>
+          <a className="btn btn-primary" {...bookingLink} data-magnetic>
             Ask a question
           </a>
         </div>
@@ -310,22 +310,27 @@ export function Booking() {
             <div className="booking-intro" data-anim="up">
               <span className="eyebrow eyebrow-light">Book</span>
               <h2 className="title">
-                Book by <em>phone</em>
+                Book <em>online</em>
               </h2>
               <p className="lead">
-                {contact.phone ? (
+                Choose your massage, day and time in my online booking.
+                {contact.phone && (
                   <>
-                    Appointments are booked by phone: text or call me at{" "}
-                    <a href={contact.phoneHref}>{contact.phone}</a>.
+                    {" "}
+                    You can also text or call me at <a href={contact.phoneHref}>{contact.phone}</a>.
                   </>
-                ) : (
-                  "Appointments are booked by phone."
                 )}{" "}
                 Have a question first? Send it with the form and I will get back to you.
               </p>
+              <a className="btn btn-gold" {...bookingLink} data-magnetic>
+                Book online{" "}
+                <span aria-hidden className="btn-arrow">
+                  →
+                </span>
+              </a>
               <ul className="next-steps">
                 <li data-anim="check">
-                  <Icon name="check" size={20} /> Text or call me to book your day and time
+                  <Icon name="check" size={20} /> Book online, or text or call me, for your day and time
                 </li>
                 <li data-anim="check">
                   <Icon name="check" size={20} /> Use the form for any question before you book

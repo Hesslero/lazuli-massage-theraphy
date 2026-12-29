@@ -4,9 +4,9 @@ import { animate, stagger } from "animejs";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import logo from "../../public/images/logo-mark.png";
-import { BOOKING_HREF, brand, navLinks } from "../content";
+import { bookingLink, brand, CONTACT_HREF, navLinks } from "../content";
 
-const pageLinks = navLinks.filter((l) => l.href !== BOOKING_HREF);
+const pageLinks = navLinks.filter((l) => l.href !== CONTACT_HREF);
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -161,7 +161,7 @@ export function Header() {
           />
         </nav>
 
-        <a className="btn btn-primary btn-sm header-cta" href={BOOKING_HREF} data-anim="nav">
+        <a className="btn btn-primary btn-sm header-cta" {...bookingLink} data-anim="nav">
           Book a massage
           <span aria-hidden className="header-cta-arrow">
             →
@@ -211,7 +211,7 @@ export function Header() {
         </ol>
 
         <div className="drawer-foot">
-          <a className="btn btn-primary" href={BOOKING_HREF} onClick={close}>
+          <a className="btn btn-primary" {...bookingLink} onClick={close}>
             Book a massage
           </a>
           <p>{brand.closingLine}</p>

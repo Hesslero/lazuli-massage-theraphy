@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { contact, openingSpecials } from "../content";
+import { bookingLink, contact, openingSpecials } from "../content";
 
 /**
  * Grand opening specials: a gold tab fixed to the left edge of the screen.
@@ -47,9 +47,12 @@ export function OpeningSpecials() {
             </li>
           ))}
         </ul>
+        <a className="btn btn-gold btn-sm specials-cta" {...bookingLink}>
+          Book online
+        </a>
         {contact.phone && (
-          <a className="btn btn-gold btn-sm specials-cta" href={contact.phoneHref}>
-            Text or call {contact.phone}
+          <a className="specials-phone" href={contact.phoneHref}>
+            or text or call {contact.phone}
           </a>
         )}
       </aside>

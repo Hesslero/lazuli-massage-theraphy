@@ -3,7 +3,7 @@
 import { animate, type JSAnimation } from "animejs";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { BOOKING_HREF, services } from "../content";
+import { bookingLink, services } from "../content";
 import { Icon } from "./Icons";
 import { priceFrom, Rates } from "./Rates";
 
@@ -334,7 +334,7 @@ export function ServicesCarousel() {
                   <Rates rates={s.rates} />
                   <a
                     className="link-arrow"
-                    href={BOOKING_HREF}
+                    {...bookingLink}
                     data-service={s.id}
                     tabIndex={isCurrent ? 0 : -1}
                   >

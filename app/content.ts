@@ -46,8 +46,13 @@ export const openingSpecials: { deal: string; text: string }[] = [
 /** Shown wherever prices appear, until the rates are final. */
 export const priceNote = "Prices are not final yet and may change.";
 
-/** Every booking button points here (the on-page booking form). */
-export const BOOKING_HREF = "#book";
+/** Online booking on MassageBook. Every "Book" button opens it in a new tab. */
+export const BOOKING_HREF =
+  "https://www.massagebook.com/therapists/lazuli-massage-therapy-llc/widget/services?src=external";
+export const bookingLink = { href: BOOKING_HREF, target: "_blank", rel: "noopener noreferrer" } as const;
+
+/** The contact section on the page (phone, address, questions form). */
+export const CONTACT_HREF = "#book";
 
 export const navLinks = [
   { label: "About me", href: "#about" },
