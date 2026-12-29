@@ -3048,3 +3048,46 @@ details[open] .faq-toggle::after {
     letter-spacing: 0.14em;
   }
 }
+
+/* ───────── Back to top: bottom right, appears after the first screen ───────── */
+.to-top {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: calc(clamp(16px, 2.4vw, 32px) + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gold);
+  background: var(--lapis);
+  color: var(--pearl);
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 12px;
+  transition: opacity 0.35s, translate 0.35s, visibility 0.35s, background 0.3s, color 0.3s;
+}
+.to-top.is-shown {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+}
+.to-top:hover {
+  background: var(--gold);
+  color: var(--deep);
+}
+.to-top:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.to-top svg {
+  transition: translate 0.3s;
+}
+.to-top:hover svg {
+  translate: 0 -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top svg { transition: none; translate: none; }
+}

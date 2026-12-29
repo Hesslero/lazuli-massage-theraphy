@@ -7,6 +7,7 @@ import { OpeningSoon } from "../components/OpeningSoon";
 import { OpeningSpecials } from "../components/OpeningSpecials";
 import { About, Booking, Hero, Services } from "../components/Sections";
 import { WhyLazuli } from "../components/WhyLazuli";
+import { BackToTop } from "../components/BackToTop";
 import { langFromSegments, ui } from "../i18n";
 
 export default async function Home({ params }: PageProps<"/[[...lang]]">) {
@@ -29,6 +30,7 @@ export default async function Home({ params }: PageProps<"/[[...lang]]">) {
       <Footer lang={lang} />
       <Motion />
       <OpeningSpecials lang={lang} />
+      <BackToTop label={ui[lang].toTop} />
       <OpeningSoon lang={lang} />
     </>
   );

@@ -28,6 +28,7 @@ export const ui = {
       share: "Relief from chronic tension, or simply time to unwind. Massage therapy in Orlando, Florida.",
     },
     skip: "Skip to content",
+    toTop: "Back to top",
     langSwitch: { label: "Language", other: "Español", short: "ES" },
     header: {
       home: "home",
@@ -191,6 +192,7 @@ export const ui = {
       share: "Alivio para la tensión crónica, o simplemente un momento para desconectarte. Masajes terapéuticos en Orlando, Florida.",
     },
     skip: "Saltar al contenido",
+    toTop: "Volver arriba",
     langSwitch: { label: "Idioma", other: "English", short: "EN" },
     header: {
       home: "inicio",
