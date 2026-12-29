@@ -964,6 +964,114 @@ h3 em {
   margin-top: 2px;
   color: var(--lapis);
 }
+/* enhancements: each one opens like an accordion to show its description */
+.extras-add .enh-list li {
+  display: block;
+  padding: 0;
+  border-top: 1px solid rgb(143 86 76 / 0.2);
+}
+.extras-add .enh-list li:last-child {
+  border-bottom: 1px solid rgb(143 86 76 / 0.2);
+}
+.enh-list summary,
+.enh-plain {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  line-height: 1.5;
+  color: var(--midnight);
+}
+.enh-list summary {
+  cursor: pointer;
+  list-style: none;
+}
+.enh-list summary::-webkit-details-marker {
+  display: none;
+}
+.enh-list summary > span:nth-child(2),
+.enh-plain > span {
+  flex: 1;
+}
+.enh-list summary:hover {
+  color: var(--lapis);
+}
+/* one hint, written vertically beside the column of + signs */
+.enh-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+}
+.extras .enh-wrap .enh-list {
+  flex: 1;
+  margin: 0;
+}
+.extras-add .enh-hint {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding-top: 12px;
+  writing-mode: vertical-rl;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose-ink);
+  white-space: nowrap;
+}
+.enh-hint-plus {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.enh-toggle {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  transition: rotate 0.4s var(--soft);
+}
+.enh-toggle::before,
+.enh-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: var(--rose-ink);
+  translate: -50% -50%;
+}
+.enh-toggle::after {
+  rotate: 90deg;
+  transition: opacity 0.3s;
+}
+.enh-list details[open] .enh-toggle {
+  rotate: 180deg;
+}
+.enh-list details[open] .enh-toggle::after {
+  opacity: 0;
+}
+.enh-list details p {
+  margin: 0;
+  padding: 0 36px 16px 32px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.enh-list details[open] p {
+  animation: enh-open 0.4s var(--soft);
+}
+@keyframes enh-open {
+  from { opacity: 0; translate: 0 -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enh-list details[open] p { animation: none; }
+  .enh-toggle { transition: none; }
+}
 
 /* ───────── Social media (after booking) ───────── */
 .social {

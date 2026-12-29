@@ -61,12 +61,22 @@ export function Hero() {
           </div>
           <p className="hero-member" data-anim="bar">
             <span>Member of</span>
-            <Image src={amtaLogo} alt="American Massage Therapy Association (AMTA)" sizes="170px" quality={90} />
+            <Image
+              src={amtaLogo}
+              alt="American Massage Therapy Association (AMTA)"
+              sizes="170px"
+              quality={90}
+            />
           </p>
         </div>
       </div>
 
-      <svg className="hero-flow" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden>
+      <svg
+        className="hero-flow"
+        viewBox="0 0 1440 200"
+        preserveAspectRatio="none"
+        aria-hidden
+      >
         {waves.map((w, i) => (
           <path key={i} d={wavePath(w, 0)} />
         ))}
@@ -76,7 +86,16 @@ export function Hero() {
 }
 
 /* ───────── Ribbon: an endless line of calm words ───────── */
-const ribbonWords = ["Pause", "Breathe", "Unwind", "Warmth", "Calm", "Care", "Let go", "Feel at ease"];
+const ribbonWords = [
+  "Pause",
+  "Breathe",
+  "Unwind",
+  "Warmth",
+  "Calm",
+  "Care",
+  "Let go",
+  "Feel at ease",
+];
 
 export function Ribbon() {
   const loop = [...ribbonWords, ...ribbonWords];
@@ -122,7 +141,8 @@ export function Services() {
             <h3>Packages</h3>
             <p className="packages-intro">
               <span>Book your sessions together and save.</span>
-              Crossed-out prices show the cost of booking each session separately.
+              Crossed-out prices show the cost of booking each session
+              separately.
             </p>
             <ul>
               {packages.map((p) => (
@@ -139,16 +159,35 @@ export function Services() {
           <div className="extras-add" data-anim="up">
             <h3>Enhancements</h3>
             <p>
-              Make your session more relaxing. Each one adds {enhancements.minutes} minutes for $
-              {enhancements.price}.
+              Make your session more relaxing. Each one adds{" "}
+              {enhancements.minutes} minutes for ${enhancements.price}.
             </p>
-            <ul>
-              {enhancements.items.map((item) => (
-                <li key={item}>
-                  <Icon name="check" size={20} /> {item}
-                </li>
-              ))}
-            </ul>
+            <div className="enh-wrap">
+              <ul className="enh-list">
+                {enhancements.items.map((item) => (
+                  <li key={item.name}>
+                    {item.description ? (
+                      <details name="enhancement">
+                        <summary>
+                          <Icon name="check" size={20} />
+                          <span>{item.name}</span>
+                          <span className="enh-toggle" aria-hidden />
+                        </summary>
+                        <p>{item.description}</p>
+                      </details>
+                    ) : (
+                      <div className="enh-plain">
+                        <Icon name="check" size={20} />
+                        <span>{item.name}</span>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <p className="enh-hint" aria-hidden>
+                Tap <span className="enh-hint-plus">+</span> for more info
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -186,17 +225,21 @@ export function About() {
           </h2>
           <div className="about-story">
             <p>
-              Years in corporate roles left me constantly stressed and exhausted. My first massage
-              brought immediate relief, and it sparked a curiosity I couldn&rsquo;t ignore. Encouraged by
-              my own massage therapist, I left the business world and graduated from the Florida College
-              of Natural Health.
+              Years in corporate roles left me constantly stressed and
+              exhausted. My first massage brought immediate relief, and it
+              sparked a curiosity I couldn&rsquo;t ignore. Encouraged by my own
+              massage therapist, I left the business world and graduated from
+              the Florida College of Natural Health.
             </p>
             <p>
-              Whether you are dealing with everyday tension, chronic aches, or recovering from an injury,
-              I genuinely understand what you are going through. Today I offer a welcoming space where
-              you can completely unwind, relax, and leave feeling restored.
+              Whether you are dealing with everyday tension, chronic aches, or
+              recovering from an injury, I genuinely understand what you are
+              going through. Today I offer a welcoming space where you can
+              completely unwind, relax, and leave feeling restored.
             </p>
-            <p className="about-faith">I feel deeply blessed that God led me to this work.</p>
+            <p className="about-faith">
+              I feel deeply blessed that God led me to this work.
+            </p>
           </div>
           <p className="about-sign">Maria Elena</p>
         </div>
@@ -230,7 +273,8 @@ export function Visit() {
             />
           </div>
           <p className="visit-note" data-parallax="8">
-            <em>Made for you.</em> Every session is tailored to your specific needs.
+            <em>Made for you.</em> Every session is tailored to your specific
+            needs.
           </p>
         </div>
         <div>
@@ -240,7 +284,8 @@ export function Visit() {
               From your note to your <em>massage</em>
             </h2>
             <p className="lead">
-              Booking is simple, and all your questions are answered before you arrive.
+              Booking is simple, and all your questions are answered before you
+              arrive.
             </p>
           </div>
           <ol className="visit-steps">
@@ -274,7 +319,8 @@ export function FAQ() {
             Good to know <em>before</em> you book
           </h2>
           <p className="lead">
-            Can&apos;t find your answer? Send me a note, text or call me, I am happy to help.
+            Can&apos;t find your answer? Send me a note, text or call me, I am
+            happy to help.
           </p>
           <a className="btn btn-primary" {...bookingLink} data-magnetic>
             Ask a question
@@ -319,10 +365,12 @@ export function Booking() {
                 {contact.phone && (
                   <>
                     {" "}
-                    You can also text or call me at <a href={contact.phoneHref}>{contact.phone}</a>.
+                    You can also text or call me at{" "}
+                    <a href={contact.phoneHref}>{contact.phone}</a>.
                   </>
                 )}{" "}
-                Have a question first? Send it with the form and I will get back to you.
+                Have a question first? Send it with the form and I will get back
+                to you.
               </p>
               <a className="btn btn-gold" {...bookingLink} data-magnetic>
                 Book online{" "}
@@ -332,16 +380,21 @@ export function Booking() {
               </a>
               <ul className="next-steps">
                 <li data-anim="check">
-                  <Icon name="check" size={20} /> Book online, or text or call me, for your day and time
+                  <Icon name="check" size={20} /> Book online, or text or call
+                  me, for your day and time
                 </li>
                 <li data-anim="check">
-                  <Icon name="check" size={20} /> Use the form for any question before you book
+                  <Icon name="check" size={20} /> Use the form for any question
+                  before you book
                 </li>
                 <li data-anim="check">
                   <Icon name="check" size={20} /> I answer by phone or email
                 </li>
               </ul>
-              {(contact.phone || contact.email || contact.address || contact.hours) && (
+              {(contact.phone ||
+                contact.email ||
+                contact.address ||
+                contact.hours) && (
                 <dl className="booking-details">
                   {contact.phone && (
                     <div>
@@ -363,7 +416,11 @@ export function Booking() {
                     <div>
                       <dt>Address</dt>
                       <dd>
-                        <a href={contact.mapHref} target="_blank" rel="noopener noreferrer">
+                        <a
+                          href={contact.mapHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
                           {contact.address}
                         </a>
                       </dd>
@@ -382,7 +439,12 @@ export function Booking() {
                         {social.map(
                           (x) =>
                             x.href && (
-                              <a key={x.name} href={x.href} target="_blank" rel="noopener noreferrer">
+                              <a
+                                key={x.name}
+                                href={x.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
                                 <Icon name={x.icon} size={18} />
                                 {x.name}
                               </a>

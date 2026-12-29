@@ -284,12 +284,29 @@ export const packages: Package[] = [
 export const enhancements = {
   minutes: 15,
   price: 20,
+  // Descriptions from her MassageBook service menu (add-ons).
   items: [
-    "Essential Oil Scalp Renewal",
-    "Silky Hands Renewal",
-    "Sole Serenity",
-    "Aromatherapy Escape",
-    "Lavender, Vitamin C, Tea Tree Foot Scrub and massage",
+    {
+      name: "Essential Oil Scalp Renewal",
+      description:
+        "Relax and unwind with a soothing scalp massage featuring aromatic essential oils. This refreshing treatment helps ease tension, nourish the scalp, and calm the mind while providing a peaceful escape from everyday stress. A little luxury, a lot of relaxation!",
+    },
+    {
+      name: "Silky Hands Renewal",
+      description:
+        "Pamper your hands with a luxurious exfoliating scrub that gently removes dry, dull skin, leaving them feeling soft, smooth, and refreshed. Followed by a soothing hand massage with nourishing moisturizer to hydrate the skin, ease tension, and restore a silky-smooth feel. A little touch of luxury for hands that deserve extra care.",
+    },
+    {
+      name: "Sole Serenity",
+      description:
+        "Give your feet the pampering they deserve with a refreshing exfoliating foot scrub that gently removes dry skin, leaving them feeling soft, smooth, and renewed. Enjoy a soothing foot massage with nourishing moisturizer to ease tension, relax tired feet, and provide a comforting sense of well-being. A blissful escape from the ground up!",
+    },
+    {
+      name: "Aromatherapy Escape",
+      description:
+        "Enhance your relaxation experience with the soothing aromas of carefully selected essential oils. Enjoy a calming sensory journey that helps ease tension, quiet the mind, and promote a deep sense of tranquility. Breathe in. Let go. Drift away.",
+    },
+    { name: "Lavender, Vitamin C, Tea Tree Foot Scrub and massage", description: null as string | null },
   ],
 };
 
