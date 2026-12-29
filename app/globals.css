@@ -147,20 +147,6 @@ h3 em {
 .section-head .lead {
   margin-inline: auto;
 }
-/* prices are not final yet: a quiet note wherever they appear */
-.price-note {
-  display: inline-block;
-  margin: 18px 0 0;
-  padding: 6px 14px;
-  border: 1px solid var(--gold);
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
-  color: var(--rose-ink);
-}
-.find-note {
-  font-style: italic;
-  color: var(--gold-soft);
-}
 
 /* ───────── Buttons (soft pills with a shimmer) ───────── */
 .btn {
@@ -2740,12 +2726,6 @@ details[open] .faq-toggle::after {
   font: 500 0.74rem var(--sans);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--rose-ink);
-}
-.soon-note {
-  margin-top: -14px;
-  font-size: 0.88rem;
-  font-style: italic;
   color: var(--rose-ink);
 }
 .soon-actions {

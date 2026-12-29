@@ -43,9 +43,6 @@ export const openingSpecials: { deal: string; text: string }[] = [
   { deal: "10% off", text: "Cupping therapy plus Swedish Massage" },
 ];
 
-/** Shown wherever prices appear, until the rates are final. */
-export const priceNote = "Prices are not final yet and may change.";
-
 /** Online booking on MassageBook. Every "Book" button opens it in a new tab. */
 export const BOOKING_HREF =
   "https://www.massagebook.com/therapists/lazuli-massage-therapy-llc/widget/services?src=external";
