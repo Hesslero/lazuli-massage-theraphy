@@ -46,11 +46,18 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL || "Lazuli Massage Therapy <onboarding@resend.dev>";
+  const fromSetting = process.env.CONTACT_FROM_EMAIL || "Lazuli Massage Therapy <onboarding@resend.dev>";
   if (!apiKey || !to) {
     console.error("Contact form: RESEND_API_KEY or CONTACT_TO_EMAIL is not set");
     return Response.json({ ok: false, error: "config" }, { status: 500 });
   }
+
+  // The sender must stay on the verified domain (a visitor's own address would fail SPF/DMARC
+  // and land in spam or be rejected), so only the display name shows who wrote:
+  // "Ana Garcia via Lazuli <noreply@...>". Replying goes to the visitor through reply_to.
+  const fromAddress = fromSetting.match(/<([^>]+)>/)?.[1] ?? fromSetting.trim();
+  const displayName = name.replace(/["<>\\\r\n,;]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  const from = `"${displayName} via Lazuli" <${fromAddress}>`;
 
   const rows: [string, string][] = [
     ["Name", name],

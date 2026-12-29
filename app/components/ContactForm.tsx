@@ -14,11 +14,16 @@ export function ContactForm({ lang }: { lang: Lang }) {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
+  // The scroll reveal (data-anim) only runs once, on the first form. A form shown again
+  // after "Ask another question" is a new element Motion never observes, so it must not
+  // carry data-anim or it would stay hidden.
+  const [askAgain, setAskAgain] = useState(false);
   const doneRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (sent) doneRef.current?.focus();
-  }, [sent]);
+    else if (askAgain) document.getElementById("name")?.focus();
+  }, [sent, askAgain]);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -61,7 +66,10 @@ export function ContactForm({ lang }: { lang: Lang }) {
           <button
             type="button"
             className="btn btn-ghost btn-sm"
-            onClick={() => setSent(false)}
+            onClick={() => {
+              setAskAgain(true);
+              setSent(false);
+            }}
           >
             {t.another}
           </button>
@@ -71,7 +79,12 @@ export function ContactForm({ lang }: { lang: Lang }) {
   }
 
   return (
-    <form className="booking-form" id="ask" onSubmit={handleSubmit} data-anim="up">
+    <form
+      className="booking-form"
+      id="ask"
+      onSubmit={handleSubmit}
+      data-anim={askAgain ? undefined : "up"}
+    >
       <h3 className="form-title">{t.title}</h3>
       <p className="form-purpose">
         {t.purpose} <a {...bookingLink}>{t.useOnline}</a>
