@@ -6,23 +6,41 @@ import { type Lang, ui } from "../i18n";
 import { Icon } from "./Icons";
 
 /**
- * Questions only: appointments are booked by phone, never through this form.
- * TODO before launch: the form is not connected to a backend yet.
- * Wire handleSubmit to an email service or API route.
+ * Questions only: appointments are booked online or by phone, never through this form.
+ * The question is sent by email through /api/contact (Resend).
  */
 export function ContactForm({ lang }: { lang: Lang }) {
   const t = ui[lang].form;
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const doneRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (sent) doneRef.current?.focus();
   }, [sent]);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // TODO: send the question (email service or API route).
-    setSent(true);
+    if (sending) return;
+    const form = e.currentTarget;
+    setSending(true);
+    setFailed(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), lang }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!res.ok || !data?.ok) throw new Error("send failed");
+      form.reset();
+      setSent(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
   }
 
   if (sent) {
@@ -65,7 +83,6 @@ export function ContactForm({ lang }: { lang: Lang }) {
         )}
         .
       </p>
-      <p className="draft-note">{t.draft}</p>
 
       <div className="form-row">
         <div className="form-field">
@@ -97,8 +114,26 @@ export function ContactForm({ lang }: { lang: Lang }) {
         />
       </div>
 
-      <button type="submit" className="btn btn-primary btn-block">
-        {t.send}
+      {/* Honeypot for spam bots: hidden from people and screen readers. */}
+      <div className="form-hp" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      {failed && (
+        <p className="form-error" role="alert">
+          {t.error}
+          {contact.phone && (
+            <>
+              {" "}
+              <a href={contact.phoneHref}>{contact.phone}</a>.
+            </>
+          )}
+        </p>
+      )}
+
+      <button type="submit" className="btn btn-primary btn-block" disabled={sending} aria-busy={sending}>
+        {sending ? t.sending : t.send}
       </button>
       <p className="form-privacy">{t.privacy}</p>
     </form>

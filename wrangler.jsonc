@@ -19,6 +19,13 @@
   "images": {
     "binding": "IMAGES"
   },
+  // Contact form (app/api/contact/route.ts). Plain settings only:
+  // RESEND_API_KEY is a Secret set in the dashboard (or `npx wrangler secret put RESEND_API_KEY`),
+  // never written here, because this file is in git.
+  "vars": {
+    "CONTACT_FROM_EMAIL": "Lazuli Massage Therapy <noreply@lazulimassagetherapy.com>",
+    "CONTACT_TO_EMAIL": "booklazulimassage@gmail.com"
+  },
   "observability": {
     "enabled": true
   }
