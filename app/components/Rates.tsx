@@ -1,15 +1,18 @@
 import type { Rate, Service } from "../content";
+import { type Lang, ui } from "../i18n";
 
 /** Short price label, e.g. "From $50". */
-export function priceFrom(s: Service) {
-  if (!s.rates.length) return "Rates on request";
+export function priceFrom(s: Service, lang: Lang) {
+  const t = ui[lang].rates;
+  if (!s.rates.length) return t.onRequest;
   const min = Math.min(...s.rates.map((r) => r.price));
-  return s.rates.length > 1 ? `From $${min}` : `$${min}`;
+  return s.rates.length > 1 ? t.from(min) : `$${min}`;
 }
 
 /** Session lengths with their price, side by side. */
-export function Rates({ rates }: { rates: Rate[] }) {
-  if (!rates.length) return <p className="rates-note">Contact me for rates</p>;
+export function Rates({ rates, lang }: { rates: Rate[]; lang: Lang }) {
+  const t = ui[lang].rates;
+  if (!rates.length) return <p className="rates-note">{t.contact}</p>;
   return (
     <dl className="rates">
       {rates.map((r) => (
@@ -21,9 +24,9 @@ export function Rates({ rates }: { rates: Rate[] }) {
               <>
                 {" "}
                 <s className="rates-value">
-                  <span className="sr-only">instead of </span>${r.value}
+                  <span className="sr-only">{t.insteadOf}</span>${r.value}
                 </s>
-                <span className="rates-save">Save ${r.value - r.price}</span>
+                <span className="rates-save">{t.save(r.value - r.price)}</span>
               </>
             )}
           </dd>

@@ -4,6 +4,7 @@ import { animate, type JSAnimation } from "animejs";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { bookingLink, services } from "../content";
+import { type Lang, ui } from "../i18n";
 import { Icon } from "./Icons";
 import { priceFrom, Rates } from "./Rates";
 
@@ -14,7 +15,8 @@ const HOLD_DELAY_MS = 160;
 const reduceMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function ServicesCarousel() {
+export function ServicesCarousel({ lang }: { lang: Lang }) {
+  const t = ui[lang].services;
   const [active, setActive] = useState(0);
   const [pausedByUser, setPausedByUser] = useState(false);
   const [holding, setHolding] = useState(false);
@@ -186,7 +188,7 @@ export function ServicesCarousel() {
       data-anim="up"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Massage services stories"
+      aria-label={t.storiesLabel}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") {
           e.preventDefault();
@@ -207,7 +209,7 @@ export function ServicesCarousel() {
           type="button"
           className="story-nav story-nav-prev"
           onClick={goPrev}
-          aria-label="Previous massage"
+          aria-label={t.prev}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M15 18l-6-6 6-6" />
@@ -237,7 +239,7 @@ export function ServicesCarousel() {
               >
                 {/* Top IG story progress bars + story header */}
                 <div className="story-top">
-                  <div className="story-progress" aria-label="Story progress">
+                  <div className="story-progress" aria-label={t.progress}>
                     {services.map((seg, segIdx) => {
                       const state =
                         segIdx < active ? "done" : segIdx === active ? "current" : "upcoming";
@@ -247,7 +249,7 @@ export function ServicesCarousel() {
                           type="button"
                           className="story-seg"
                           tabIndex={isCurrent ? 0 : -1}
-                          aria-label={`View ${seg.name}`}
+                          aria-label={t.view(seg.name[lang])}
                           onClick={(e) => {
                             e.stopPropagation();
                             goTo(segIdx);
@@ -274,11 +276,11 @@ export function ServicesCarousel() {
                         <Icon name={s.icon} size={18} />
                       </span>
                       <div className="story-author-meta">
-                        <strong>{s.short}</strong>
+                        <strong>{s.short[lang]}</strong>
                         <small>
-                          0{i + 1} / 0{total} · {s.signature ? "Signature · " : ""}
-                          {priceFrom(s)}
-                          {isCurrent && isPaused ? " · Paused" : ""}
+                          0{i + 1} / 0{total} · {s.signature ? `${t.signature} · ` : ""}
+                          {priceFrom(s, lang)}
+                          {isCurrent && isPaused ? ` · ${t.paused}` : ""}
                         </small>
                       </div>
                     </div>
@@ -287,7 +289,7 @@ export function ServicesCarousel() {
                       type="button"
                       className="story-pause-btn"
                       tabIndex={isCurrent ? 0 : -1}
-                      aria-label={pausedByUser ? "Play stories" : "Pause stories"}
+                      aria-label={pausedByUser ? t.play : t.pause}
                       aria-pressed={pausedByUser}
                       onClick={(e) => {
                         e.stopPropagation();
@@ -311,10 +313,10 @@ export function ServicesCarousel() {
                 <div className="story-media">
                   {[{ image: s.image, alt: s.alt, focus: s.focus }, ...(s.second ? [s.second] : [])].map(
                     (photo) => (
-                      <div className="story-photo" key={photo.alt}>
+                      <div className="story-photo" key={photo.alt.en}>
                         <Image
                           src={photo.image}
-                          alt={isCurrent ? photo.alt : ""}
+                          alt={isCurrent ? photo.alt[lang] : ""}
                           style={{ objectPosition: photo.focus }}
                           fill
                           placeholder="blur"
@@ -329,16 +331,16 @@ export function ServicesCarousel() {
 
                 {/* Service info */}
                 <div className="story-body">
-                  <h3>{s.name}</h3>
-                  <p>{s.description}</p>
-                  <Rates rates={s.rates} />
+                  <h3>{s.name[lang]}</h3>
+                  <p>{s.description[lang]}</p>
+                  <Rates rates={s.rates} lang={lang} />
                   <a
                     className="link-arrow"
                     {...bookingLink}
                     data-service={s.id}
                     tabIndex={isCurrent ? 0 : -1}
                   >
-                    Book this massage <span aria-hidden>→</span>
+                    {t.book} <span aria-hidden>→</span>
                   </a>
                 </div>
               </article>
@@ -350,7 +352,7 @@ export function ServicesCarousel() {
           type="button"
           className="story-nav story-nav-next"
           onClick={goNext}
-          aria-label="Next massage"
+          aria-label={t.next}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M9 18l6-6-6-6" />
@@ -361,17 +363,17 @@ export function ServicesCarousel() {
       {/* Mobile controls + subtle interaction hint */}
       <div className="story-footer">
         <div className="story-mobile-nav">
-          <button type="button" className="story-nav-mobile" onClick={goPrev} aria-label="Previous massage">
-            ← Prev
+          <button type="button" className="story-nav-mobile" onClick={goPrev} aria-label={t.prev}>
+            {t.prevShort}
           </button>
           <span className="story-counter" aria-live="polite">
             0{active + 1} / 0{total}
           </span>
-          <button type="button" className="story-nav-mobile" onClick={goNext} aria-label="Next massage">
-            Next →
+          <button type="button" className="story-nav-mobile" onClick={goNext} aria-label={t.next}>
+            {t.nextShort}
           </button>
         </div>
-        <p className="story-hint">Tap photo sides or swipe to browse · Hold to pause</p>
+        <p className="story-hint">{t.hint}</p>
       </div>
     </div>
   );

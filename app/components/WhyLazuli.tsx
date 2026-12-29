@@ -1,16 +1,6 @@
 import Image from "next/image";
 import lotus from "../../public/images/logo-mark.png";
-
-const items = [
-  {
-    name: "The lotus",
-    text: "It grows from the mud at the bottom of a pond and opens clean above the water. In many cultures it stands for calm, renewal and rising above what weighs you down.",
-  },
-  {
-    name: "Lapis lazuli",
-    text: "A deep blue stone flecked with gold, treasured for thousands of years and once ground into ultramarine, the most precious blue of all. Its calm blue and warm gold are the colors of Lazuli.",
-  },
-];
+import { type Lang, ui } from "../i18n";
 
 /* Gold flecks scattered over the lapis, like the stone itself: [x, y, r] in a 400 box. */
 const flecks: [number, number, number][] = [
@@ -24,7 +14,8 @@ const flecks: [number, number, number][] = [
  * of lapis. The emblem (lotus on a pearl moon, gold rings, gold flecks):
  * the rings turn on their own (CSS) and the thread draws on scroll (whyMotion in Motion.tsx).
  */
-export function WhyLazuli() {
+export function WhyLazuli({ lang }: { lang: Lang }) {
+  const t = ui[lang].why;
   return (
     <section className="section why" id="why" aria-labelledby="why-title">
       <div className="container why-grid">
@@ -43,16 +34,17 @@ export function WhyLazuli() {
 
         <div className="why-story">
           <div data-anim="up">
-            <span className="eyebrow eyebrow-light">Why Lazuli</span>
+            <span className="eyebrow eyebrow-light">{t.eyebrow}</span>
             <h2 id="why-title" className="title">
-              Why the lotus and <em>lazuli</em>
+              {t.title[0]}
+              <em>{t.title[1]}</em>
             </h2>
           </div>
 
           <div className="why-list">
             <span className="why-thread" aria-hidden="true" />
             <ol>
-            {items.map((item, i) => (
+            {t.items.map((item, i) => (
               <li className="why-item" key={item.name} data-anim="step">
                 <span className="why-num" data-anim="num" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}

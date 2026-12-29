@@ -5,20 +5,55 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import logo from "../../public/images/logo-mark.png";
 import { bookingLink, brand, CONTACT_HREF, navLinks } from "../content";
+import { homePath, type Lang, ui } from "../i18n";
 
 const pageLinks = navLinks.filter((l) => l.href !== CONTACT_HREF);
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function Logo({ onClick }: { onClick?: () => void }) {
+function Logo({ onClick, label }: { onClick?: () => void; label: string }) {
   return (
-    <a className="logo" href="#top" aria-label={`${brand.name}, home`} onClick={onClick}>
+    <a className="logo" href="#top" aria-label={`${brand.name}, ${label}`} onClick={onClick}>
       <Image src={logo} alt="" sizes="80px" quality={90} loading="eager" />
     </a>
   );
 }
 
-export function Header() {
+/**
+ * EN | ES switch. Each language has its own page ("/" and "/es"); the link
+ * keeps the section the visitor is reading (#services, #book...).
+ */
+function LangSwitch({ lang, className }: { lang: Lang; className?: string }) {
+  const t = ui[lang].langSwitch;
+  return (
+    <div className={`lang-switch${className ? ` ${className}` : ""}`} role="group" aria-label={t.label}>
+      {(["en", "es"] as const).map((l) =>
+        l === lang ? (
+          <span key={l} aria-current="true">
+            {l.toUpperCase()}
+          </span>
+        ) : (
+          <a
+            key={l}
+            href={homePath[l]}
+            hrefLang={l}
+            lang={l}
+            aria-label={t.other}
+            onClick={(e) => {
+              e.preventDefault();
+              window.location.href = homePath[l] + window.location.hash;
+            }}
+          >
+            {l.toUpperCase()}
+          </a>
+        ),
+      )}
+    </div>
+  );
+}
+
+export function Header({ lang }: { lang: Lang }) {
+  const t = ui[lang].header;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -128,13 +163,13 @@ export function Header() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " drawer-open" : ""}`}>
       <div className="container header-inner">
         <div data-anim="nav">
-          <Logo />
+          <Logo label={t.home} />
         </div>
 
         <nav
           ref={navRef}
           className="header-nav"
-          aria-label="Main navigation"
+          aria-label={t.mainNav}
           onMouseLeave={() => moveTo(active)}
         >
           {pageLinks.map((l) => (
@@ -147,7 +182,7 @@ export function Header() {
               onFocus={() => moveTo(l.href)}
               onBlur={() => moveTo(active)}
             >
-              {l.label}
+              {l.label[lang]}
             </a>
           ))}
           <span
@@ -161,8 +196,12 @@ export function Header() {
           />
         </nav>
 
+        <div data-anim="nav">
+          <LangSwitch lang={lang} />
+        </div>
+
         <a className="btn btn-primary btn-sm header-cta" {...bookingLink} data-anim="nav">
-          Book a massage
+          {t.book}
           <span aria-hidden className="header-cta-arrow">
             →
           </span>
@@ -174,7 +213,7 @@ export function Header() {
           className="menu-btn"
           aria-expanded={open}
           aria-controls="drawer"
-          aria-label="Open menu"
+          aria-label={t.openMenu}
           onClick={() => setOpen(true)}
           data-anim="nav"
         >
@@ -185,15 +224,15 @@ export function Header() {
       </div>
 
       <div className="drawer-backdrop" onClick={close} aria-hidden />
-      <nav id="drawer" ref={drawerRef} className="drawer" aria-label="Mobile navigation">
+      <nav id="drawer" ref={drawerRef} className="drawer" aria-label={t.mobileNav}>
         <div className="drawer-top">
-          <Logo onClick={close} />
+          <Logo onClick={close} label={t.home} />
           <button
             ref={closeRef}
             type="button"
             className="drawer-close"
             onClick={close}
-            aria-label="Close menu"
+            aria-label={t.closeMenu}
           >
             <span aria-hidden>×</span>
           </button>
@@ -204,7 +243,7 @@ export function Header() {
             <li key={l.href}>
               <a href={l.href} onClick={close} aria-current={active === l.href ? "location" : undefined}>
                 <span className="drawer-num">0{i + 1}</span>
-                {l.label}
+                {l.label[lang]}
               </a>
             </li>
           ))}
@@ -212,9 +251,10 @@ export function Header() {
 
         <div className="drawer-foot">
           <a className="btn btn-primary" {...bookingLink} onClick={close}>
-            Book a massage
+            {t.book}
           </a>
-          <p>{brand.closingLine}</p>
+          <LangSwitch lang={lang} className="lang-switch-drawer" />
+          <p>{brand.closingLine[lang]}</p>
         </div>
       </nav>
     </header>

@@ -295,9 +295,7 @@ h3 em {
   background: #fff;
   box-shadow: var(--shadow);
 }
-.header-inner > [data-anim="nav"]:first-child {
-  margin-right: auto;
-}
+
 
 .logo {
   display: block;
@@ -316,11 +314,12 @@ h3 em {
 /* the links sit in the true centre of the bar, whatever the logo and the
    button beside them measure */
 .header-nav {
-  position: absolute;
-  left: 50%;
-  translate: -50% 0;
+  /* centred in the room between the logo and the language switch, so longer
+     Spanish labels never run into it */
+  position: relative;
   display: flex;
-  gap: 34px;
+  gap: clamp(20px, 2vw, 34px);
+  margin-inline: auto;
 }
 .header-nav a {
   position: relative;
@@ -359,6 +358,51 @@ h3 em {
 .drawer,
 .drawer-backdrop {
   display: none;
+}
+
+/* EN | ES: the current language in lapis with a gold line, the other a link */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  font: 500 0.78rem var(--sans);
+  letter-spacing: 0.14em;
+}
+.lang-switch > * {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 4px;
+}
+.lang-switch > * + *::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 14px;
+  margin-left: -40px;
+  background: var(--line);
+}
+.lang-switch > * + * {
+  position: relative;
+}
+.lang-switch span {
+  color: var(--lapis);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.lang-switch a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.lang-switch a:hover {
+  color: var(--lapis);
+}
+.lang-switch-drawer {
+  justify-content: center;
+  margin-top: 14px;
 }
 
 /* ───────── Hero: a centred nameplate, then an index row ─────────
@@ -2304,6 +2348,10 @@ details[open] .faq-toggle::after {
 }
 /* Five links need room: below 1320px the menu moves into the drawer */
 @media (max-width: 1320px) {
+  /* no centred links here: the logo sits left, switch and menu button right */
+  .header-inner > [data-anim="nav"]:first-child {
+    margin-right: auto;
+  }
   .header-nav,
   .header-cta {
     display: none;

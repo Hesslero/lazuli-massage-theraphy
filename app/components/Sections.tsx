@@ -1,35 +1,27 @@
 import Image from "next/image";
 import logo from "../../public/images/logo-transparent.png";
 import amtaLogo from "../../public/images/amta-logo.png";
-import spaTowel from "../../public/images/spa-towel-candles.jpg";
 import portrait from "../../public/images/maria-elena-burgett.jpg";
-import {
-  aboutCredentials,
-  bookingLink,
-  contact,
-  enhancements,
-  faqs,
-  packages,
-  services,
-  social,
-  therapist,
-  visitSteps,
-} from "../content";
+import { aboutCredentials, bookingLink, contact, enhancements, packages, services, social, therapist } from "../content";
+import { type Lang, ui } from "../i18n";
 import { ContactForm } from "./ContactForm";
 import { Icon } from "./Icons";
 import { Rates } from "./Rates";
 import { ServicesCarousel } from "./ServicesCarousel";
 import { waves, wavePath } from "./waves";
 
+type Props = { lang: Lang };
+
 /* ───────── Hero (text only, over rolling wave lines) ───────── */
-export function Hero() {
+export function Hero({ lang }: Props) {
+  const t = ui[lang].hero;
   return (
     <section className="hero">
       <div className="container">
         {/* nameplate: label, the Lazuli logo large and free, the headline */}
         <div className="hero-head">
           <span className="eyebrow" data-anim="hero">
-            Orlando, FL · By appointment
+            {t.eyebrow}
           </span>
           <div className="hero-brand" data-anim="hero">
             <Image
@@ -42,7 +34,9 @@ export function Hero() {
             />
           </div>
           <h1 data-anim="hero">
-            Relief from chronic tension, or simply time to <em>unwind</em>.
+            {t.title[0]}
+            <em>{t.title[1]}</em>
+            {t.title[2]}
           </h1>
         </div>
 
@@ -50,33 +44,23 @@ export function Hero() {
         <div className="hero-row">
           <div className="hero-actions" data-anim="hero">
             <a className="btn btn-primary" {...bookingLink} data-magnetic>
-              Book an appointment{" "}
+              {t.book}{" "}
               <span aria-hidden className="btn-arrow">
                 →
               </span>
             </a>
             <a className="btn btn-ghost" href="#services">
-              Services &amp; rates
+              {t.services}
             </a>
           </div>
           <p className="hero-member" data-anim="bar">
-            <span>Member of</span>
-            <Image
-              src={amtaLogo}
-              alt="American Massage Therapy Association (AMTA)"
-              sizes="170px"
-              quality={90}
-            />
+            <span>{t.member}</span>
+            <Image src={amtaLogo} alt={t.amtaAlt} sizes="170px" quality={90} />
           </p>
         </div>
       </div>
 
-      <svg
-        className="hero-flow"
-        viewBox="0 0 1440 200"
-        preserveAspectRatio="none"
-        aria-hidden
-      >
+      <svg className="hero-flow" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden>
         {waves.map((w, i) => (
           <path key={i} d={wavePath(w, 0)} />
         ))}
@@ -85,42 +69,9 @@ export function Hero() {
   );
 }
 
-/* ───────── Ribbon: an endless line of calm words ───────── */
-const ribbonWords = [
-  "Pause",
-  "Breathe",
-  "Unwind",
-  "Warmth",
-  "Calm",
-  "Care",
-  "Let go",
-  "Feel at ease",
-];
-
-export function Ribbon() {
-  const loop = [...ribbonWords, ...ribbonWords];
-  return (
-    <div className="ribbon" aria-hidden>
-      <div className="ribbon-track">
-        {[0, 1].map((half) => (
-          <div className="ribbon-half" key={half}>
-            {loop.map((w, i) => (
-              <span key={i}>
-                {w}
-                <i>
-                  <Icon name="spark" size={18} />
-                </i>
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /* ───────── Services (Instagram-story style carousel) ───────── */
-export function Services() {
+export function Services({ lang }: Props) {
+  const t = ui[lang];
   return (
     <section className="section services" id="services">
       {services.map((s) => (
@@ -128,64 +79,64 @@ export function Services() {
       ))}
       <div className="container">
         <div className="section-head" data-anim="up">
-          <span className="eyebrow">Services &amp; rates</span>
+          <span className="eyebrow">{t.services.eyebrow}</span>
           <h2 className="title">
-            A session for what <em>you</em> need
+            {t.services.title[0]}
+            <em>{t.services.title[1]}</em>
+            {t.services.title[2]}
           </h2>
         </div>
 
-        <ServicesCarousel />
+        <ServicesCarousel lang={lang} />
 
         <div className="extras">
           <div className="extras-packages" data-anim="up">
-            <h3>Packages</h3>
+            <h3>{t.packages.title}</h3>
             <p className="packages-intro">
-              <span>Book your sessions together and save.</span>
-              Crossed-out prices show the cost of booking each session
-              separately.
+              <span>{t.packages.intro}</span>
+              {t.packages.note}
             </p>
             <ul>
               {packages.map((p) => (
-                <li key={p.name + p.detail}>
+                <li key={p.name.en + p.detail.en}>
                   <div>
-                    <strong>{p.name}</strong>
-                    <small>{p.detail}</small>
+                    <strong>{p.name[lang]}</strong>
+                    <small>{p.detail[lang]}</small>
                   </div>
-                  <Rates rates={p.rates} />
+                  <Rates rates={p.rates} lang={lang} />
                 </li>
               ))}
             </ul>
           </div>
           <div className="extras-add" data-anim="up">
-            <h3>Enhancements</h3>
-            <p>
-              Make your session more relaxing. Each one adds{" "}
-              {enhancements.minutes} minutes for ${enhancements.price}.
-            </p>
+            <h3>{t.enh.title}</h3>
+            <p>{t.enh.intro(enhancements.minutes, enhancements.price)}</p>
             <div className="enh-wrap">
               <ul className="enh-list">
                 {enhancements.items.map((item) => (
-                  <li key={item.name}>
+                  <li key={item.name.en}>
                     {item.description ? (
                       <details name="enhancement">
                         <summary>
                           <Icon name="check" size={20} />
-                          <span>{item.name}</span>
+                          <span>{item.name[lang]}</span>
                           <span className="enh-toggle" aria-hidden />
                         </summary>
-                        <p>{item.description}</p>
+                        <p>{item.description[lang]}</p>
                       </details>
                     ) : (
                       <div className="enh-plain">
                         <Icon name="check" size={20} />
-                        <span>{item.name}</span>
+                        <span>{item.name[lang]}</span>
                       </div>
                     )}
                   </li>
                 ))}
               </ul>
               <p className="enh-hint" aria-hidden>
-                Tap <span className="enh-hint-plus">+</span> for more info
+                {t.enh.hint[0]}
+                <span className="enh-hint-plus">+</span>
+                {t.enh.hint[1]}
               </p>
             </div>
           </div>
@@ -196,7 +147,8 @@ export function Services() {
 }
 
 /* ───────── About Maria Elena: portrait, her words, her path ───────── */
-export function About() {
+export function About({ lang }: Props) {
+  const t = ui[lang].about;
   return (
     <section className="section about" id="about">
       <div className="container about-grid">
@@ -204,7 +156,7 @@ export function About() {
           <div className="about-photo">
             <Image
               src={portrait}
-              alt={`${therapist.name}, licensed massage therapist`}
+              alt={t.portraitAlt}
               fill
               placeholder="blur"
               quality={90}
@@ -213,33 +165,22 @@ export function About() {
           </div>
           <figcaption>
             <strong>{therapist.name}</strong>
-            Licensed massage therapist &middot; {therapist.license}
+            {t.caption} &middot; {therapist.license}
           </figcaption>
         </figure>
 
         <div className="about-letter" data-anim="up">
-          <span className="eyebrow">About me</span>
+          <span className="eyebrow">{t.eyebrow}</span>
           <h2 className="about-quote">
-            &ldquo;I know firsthand how deeply stress affects the body, and how{" "}
-            <em>transformative proper care</em> can be.&rdquo;
+            &ldquo;{t.quote[0]}
+            <em>{t.quote[1]}</em>
+            {t.quote[2]}&rdquo;
           </h2>
           <div className="about-story">
-            <p>
-              Years in corporate roles left me constantly stressed and
-              exhausted. My first massage brought immediate relief, and it
-              sparked a curiosity I couldn&rsquo;t ignore. Encouraged by my own
-              massage therapist, I left the business world and graduated from
-              the Florida College of Natural Health.
-            </p>
-            <p>
-              Whether you are dealing with everyday tension, chronic aches, or
-              recovering from an injury, I genuinely understand what you are
-              going through. Today I offer a welcoming space where you can
-              completely unwind, relax, and leave feeling restored.
-            </p>
-            <p className="about-faith">
-              I feel deeply blessed that God led me to this work.
-            </p>
+            {t.story.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+            <p className="about-faith">{t.faith}</p>
           </div>
           <p className="about-sign">Maria Elena</p>
         </div>
@@ -247,9 +188,9 @@ export function About() {
 
       <ul className="container about-creds" data-anim="up">
         {aboutCredentials.map((c) => (
-          <li key={c.label}>
-            <small>{c.label}</small>
-            {c.text}
+          <li key={c.label.en}>
+            <small>{c.label[lang]}</small>
+            {c.text[lang]}
           </li>
         ))}
       </ul>
@@ -257,97 +198,11 @@ export function About() {
   );
 }
 
-/* ───────── How it works (soft lapis mist) ───────── */
-export function Visit() {
-  return (
-    <section className="section visit" id="visit">
-      <div className="container visit-grid">
-        <div className="visit-media-wrap">
-          <div className="visit-media" data-anim="clip">
-            <Image
-              src={spaTowel}
-              alt="A rolled white towel, a reed diffuser and lit candles in soft light"
-              fill
-              placeholder="blur"
-              sizes="(min-width: 900px) 40vw, 100vw"
-            />
-          </div>
-          <p className="visit-note" data-parallax="8">
-            <em>Made for you.</em> Every session is tailored to your specific
-            needs.
-          </p>
-        </div>
-        <div>
-          <div data-anim="up">
-            <span className="eyebrow">How it works</span>
-            <h2 className="title">
-              From your note to your <em>massage</em>
-            </h2>
-            <p className="lead">
-              Booking is simple, and all your questions are answered before you
-              arrive.
-            </p>
-          </div>
-          <ol className="visit-steps">
-            <span className="visit-thread" aria-hidden />
-            {visitSteps.map((step, i) => (
-              <li key={step.title} data-anim="step">
-                <span className="visit-num" data-anim="num">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── FAQ (light ivory) ───────── */
-export function FAQ() {
-  return (
-    <section className="section faq" id="faq">
-      <div className="container faq-grid">
-        <div className="faq-intro" data-anim="up">
-          <span className="eyebrow">Questions</span>
-          <h2 className="title">
-            Good to know <em>before</em> you book
-          </h2>
-          <p className="lead">
-            Can&apos;t find your answer? Send me a note, text or call me, I am
-            happy to help.
-          </p>
-          <a className="btn btn-primary" {...bookingLink} data-magnetic>
-            Ask a question
-          </a>
-        </div>
-        <div className="faq-list" data-anim="up">
-          {faqs.map((f, i) => (
-            <details key={f.q} open={i === 0}>
-              <summary>
-                {f.q}
-                <span className="faq-toggle" aria-hidden />
-              </summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── Booking (dark) ───────── */
-export function Booking() {
+/* ───────── Book: online booking, contact details and the questions form ───────── */
+export function Booking({ lang }: Props) {
+  const t = ui[lang].booking;
   const whatsappHref = contact.whatsapp
-    ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-        "Hello, I would like to check availability for a massage appointment.",
-      )}`
+    ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(t.whatsappText)}`
     : null;
 
   return (
@@ -356,49 +211,39 @@ export function Booking() {
         <div className="booking-shell">
           <div className="booking-grid">
             <div className="booking-intro" data-anim="up">
-              <span className="eyebrow eyebrow-light">Book</span>
+              <span className="eyebrow eyebrow-light">{t.eyebrow}</span>
               <h2 className="title">
-                Book <em>online</em>
+                {t.title[0]}
+                <em>{t.title[1]}</em>
               </h2>
               <p className="lead">
-                Choose your massage, day and time in my online booking.
+                {t.lead}
                 {contact.phone && (
                   <>
                     {" "}
-                    You can also text or call me at{" "}
-                    <a href={contact.phoneHref}>{contact.phone}</a>.
+                    {t.alsoCall} <a href={contact.phoneHref}>{contact.phone}</a>.
                   </>
                 )}{" "}
-                Have a question first? Send it with the form and I will get back
-                to you.
+                {t.question}
               </p>
               <a className="btn btn-gold" {...bookingLink} data-magnetic>
-                Book online{" "}
+                {t.button}{" "}
                 <span aria-hidden className="btn-arrow">
                   →
                 </span>
               </a>
               <ul className="next-steps">
-                <li data-anim="check">
-                  <Icon name="check" size={20} /> Book online, or text or call
-                  me, for your day and time
-                </li>
-                <li data-anim="check">
-                  <Icon name="check" size={20} /> Use the form for any question
-                  before you book
-                </li>
-                <li data-anim="check">
-                  <Icon name="check" size={20} /> I answer by phone or email
-                </li>
+                {t.steps.map((step) => (
+                  <li data-anim="check" key={step}>
+                    <Icon name="check" size={20} /> {step}
+                  </li>
+                ))}
               </ul>
-              {(contact.phone ||
-                contact.email ||
-                contact.address ||
-                contact.hours) && (
+              {(contact.phone || contact.email || contact.address || contact.hours) && (
                 <dl className="booking-details">
                   {contact.phone && (
                     <div>
-                      <dt>Phone</dt>
+                      <dt>{t.phone}</dt>
                       <dd>
                         <a href={contact.phoneHref}>{contact.phone}</a>
                       </dd>
@@ -406,7 +251,7 @@ export function Booking() {
                   )}
                   {contact.email && (
                     <div>
-                      <dt>Email</dt>
+                      <dt>{t.email}</dt>
                       <dd>
                         <a href={`mailto:${contact.email}`}>{contact.email}</a>
                       </dd>
@@ -414,13 +259,9 @@ export function Booking() {
                   )}
                   {contact.address && (
                     <div>
-                      <dt>Address</dt>
+                      <dt>{t.address}</dt>
                       <dd>
-                        <a
-                          href={contact.mapHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
+                        <a href={contact.mapHref} target="_blank" rel="noopener noreferrer">
                           {contact.address}
                         </a>
                       </dd>
@@ -428,23 +269,18 @@ export function Booking() {
                   )}
                   {contact.hours && (
                     <div>
-                      <dt>Hours</dt>
-                      <dd>{contact.hours}</dd>
+                      <dt>{t.hours}</dt>
+                      <dd>{contact.hours[lang]}</dd>
                     </div>
                   )}
                   {social.some((x) => x.href) && (
                     <div>
-                      <dt>Follow</dt>
+                      <dt>{t.follow}</dt>
                       <dd className="booking-social">
                         {social.map(
                           (x) =>
                             x.href && (
-                              <a
-                                key={x.name}
-                                href={x.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
+                              <a key={x.name} href={x.href} target="_blank" rel="noopener noreferrer">
                                 <Icon name={x.icon} size={18} />
                                 {x.name}
                               </a>
@@ -456,17 +292,12 @@ export function Booking() {
                 </dl>
               )}
               {whatsappHref && (
-                <a
-                  className="btn btn-outline-light"
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Message us on WhatsApp
+                <a className="btn btn-outline-light" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                  {t.whatsapp}
                 </a>
               )}
             </div>
-            <ContactForm />
+            <ContactForm lang={lang} />
           </div>
         </div>
       </div>

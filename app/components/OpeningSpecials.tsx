@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { bookingLink, contact, openingSpecials } from "../content";
+import { type Lang, ui } from "../i18n";
 
 /**
  * Grand opening specials: a gold tab fixed to the left edge of the screen.
  * The panel with the three offers starts open; the tab hides and shows it.
  */
-export function OpeningSpecials() {
+export function OpeningSpecials({ lang }: { lang: Lang }) {
+  const t = ui[lang].specials;
   const [open, setOpen] = useState(true);
 
   useEffect(() => {
@@ -26,33 +28,34 @@ export function OpeningSpecials() {
         aria-controls="specials-panel"
         onClick={() => setOpen((o) => !o)}
       >
-        <span>Grand opening specials</span>
+        <span>{t.tab}</span>
       </button>
 
       <aside id="specials-panel" className="specials-panel" aria-labelledby="specials-title" hidden={!open}>
-        <button type="button" className="specials-x" aria-label="Close specials" onClick={() => setOpen(false)}>
+        <button type="button" className="specials-x" aria-label={t.close} onClick={() => setOpen(false)}>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.6" fill="none" />
           </svg>
         </button>
-        <p className="specials-eyebrow">Grand opening</p>
+        <p className="specials-eyebrow">{t.eyebrow}</p>
         <h2 id="specials-title" className="specials-title">
-          Special <em>sale</em>
+          {t.title[0]}
+          <em>{t.title[1]}</em>
         </h2>
         <ul className="specials-list">
           {openingSpecials.map((s) => (
-            <li key={s.text}>
-              <strong>{s.deal}</strong>
-              <span>{s.text}</span>
+            <li key={s.text.en}>
+              <strong>{s.deal[lang]}</strong>
+              <span>{s.text[lang]}</span>
             </li>
           ))}
         </ul>
         <a className="btn btn-gold btn-sm specials-cta" {...bookingLink}>
-          Book online
+          {t.book}
         </a>
         {contact.phone && (
           <a className="specials-phone" href={contact.phoneHref}>
-            or text or call {contact.phone}
+            {t.orCall} {contact.phone}
           </a>
         )}
       </aside>

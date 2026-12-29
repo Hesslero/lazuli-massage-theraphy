@@ -2,6 +2,7 @@
 
 import { useRef, useState, type CSSProperties } from "react";
 import { bookingLink, enhancements, needs, packages, services, type Service } from "../content";
+import { type Lang, ui } from "../i18n";
 import { Candles } from "./Candles";
 import { Icon } from "./Icons";
 
@@ -9,10 +10,10 @@ const DEFAULT_MINUTES = 60;
 
 /**
  * "Find your massage": the visitor picks what they are looking for and how long
- * they have, sees one suggestion with its price, and books it. The button
- * leads to the Book section, where booking is by phone.
+ * they have, sees one suggestion with its price, and books it online.
  */
-export function FindMassage() {
+export function FindMassage({ lang }: { lang: Lang }) {
+  const t = ui[lang].find;
   const [serviceId, setServiceId] = useState(needs[0].service);
   const [wanted, setWanted] = useState(DEFAULT_MINUTES);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -30,16 +31,16 @@ export function FindMassage() {
       <Candles />
       <div className="container find-grid">
         <div data-anim="up">
-          <span className="eyebrow">Find your massage</span>
+          <span className="eyebrow">{t.eyebrow}</span>
           <h2 className="title">
-            Not sure where to <em>start</em>?
+            {t.title[0]}
+            <em>{t.title[1]}</em>
+            {t.title[2]}
           </h2>
-          <p className="lead">
-            Tell me what you are looking for and see which session fits, with its price.
-          </p>
+          <p className="lead">{t.lead}</p>
 
           <fieldset className="find-needs">
-            <legend>I would like to…</legend>
+            <legend>{t.legend}</legend>
             {needs.map((n) => (
               <label key={n.service}>
                 <input
@@ -51,7 +52,7 @@ export function FindMassage() {
                 />
                 <span>
                   <Icon name={services.find((s) => s.id === n.service)!.icon} size={20} />
-                  {n.label}
+                  {n.label[lang]}
                 </span>
               </label>
             ))}
@@ -67,6 +68,7 @@ export function FindMassage() {
               active={s.id === serviceId}
               wanted={wanted}
               onMinutes={setWanted}
+              lang={lang}
             />
           ))}
         </div>
@@ -80,12 +82,15 @@ function SessionCard({
   active,
   wanted,
   onMinutes,
+  lang,
 }: {
   service: Service;
   active: boolean;
   wanted: number;
   onMinutes: (minutes: number) => void;
+  lang: Lang;
 }) {
+  const t = ui[lang].find;
   const { rates } = service;
   // Keep the chosen length when the service offers it, else the closest one.
   const rate = rates.reduce<(typeof rates)[number] | undefined>(
@@ -102,12 +107,12 @@ function SessionCard({
     <article className={`find-card${active ? " is-active" : ""}`} aria-hidden={!active}>
       <div className="find-card-top">
         <div className="find-card-head">
-          <h3>{service.name}</h3>
+          <h3>{service.name[lang]}</h3>
           <span className="find-card-icon">
             <Icon name={service.icon} size={26} />
           </span>
         </div>
-        <p className="find-card-text">{service.description}</p>
+        <p className="find-card-text">{service.description[lang]}</p>
 
         {rate && (
           <fieldset
@@ -119,7 +124,7 @@ function SessionCard({
               } as CSSProperties
             }
           >
-            <legend>{rates.length > 1 ? "How long would you like?" : "Session length"}</legend>
+            <legend>{rates.length > 1 ? t.howLong : t.length}</legend>
             <div className="find-scale-track">
               {rates.map((r) => (
                 <label key={r.minutes}>
@@ -148,7 +153,7 @@ function SessionCard({
               <strong>${rate.price}</strong> {rate.minutes} min
             </>
           ) : (
-            "Contact me for rates"
+            t.contactRates
           )}
         </p>
         <a
@@ -157,7 +162,7 @@ function SessionCard({
           data-service={service.id}
           data-minutes={rate?.minutes}
         >
-          Book this session{" "}
+          {t.book}{" "}
           <span aria-hidden className="btn-arrow">
             →
           </span>
@@ -165,13 +170,13 @@ function SessionCard({
         {rate && (
           <ul className="find-extras">
             {deals.map((d) => (
-              <li key={d.detail}>
-                Package: {d.name}
-                {d.detail.startsWith("with") && ` ${d.detail}`}, ${d.price}
+              <li key={d.detail.en}>
+                {t.packageLabel}: {d.name[lang]}
+                {d.detail.en.startsWith("with") && ` ${d.detail[lang]}`}, ${d.price}
               </li>
             ))}
             <li>
-              Add an enhancement: {enhancements.minutes} more minutes for ${enhancements.price}
+              {t.addEnhancement(enhancements.minutes, enhancements.price)}
             </li>
           </ul>
         )}

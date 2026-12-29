@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { bookingLink, contact } from "../content";
+import { type Lang, ui } from "../i18n";
 import { Icon } from "./Icons";
 
 /**
@@ -9,7 +10,8 @@ import { Icon } from "./Icons";
  * TODO before launch: the form is not connected to a backend yet.
  * Wire handleSubmit to an email service or API route.
  */
-export function ContactForm() {
+export function ContactForm({ lang }: { lang: Lang }) {
+  const t = ui[lang].form;
   const [sent, setSent] = useState(false);
   const doneRef = useRef<HTMLDivElement>(null);
 
@@ -30,11 +32,11 @@ export function ContactForm() {
           <span className="form-done-icon" aria-hidden>
             <Icon name="check" size={26} />
           </span>
-          <h3>Thank you for your question.</h3>
-          <p>I will get back to you by phone or email as soon as I can.</p>
+          <h3>{t.thanks}</h3>
+          <p>{t.reply}</p>
           {contact.phone && (
             <p>
-              Ready to book? <a {...bookingLink}>Book online</a> or text or call me at{" "}
+              {t.readyToBook} <a {...bookingLink}>{t.bookOnline}</a> {t.orCallMe}{" "}
               <a href={contact.phoneHref}>{contact.phone}</a>.
             </p>
           )}
@@ -43,7 +45,7 @@ export function ContactForm() {
             className="btn btn-ghost btn-sm"
             onClick={() => setSent(false)}
           >
-            Ask another question
+            {t.another}
           </button>
         </div>
       </div>
@@ -52,54 +54,53 @@ export function ContactForm() {
 
   return (
     <form className="booking-form" id="ask" onSubmit={handleSubmit} data-anim="up">
-      <h3 className="form-title">Ask a question</h3>
+      <h3 className="form-title">{t.title}</h3>
       <p className="form-purpose">
-        This form is for questions only. It does not book an appointment. To book,{" "}
-        <a {...bookingLink}>use online booking</a>
+        {t.purpose} <a {...bookingLink}>{t.useOnline}</a>
         {contact.phone && (
           <>
             {" "}
-            or text or call <a href={contact.phoneHref}>{contact.phone}</a>
+            {t.orCall} <a href={contact.phoneHref}>{contact.phone}</a>
           </>
         )}
         .
       </p>
-      <p className="draft-note">Draft: this form does not send anything yet.</p>
+      <p className="draft-note">{t.draft}</p>
 
       <div className="form-row">
         <div className="form-field">
-          <label htmlFor="name">Full name</label>
+          <label htmlFor="name">{t.name}</label>
           <input id="name" name="name" required autoComplete="name" maxLength={100} />
         </div>
         <div className="form-field">
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">{t.email}</label>
           <input id="email" name="email" type="email" required autoComplete="email" maxLength={254} />
         </div>
       </div>
 
       <div className="form-field">
         <label htmlFor="phone">
-          Phone <small>(optional, if you prefer a call back)</small>
+          {t.phone} <small>{t.phoneNote}</small>
         </label>
         <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} />
       </div>
 
       <div className="form-field">
-        <label htmlFor="message">Your question</label>
+        <label htmlFor="message">{t.message}</label>
         <textarea
           id="message"
           name="message"
           rows={4}
           required
           maxLength={2000}
-          placeholder="Ask me anything about a massage, what to expect, injuries, pregnancy…"
+          placeholder={t.placeholder}
         />
       </div>
 
       <button type="submit" className="btn btn-primary btn-block">
-        Send question
+        {t.send}
       </button>
-      <p className="form-privacy">Your information is used only to answer your question.</p>
+      <p className="form-privacy">{t.privacy}</p>
     </form>
   );
 }
