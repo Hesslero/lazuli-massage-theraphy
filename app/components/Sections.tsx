@@ -6,6 +6,7 @@ import { aboutCredentials, bookingLink, contact, enhancements, packages, service
 import { type Lang, ui } from "../i18n";
 import { ContactForm } from "./ContactForm";
 import { Icon } from "./Icons";
+import { JoinWaitlist } from "./JoinWaitlist";
 import { Rates } from "./Rates";
 import { ServicesCarousel } from "./ServicesCarousel";
 import { waves, wavePath } from "./waves";
@@ -49,6 +50,7 @@ export function Hero({ lang }: Props) {
                 →
               </span>
             </a>
+            <JoinWaitlist className="btn btn-gold" label={ui[lang].soon.claim} />
             <a className="btn btn-ghost" href="#services">
               {t.services}
             </a>
@@ -226,12 +228,15 @@ export function Booking({ lang }: Props) {
                 )}{" "}
                 {t.question}
               </p>
-              <a className="btn btn-gold" {...bookingLink} data-magnetic>
-                {t.button}{" "}
-                <span aria-hidden className="btn-arrow">
-                  →
-                </span>
-              </a>
+              <div className="booking-actions">
+                <a className="btn btn-gold" {...bookingLink} data-magnetic>
+                  {t.button}{" "}
+                  <span aria-hidden className="btn-arrow">
+                    →
+                  </span>
+                </a>
+                <JoinWaitlist className="btn btn-outline-light" label={ui[lang].soon.claim} />
+              </div>
               <ul className="next-steps">
                 {t.steps.map((step) => (
                   <li data-anim="check" key={step}>

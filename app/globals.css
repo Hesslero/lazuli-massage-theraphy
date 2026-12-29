@@ -2171,7 +2171,8 @@ details[open] .faq-toggle::after {
 .booking-social a:hover {
   color: var(--gold-soft);
 }
-.booking-intro > .btn {
+.booking-intro > .btn,
+.booking-intro > .booking-actions {
   margin-top: 28px;
 }
 .booking-form {
@@ -3212,4 +3213,11 @@ details[open] .faq-toggle::after {
 .specials-alt a {
   color: var(--gold-soft);
   white-space: nowrap;
+}
+
+/* Book section: Book online and Join the waitlist side by side */
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
